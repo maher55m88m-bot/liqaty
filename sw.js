@@ -1,4 +1,4 @@
-const CACHE_NAME = "liqaty-v6-cache";
+const CACHE_NAME = "liqaty-v7-cache";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
