@@ -2286,6 +2286,37 @@
       .scan-macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+
+    /* ================= v6.0: RESTAURANTS, BARCODE, BADGES, INSTALL ================= */
+    .rest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .rest-card {
+      padding: 12px; border-radius: 15px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .ach-card {
+      padding: 12px 10px; border-radius: 16px; text-align: center;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      opacity: 0.48; transition: all 0.2s ease;
+    }
+    .ach-card.unlocked {
+      opacity: 1;
+      border-color: color-mix(in srgb, var(--gold) 55%, var(--border-strong));
+      background: color-mix(in srgb, var(--gold) 10%, var(--surface-soft));
+      box-shadow: 0 8px 24px rgba(234,179,8,0.14);
+    }
+    .ach-icon { font-size: 1.9rem; margin-bottom: 4px; }
+    .install-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px; border-radius: 14px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .install-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #34d399, #059669); color: #03150d;
+      display: grid; place-items: center; font-weight: 900; font-size: 0.86rem;
+    }
   </style>
 </head>
 <body>
@@ -2748,6 +2779,8 @@
             <button type="button" class="acc-item" id="admin-menu-btn" style="display:none;color:var(--gold);font-weight:800;" onclick="closeAccountMenu();openAdminPanelModal()">
               👑 لوحة المالك (Admin)
             </button>
+            <button type="button" class="acc-item" onclick="closeAccountMenu();openBadgesModal()">🏆 شاراتي والتذكيرات الذكية</button>
+            <button type="button" class="acc-item" onclick="closeAccountMenu();openInstallAppModal()">📲 ثبّت لياقتي على جهازك</button>
             <button type="button" class="acc-item" onclick="closeAccountMenu();openAuthView('register')">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
               إنشاء حساب / تبديل حساب
@@ -2771,6 +2804,8 @@
           <p class="page-sub" id="dash-subtitle">ملخص يومك من السعرات، البروتين، الماء، والتمرين.</p>
         </div>
         <div class="flex-gap">
+          <button class="btn btn-surface btn-sm" onclick="openInstallAppModal()" title="ثبّت لياقتي كتطبيق">📲 ثبّت التطبيق</button>
+          <button class="btn btn-surface btn-sm" onclick="openBadgesModal()" title="الإنجازات والتذكيرات">🏆 إنجازاتي</button>
           <button class="btn btn-gold btn-sm" onclick="openMealScannerModal()">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             صوّر وجبتك
@@ -2981,6 +3016,8 @@
             <div class="muted" style="font-size:0.86rem;">اختيار فوري من القائمة الحالية أو وجبة تناسب السعرات المتبقية في يومك.</div>
           </div>
           <div class="flex-gap">
+            <button class="btn btn-surface btn-sm" onclick="openRestaurantsModal()">🍔 وش أطلب من المطاعم؟</button>
+            <button class="btn btn-surface btn-sm" onclick="openBarcodeScannerModal()">🏷 ماسح الباركود</button>
             <button class="btn btn-surface btn-sm" onclick="openFridgeModal()">
               🧊 وش في ثلاجتك؟
             </button>
@@ -7928,6 +7965,389 @@
       });
       if (res.ok) { showToast(`تم حذف الحساب ${email}`); loadAdminOverview(); }
       else showToast("تعذر حذف الحساب", true);
+    }
+
+  
+    /* ============================================================
+       v6.0: SAUDI RESTAURANTS PICKER, BARCODE SCANNER (Open Food Facts),
+       ACHIEVEMENTS BADGES, SMART REMINDERS & PWA INSTALL GUIDE
+       ============================================================ */
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    const SAUDI_RESTAURANTS = [
+      // البيك
+      { brand: "البيك", name: "4 قطع فيليه مشوي (بدون صوص ثقيل)", cal: 340, prot: 34, carbs: 22, fat: 12, tip: "أفضل خيار تنشيف في البيك — استبدل البطاطس بسلطة كول سلو صغيرة.", goal: "cut" },
+      { brand: "البيك", name: "مسحب دجاج 7 قطع + ثوم قليل", cal: 520, prot: 38, carbs: 36, fat: 24, tip: "بروتين عالٍ، خفّف الثوم والخبز لتقليل السعرات.", goal: "protein" },
+      { brand: "البيك", name: "برغر دجاج فيليه مشوي بدون مايونيز", cal: 390, prot: 29, carbs: 38, fat: 13, tip: "خيار متوازن وسريع قبل أو بعد التمرين.", goal: "balance" },
+      // شاورمر
+      { brand: "شاورمر", name: "صاج دجاج لايت / بدون مايونيز", cal: 370, prot: 28, carbs: 36, fat: 12, tip: "اطلبه بدون بطاطس داخل الساندويتش ومع طحينة خفيفة.", goal: "cut" },
+      { brand: "شاورمر", name: "صحن شاورما دجاج عربي (بدون بطاطس)", cal: 490, prot: 40, carbs: 42, fat: 17, tip: "بروتين ممتاز للغداء أو بعد النادي.", goal: "protein" },
+      { brand: "شاورمر", name: "سلطة شاورمر دجاج", cal: 330, prot: 32, carbs: 18, fat: 14, tip: "منخفض الكارب ومشبع جداً للتنشيف.", goal: "cut" },
+      // هرفي
+      { brand: "هرفي", name: "سوبر هرفي مشوي (بدون مايونيز)", cal: 460, prot: 31, carbs: 40, fat: 19, tip: "اطلب خس وطماطم زيادة وبدون صوص دسم.", goal: "protein" },
+      { brand: "هرفي", name: "تشيكن فيليه مشوي لايت", cal: 380, prot: 30, carbs: 34, fat: 13, tip: "أقل من 400 سعرة وبروتين رائع.", goal: "cut" },
+      { brand: "هرفي", name: "راب دجاج مشوي", cal: 410, prot: 28, carbs: 39, fat: 15, tip: "مناسب لسناك مشبع أو عشاء خفيف.", goal: "balance" },
+      // ماكدونالدز
+      { brand: "ماك", name: "ماك تشيكن مشوي / بدون مايونيز", cal: 350, prot: 23, carbs: 38, fat: 11, tip: "احذف المايونيز وتوفر فوراً حوالي 110 سعرات!", goal: "cut" },
+      { brand: "ماك", name: "دبل تشيز برغر (لحم صافي)", cal: 440, prot: 26, carbs: 33, fat: 23, tip: "خيار بروتين ممتاز بدون بطاطس ومشروب دايت.", goal: "protein" },
+      { brand: "ماك", name: "ناجتس 6 قطع + باربكيو خفيف", cal: 300, prot: 15, carbs: 24, fat: 15, tip: "سناك محسوب إذا اشتهيت مقرمشات.", goal: "cut" },
+      // صب واي
+      { brand: "صب واي", name: "صدر دجاج مشوي 6 إنش خبز أسمر", cal: 310, prot: 26, carbs: 40, fat: 5, tip: "اطلب خضار كاملة وصوص خردل أو خل بدون مايونيز.", goal: "cut" },
+      { brand: "صب واي", name: "ستيك دجاج دبل بروتين 6 إنش", cal: 430, prot: 42, carbs: 42, fat: 9, tip: "ملك البروتين بسعرات قليلة جداً للتضخيم النظيف.", goal: "protein" },
+      { brand: "صب واي", name: "تونة لايت مع خس وخيار (6 إنش)", cal: 390, prot: 22, carbs: 40, fat: 15, tip: "خفف المايونيز وأضف ليمون وفلفل أسود.", goal: "balance" },
+      // كنتاكي
+      { brand: "كنتاكي", name: "صدر دجاج مشوي / تويستر بدون مايونيز", cal: 410, prot: 29, carbs: 38, fat: 15, tip: "تجنب الكومبو والبطاطس المقلية واشرب دايت أو ماء.", goal: "balance" },
+      { brand: "كنتاكي", name: "قطعتين صدر + كول سلو صغير (انزع الجلد)", cal: 370, prot: 36, carbs: 14, fat: 18, tip: "نزع الجلد ينزل أكثر من 140 سعرة ويبقي البروتين عالياً.", goal: "cut" },
+      // كودو
+      { brand: "كودو", name: "كودو دجاج عادي (خبز بر بدون صوص ثقيل)", cal: 430, prot: 33, carbs: 42, fat: 13, tip: "اطلب الخضار كاملة والخردل بدل المايونيز.", goal: "protein" },
+      { brand: "كودو", name: "سلطة كودو بالدجاج المشوي", cal: 290, prot: 28, carbs: 14, fat: 13, tip: "وجبة عشاء ممتازة قليلة السعرات.", goal: "cut" },
+      // ستاربكس
+      { brand: "ستاربكس", name: "أمريكانو / آيس أمريكانو + رشة قرفة", cal: 15, prot: 0, carbs: 2, fat: 0, tip: "أفضل مشروب قبل التمرين بصفر سكر.", goal: "cut" },
+      { brand: "ستاربكس", name: "آيس لاتيه حليب خالي الدسم (Tall)", cal: 110, prot: 10, carbs: 14, fat: 1, tip: "يعطيك كافيين + بروتين بأقل سعرات.", goal: "protein" },
+      { brand: "ستاربكس", name: "إسبريسو مع شوت بروتين / حليب لوز", cal: 65, prot: 2, carbs: 6, fat: 3, tip: "خيار خفيف جداً وقت التنشيف.", goal: "cut" },
+      // بارنز / د. كيف
+      { brand: "بارنز", name: "سبانيش لاتيه لايت (حليب قليل الدسم بدون سكر)", cal: 135, prot: 8, carbs: 16, fat: 4, tip: "اطلبه بدون حليب مكثف محلى وتوفر +180 سعرة!", goal: "cut" },
+      { brand: "بارنز", name: "كولد برو / قهوة سوداء باردة", cal: 10, prot: 0, carbs: 1, fat: 0, tip: "تركيز عالٍ وطاقة قبل النادي.", goal: "cut" },
+      // جان برجر / برغر مشوي
+      { brand: "جان برجر", name: "سنجل برغر مشوي + خبز خس (Protein Style)", cal: 320, prot: 25, carbs: 8, fat: 21, tip: "لفّ البرغر بالخس بدل الخبز لتنشيف سريع.", goal: "cut" },
+      { brand: "جان برجر", name: "دبل برغر مشوي (بدون صوص ثقيل)", cal: 530, prot: 42, carbs: 32, fat: 25, tip: "مناسب جداً لأيام التضخيم والأرجل!", goal: "bulk" }
+    ];
+
+    let restBrandFilter = "الكل";
+    let restGoalFilter = "all";
+
+    function openRestaurantsModal() {
+      restBrandFilter = "الكل";
+      restGoalFilter = "all";
+      const brands = ["الكل", ...new Set(SAUDI_RESTAURANTS.map(x => x.brand))];
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">🍔 وش أطلب من المطاعم السعودية؟</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">اختر المطعم وهدفك — أفضل الطلبات بسعراتها وبروتينها التقديرية مع إضافة فورية.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="pill-rail mb-2" id="rest-brand-pills">
+          ${brands.map(b => `<button type="button" class="pill ${b === 'الكل' ? 'active' : ''}" onclick="setRestFilter('brand','${escapeHtml(b)}',this)">${escapeHtml(b)}</button>`).join("")}
+        </div>
+        <div class="pill-rail mb-2" id="rest-goal-pills">
+          <button type="button" class="pill active" onclick="setRestFilter('goal','all',this)">كل الأهداف</button>
+          <button type="button" class="pill" onclick="setRestFilter('goal','cut',this)">تنشيف (أقل سعرات)</button>
+          <button type="button" class="pill" onclick="setRestFilter('goal','protein',this)">أعلى بروتين</button>
+          <button type="button" class="pill" onclick="setRestFilter('goal','bulk',this)">تضخيم</button>
+        </div>
+        <div class="rest-grid" id="rest-cards-wrap" style="max-height:380px;overflow:auto;"></div>
+      `);
+      renderRestaurantsList();
+    }
+
+    function setRestFilter(kind, val, btn) {
+      if (kind === "brand") restBrandFilter = val;
+      else restGoalFilter = val;
+      const rail = btn.parentElement;
+      if (rail) rail.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderRestaurantsList();
+    }
+
+    function renderRestaurantsList() {
+      const box = document.getElementById("rest-cards-wrap");
+      if (!box) return;
+      let list = SAUDI_RESTAURANTS.filter(x => restBrandFilter === "الكل" || x.brand === restBrandFilter);
+      if (restGoalFilter === "cut") list = list.filter(x => x.cal <= 420).sort((a, b) => a.cal - b.cal);
+      else if (restGoalFilter === "protein") list = list.slice().sort((a, b) => b.prot - a.prot);
+      else if (restGoalFilter === "bulk") list = list.slice().sort((a, b) => b.cal - a.cal);
+
+      box.innerHTML = list.map((item, idx) => {
+        const origIdx = SAUDI_RESTAURANTS.indexOf(item);
+        return `
+          <div class="rest-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="score-badge">${escapeHtml(item.brand)}</span>
+              <span class="text-primary tabular" style="font-weight:900;font-size:0.9rem;">${item.cal} سعرة</span>
+            </div>
+            <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(item.name)}</div>
+            <div class="muted tabular" style="font-size:0.76rem;">بروتين ${item.prot}g • كارب ${item.carbs}g • دهون ${item.fat}g</div>
+            <div style="font-size:0.76rem;color:var(--muted);line-height:1.45;">💡 ${escapeHtml(item.tip)}</div>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-top:4px;" onclick="logRestaurantItem(${origIdx})">+ أضف ليومي</button>
+          </div>`;
+      }).join("") || `<div class="empty-state">لا توجد نتائج مطابقة لهذا الفلتر.</div>`;
+    }
+
+    function logRestaurantItem(idx) {
+      const it = SAUDI_RESTAURANTS[idx];
+      if (!it) return;
+      getDayLog().meals.push({
+        id: "rest_" + Date.now(),
+        name: `${it.brand}: ${it.name}`,
+        type: "غداء",
+        cal: it.cal, prot: it.prot, carbs: it.carbs, fat: it.fat
+      });
+      state.unlockedStats = state.unlockedStats || {};
+      state.unlockedStats.restaurant = true;
+      saveState();
+      if (activeTab === "dashboard") renderDashboard();
+      showToast(`تم تسجيل طلب ${it.brand} (${it.cal} سعرة) ✓`);
+    }
+
+    // ============== BARCODE SCANNER (Open Food Facts + Camera BarcodeDetector) ==============
+    let barcodeStream = null;
+    let barcodeLastProduct = null;
+
+    function stopBarcodeCamera() {
+      if (barcodeStream) {
+        try { barcodeStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        barcodeStream = null;
+      }
+    }
+
+    function openBarcodeScannerModal() {
+      barcodeLastProduct = null;
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">🏷 ماسح باركود السوبرماركت</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">امسح باركود أي منتج أو اكتبه يدوياً لسحب سعراته والماكروز مجاناً من Open Food Facts.</p>
+          </div>
+          <button class="icon-btn" onclick="stopBarcodeCamera();closeModal()">✕</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="barcode-input">رقم الباركود (أرقام فقط)</label>
+          <div class="flex-gap">
+            <input class="input" id="barcode-input" placeholder="مثال: 6281007042214 أو 3017620422003" dir="ltr" inputmode="numeric" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="lookupBarcode()">بحث</button>
+          </div>
+        </div>
+        <div class="flex-gap mb-2">
+          <button type="button" class="btn btn-gold btn-sm" onclick="startBarcodeCamera()">📷 فتح الكاميرا للمسح المباشر</button>
+          <button type="button" class="btn btn-surface btn-sm" onclick="stopBarcodeCamera();document.getElementById('bc-video-wrap').style.display='none'">إيقاف الكاميرا</button>
+        </div>
+        <div id="bc-video-wrap" style="display:none;margin-bottom:10px;border-radius:14px;overflow:hidden;border:1px solid var(--border-strong);background:#000;">
+          <video id="bc-video" autoplay playsinline style="width:100%;max-height:240px;object-fit:cover;display:block;"></video>
+        </div>
+        <div id="barcode-result"></div>
+      `);
+    }
+
+    async function startBarcodeCamera() {
+      const wrap = document.getElementById("bc-video-wrap");
+      const video = document.getElementById("bc-video");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showToast("الكاميرا غير مدعومة — اكتب رقم الباركود يدوياً", true);
+      }
+      try {
+        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        video.srcObject = barcodeStream;
+        wrap.style.display = "block";
+        if ("BarcodeDetector" in window) {
+          const detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"] });
+          const tick = async () => {
+            if (!barcodeStream) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                document.getElementById("barcode-input").value = codes[0].rawValue;
+                stopBarcodeCamera();
+                wrap.style.display = "none";
+                lookupBarcode();
+                return;
+              }
+            } catch (_) {}
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        } else {
+          showToast("متصفحك لا يدعم المسح التلقائي للباركود (مثل Safari) — اكتب الرقم في الخانة", true);
+        }
+      } catch (_) {
+        showToast("اسمح للكاميرا من المتصفح أو اكتب رقم الباركود يدوياً", true);
+      }
+    }
+
+    async function lookupBarcode() {
+      const code = (document.getElementById("barcode-input")?.value || "").replace(/\D/g, "").trim();
+      const out = document.getElementById("barcode-result");
+      if (!code || code.length < 5) return showToast("أدخل رقم باركود صحيح", true);
+      out.innerHTML = `<div class="muted" style="text-align:center;padding:14px;">جاري البحث عن المنتج ${code}...</div>`;
+      try {
+        const res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json`);
+        const data = await res.json();
+        if (!data || data.status !== 1 || !data.product) {
+          out.innerHTML = `<div class="card card-tight">لم يُعثر على المنتج برقم <code>${escapeHtml(code)}</code> في قاعدة Open Food Facts. جرّب <strong>صوّر وجبتك</strong> لحساب السعرات بالصورة!</div>`;
+          return;
+        }
+        const p = data.product;
+        const nut = p.nutriments || {};
+        const name = p.product_name_ar || p.product_name || "منتج غذائي";
+        const brand = p.brands || "";
+        const cal = Math.round(Number(nut["energy-kcal_100g"] || nut["energy-kcal"] || 0));
+        const prot = Math.round(Number(nut.proteins_100g || 0));
+        const carbs = Math.round(Number(nut.carbohydrates_100g || 0));
+        const fat = Math.round(Number(nut.fat_100g || 0));
+        barcodeLastProduct = { name: brand ? `${name} (${brand})` : name, cal, prot, carbs, fat };
+        out.innerHTML = `
+          <div class="card card-tight">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+              ${p.image_front_small_url ? `<img src="${escapeHtml(p.image_front_small_url)}" style="width:58px;height:58px;border-radius:10px;object-fit:cover;background:#fff;" />` : ""}
+              <div>
+                <strong>${escapeHtml(name)}</strong>
+                <div class="muted" style="font-size:0.78rem;">${escapeHtml(brand || code)} • لكل 100 جم</div>
+              </div>
+            </div>
+            <div class="scan-macro-grid tabular">
+              <div class="scan-macro-box"><strong class="text-primary">${cal}</strong><span>سعرة</span></div>
+              <div class="scan-macro-box"><strong>${prot}g</strong><span>بروتين</span></div>
+              <div class="scan-macro-box"><strong>${carbs}g</strong><span>كارب</span></div>
+              <div class="scan-macro-box"><strong>${fat}g</strong><span>دهون</span></div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="logBarcodeProduct(1)">+ أضف 100 جم</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="logBarcodeProduct(0.5)">+ 50 جم</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="logBarcodeProduct(2)">+ 200 جم</button>
+            </div>
+          </div>`;
+      } catch (_) {
+        out.innerHTML = `<div class="muted" style="text-align:center;">تعذر الاتصال بقاعدة المنتجات، تأكد من الإنترنت.</div>`;
+      }
+    }
+
+    function logBarcodeProduct(mult) {
+      if (!barcodeLastProduct) return;
+      const b = barcodeLastProduct;
+      const cal = Math.round(b.cal * mult);
+      getDayLog().meals.push({
+        id: "bc_" + Date.now(),
+        name: mult === 1 ? b.name : `${b.name} (${Math.round(mult * 100)} جم)`,
+        type: "سناك",
+        cal,
+        prot: Math.round(b.prot * mult),
+        carbs: Math.round(b.carbs * mult),
+        fat: Math.round(b.fat * mult)
+      });
+      state.unlockedStats = state.unlockedStats || {};
+      state.unlockedStats.barcode = true;
+      saveState();
+      if (activeTab === "dashboard") renderDashboard();
+      showToast(`تم تسجيل «${b.name}» (${cal} سعرة) ✓`);
+    }
+
+    // ============== ACHIEVEMENTS BADGES & SMART REMINDERS ==============
+    function openBadgesModal() {
+      const logs = state.logs || {};
+      const dayKeys = Object.keys(logs);
+      const totalMeals = dayKeys.reduce((s, k) => s + ((logs[k]?.meals || []).length), 0);
+      const maxWater = Math.max(0, ...dayKeys.map(k => logs[k]?.water || 0));
+      const gymDoneTotal = Object.values(state.gymProgress || {}).reduce((s, g) => s + ((g?.done || []).filter(Boolean).length), 0);
+      const totToday = getTodayTotals();
+      const us = state.unlockedStats || {};
+
+      const badges = [
+        { icon: "🍽️", title: "البداية القوية", desc: "سجّل أول وجبة", ok: totalMeals >= 1 },
+        { icon: "💧", title: "مرطّب اليوم", desc: "اشرب 8 أكواب ماء", ok: maxWater >= 8 },
+        { icon: "🥩", title: "بطل البروتين", desc: "وصل 100 جم بروتين بيوم", ok: totToday.prot >= 100 },
+        { icon: "🔥", title: "التزام 3 أيام", desc: "سجّل 3 أيام", ok: dayKeys.length >= 3 },
+        { icon: "🏆", title: "أسبوع كامل", desc: "سجّل 7 أيام", ok: dayKeys.length >= 7 },
+        { icon: "💪", title: "وحش النادي", desc: "أنهِ 10 تمارين", ok: gymDoneTotal >= 10 },
+        { icon: "🍔", title: "ذكي المطاعم", desc: "استخدم دليل المطاعم", ok: Boolean(us.restaurant) },
+        { icon: "🏷️", title: "صياد الباركود", desc: "امسح منتج بالباركود", ok: Boolean(us.barcode) }
+      ];
+      const unlockedCount = badges.filter(b => b.ok).length;
+      const waterRemHrs = localStorage.getItem("liqaty_water_rem_hrs") || "0";
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">🏆 إنجازاتي والتذكيرات الذكية</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">فتحت ${unlockedCount} من ${badges.length} شارات — كمّل التزامك!</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="badge-grid mb-2">
+          ${badges.map(b => `
+            <div class="ach-card ${b.ok ? "unlocked" : ""}">
+              <div class="ach-icon">${b.icon}</div>
+              <div style="font-weight:800;font-size:0.84rem;">${escapeHtml(b.title)}</div>
+              <div class="muted" style="font-size:0.72rem;margin-top:2px;">${escapeHtml(b.desc)}</div>
+            </div>`).join("")}
+        </div>
+        <div class="card card-tight">
+          <strong style="font-size:0.92rem;">🔔 تذكير شرب الماء</strong>
+          <p class="muted" style="font-size:0.78rem;margin:4px 0 10px;">يصلك إشعار تذكيري أثناء فتح التطبيق لتشرب ماء بانتظام.</p>
+          <div class="flex-gap">
+            <select class="select" id="water-rem-select" style="width:auto;flex:1;">
+              <option value="0" ${waterRemHrs === "0" ? "selected" : ""}>إيقاف التذكير</option>
+              <option value="1" ${waterRemHrs === "1" ? "selected" : ""}>كل ساعة</option>
+              <option value="2" ${waterRemHrs === "2" ? "selected" : ""}>كل ساعتين</option>
+              <option value="3" ${waterRemHrs === "3" ? "selected" : ""}>كل 3 ساعات</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveWaterReminder()">حفظ التذكير</button>
+          </div>
+        </div>
+      `);
+    }
+
+    let waterRemTimer = null;
+    function saveWaterReminder() {
+      const hrs = Number(document.getElementById("water-rem-select")?.value || 0);
+      localStorage.setItem("liqaty_water_rem_hrs", String(hrs));
+      if (waterRemTimer) { clearInterval(waterRemTimer); waterRemTimer = null; }
+      if (hrs > 0) {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+        waterRemTimer = setInterval(() => {
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("لياقـتي 💧", { body: "حان وقت شرب كوب ماء! كمّل ترطيبك." });
+          } else {
+            showToast("💧 تذكير لياقتي: لا تنسَ تشرب كوب ماء!");
+          }
+        }, hrs * 3600 * 1000);
+        showToast(`تم تفعيل تذكير الماء كل ${hrs === 1 ? "ساعة" : hrs + " ساعات"} ✓`);
+      } else {
+        showToast("تم إيقاف تذكير الماء");
+      }
+    }
+
+    // ============== INSTALL AS APP GUIDE (iPhone / Android / PC) ==============
+    function openInstallAppModal() {
+      const canNativePrompt = Boolean(deferredInstallPrompt);
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">📲 ثبّت «لياقـتي» كتطبيق على جهازك</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">يشتغل بشاشة كاملة وبأيقونة مستقلة مجاناً على كل الأجهزة.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        ${canNativePrompt ? `<button type="button" class="btn btn-primary btn-block mb-2" onclick="triggerNativeInstall()">⚡ تثبيت التطبيق الآن بضغطة زر</button>` : ""}
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="install-step">
+            <span class="install-num">1</span>
+            <div><strong>على الآيفون (iPhone):</strong><div class="muted" style="font-size:0.82rem;">افتح <code>liqaty.pages.dev</code> في <strong>Safari</strong> ← اضغط زر <strong>المشاركة (Share)</strong> ← اختر <strong>إضافة إلى الشاشة الرئيسية</strong> ← <strong>إضافة</strong>.</div></div>
+          </div>
+          <div class="install-step">
+            <span class="install-num">2</span>
+            <div><strong>على الأندرويد (Android):</strong><div class="muted" style="font-size:0.82rem;">افتح <code>liqaty.pages.dev</code> في <strong>Chrome</strong> ← اضغط القائمة (⋮) بالأعلى ← اختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</div></div>
+          </div>
+          <div class="install-step">
+            <span class="install-num">3</span>
+            <div><strong>على الكمبيوتر (Windows / Mac):</strong><div class="muted" style="font-size:0.82rem;">افتح الرابط في <strong>Chrome</strong> أو <strong>Edge</strong> ← اضغط أيقونة التثبيت (⊕) داخل شريط العنوان ← <strong>تثبيت</strong>.</div></div>
+          </div>
+        </div>
+      `);
+    }
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (_) {}
+      deferredInstallPrompt = null;
+      closeModal();
     }
 
   </script>
