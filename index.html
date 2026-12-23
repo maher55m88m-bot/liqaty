@@ -3417,6 +3417,10 @@
         </div>
 
         <div class="ai-chat-card">
+          <div id="ai-setup-warn" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:color-mix(in srgb,var(--gold) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:0.78rem;flex-wrap:wrap;">
+            <span>⚠️ لتفعيل <strong>صوت Gemini الواقعي</strong> و<strong>تصوير الوجبات</strong> أضف مفتاح Gemini مرة واحدة.</span>
+            <button type="button" class="btn btn-gold btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="openAISettingsModal()">⚙ تفعيل الآن</button>
+          </div>
           <div class="ai-chat-head">
             <div class="flex-gap">
               <span class="pulse-dot"></span>
@@ -6191,7 +6195,7 @@
       }).join("");
     }
 
-        /* ============================================================
+            /* ============================================================
        v4.0: SPEAKING AI COACH (Cloudflare Worker + Gemini 3.8 TTS
              + Meal Photo Calorie Scanner + Smart Fridge + Weekly Report)
        ============================================================ */
@@ -6250,7 +6254,11 @@
       if (vTag) {
         vTag.textContent = hasLiveGeminiCap()
           ? `🔊 صوت Gemini 3.8 الواقعي (${aiGeminiVoice})`
-          : "🔊 صوت احتياطي — فعّل مفتاح Gemini للصوت الواقعي";
+          : "⚠️ صوت المتصفح المؤقت — أضف مفتاح Gemini للصوت الواقعي";
+      }
+      const warnBar = document.getElementById("ai-setup-warn");
+      if (warnBar) {
+        warnBar.style.display = (aiCloudAvailable !== null && !hasLiveGeminiCap()) ? "flex" : "none";
       }
       if (conn) {
         conn.textContent = hasLiveGeminiCap()
@@ -6406,55 +6414,94 @@
       if (!aiVoiceAutoSpeak) stopSpeaking();
     }
 
+    function unlockAudioPlayback() {
+      try {
+        if (!aiAudioEl) {
+          const a = new Audio();
+          a.preload = "auto";
+          a.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+          a.play().catch(() => {});
+        }
+      } catch (_) {}
+    }
+
     function toggleVoiceInput() {
+      unlockAudioPlayback();
       const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!Rec) {
-        showToast("متصفحك لا يدعم الإملاء الصوتي — جرّب Chrome أو Edge", true);
+        showToast("متصفحك لا يدعم المايكروفون الصوتي — افتح الرابط في Chrome أو Edge أو اكتب رسالتك بالأسفل", true);
+        setAIOrbState("idle", "المايك غير مدعوم في هذا المتصفح");
         return;
       }
       if (aiListening && aiRecognition) {
-        aiRecognition.stop();
+        try { aiRecognition.stop(); } catch (_) {}
         return;
       }
       stopSpeaking();
+      let sentFromThisSession = false;
+      let lastTranscript = "";
       try {
         aiRecognition = new Rec();
         aiRecognition.lang = "ar-SA";
         aiRecognition.interimResults = true;
+        aiRecognition.continuous = false;
         aiRecognition.maxAlternatives = 1;
-        let finalText = "";
         aiRecognition.onstart = () => {
           aiListening = true;
-          setAIOrbState("listening", "أسمعك الآن... تكلّم");
+          lastTranscript = "";
+          setAIOrbState("listening", "أسمعك الآن... تكلّم بوضوح");
         };
         aiRecognition.onresult = e => {
-          let interim = "";
-          for (let i = e.resultIndex; i < e.results.length; i++) {
-            const tr = e.results[i][0].transcript;
-            if (e.results[i].isFinal) finalText += tr + " ";
-            else interim += tr;
+          let finalTxt = "";
+          let interimTxt = "";
+          for (let i = 0; i < e.results.length; i++) {
+            const r = e.results[i];
+            if (r.isFinal) finalTxt += r[0].transcript + " ";
+            else interimTxt += r[0].transcript + " ";
           }
-          const inp = document.getElementById("ai-input");
-          if (inp) inp.value = (finalText + interim).trim();
+          const combined = (finalTxt + interimTxt).trim();
+          if (combined) {
+            lastTranscript = combined;
+            const inp = document.getElementById("ai-input");
+            if (inp) inp.value = combined;
+          }
         };
-        aiRecognition.onerror = () => {
+        aiRecognition.onerror = ev => {
           aiListening = false;
-          setAIOrbState("idle", "تعذّر التقاط الصوت — حاول مرة أخرى");
+          const err = ev && ev.error ? ev.error : "";
+          if (err === "not-allowed" || err === "service-not-allowed") {
+            setAIOrbState("idle", "اسمح للمايكروفون من إعدادات المتصفح");
+            showToast("المتصفح منع المايكروفون — اضغط أيقونة القفل بجانب الرابط واسمح بالمايكروفون", true);
+          } else if (err === "no-speech") {
+            setAIOrbState("idle", "ما سمعت صوتك — جرّب مرة ثانية");
+            showToast("ما تم التقاط كلام — قرّب من المايك وتكلّم", true);
+          } else if (err === "audio-capture") {
+            setAIOrbState("idle", "ما لقينا مايكروفون متصل");
+            showToast("تحقق من توصيل المايكروفون بالجهاز", true);
+          } else if (err === "network") {
+            setAIOrbState("idle", "تعذّر اتصال خدمة الصوت — اكتب رسالتك");
+            showToast("خدمة التعرف الصوتي تواجه مشكلة شبكة — تقدر تكتب سؤالك بالأسفل", true);
+          } else {
+            setAIOrbState("idle", "تعذّر التقاط الصوت — حاول مرة أخرى");
+          }
         };
         aiRecognition.onend = () => {
           aiListening = false;
-          const sendTxt = finalText.trim() || (document.getElementById("ai-input")?.value || "").trim();
-          if (sendTxt) {
-            document.getElementById("ai-input").value = sendTxt;
+          const inp = document.getElementById("ai-input");
+          const sendTxt = (lastTranscript || (inp ? inp.value : "")).trim();
+          if (sendTxt && !sentFromThisSession) {
+            sentFromThisSession = true;
+            if (inp) inp.value = sendTxt;
             sendAIMessage();
           } else {
             setAIOrbState("idle", "جاهز للاستماع");
           }
         };
         aiRecognition.start();
-      } catch (_) {
+      } catch (ex) {
         aiListening = false;
-        setAIOrbState("idle", "جاهز للاستماع");
+        setAIOrbState("idle", "تعذّر تشغيل المايكروفون");
+        showToast("تعذّر تشغيل المايكروفون — جرّب Chrome أو Edge", true);
       }
     }
 
@@ -6597,6 +6644,7 @@
 
     async function sendAIMessage(e) {
       if (e) e.preventDefault();
+      unlockAudioPlayback();
       const inp = document.getElementById("ai-input");
       const text = (inp.value || "").trim();
       if (!text) return;
