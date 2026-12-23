@@ -5944,6 +5944,7 @@
 
     function renderHabits() {
       const log = getDayLog();
+      if (!log.habitsDone) log.habitsDone = {};
       const list = document.getElementById("habits-list");
       const doneCount = state.habits.filter((_, i) => log.habitsDone[i]).length;
       document.getElementById("habits-progress-lbl").textContent = `${doneCount} من ${state.habits.length}`;
