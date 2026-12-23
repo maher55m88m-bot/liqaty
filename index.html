@@ -10179,6 +10179,246 @@
       }
     };
 
+  
+    /* ============================================================
+       v9.2: SMART ARABIC NEURAL VOICE ENGINE (ZERO-KEY UPGRADE
+             + AUTOMATIC AZURE/GEMINI NEURAL SUPPORT)
+       ============================================================ */
+    let _browserVoicesLoaded = false;
+    let _preferredLocalVoiceName = "";
+    let _voiceChunkCancel = false;
+    let _azureTtsConfigured = false;
+    try { _preferredLocalVoiceName = localStorage.getItem("liqaty_local_voice") || ""; } catch (_) {}
+
+    function scoreArabicVoice(v) {
+      if (!v) return -1;
+      const lang = String(v.lang || "").toLowerCase();
+      const name = String(v.name || "").toLowerCase();
+      if (!lang.startsWith("ar") && !/arabic|عربي|hamed|zariyah|majed|maged|laila|tarik|naayf|shakir|salma/.test(name)) return -1;
+      let score = 10;
+      // Huge priority for Microsoft Natural / Neural Saudi voices (Edge / Win11)
+      if (/natural|neural|online/.test(name)) score += 120;
+      if (/hamed|zariyah/.test(name)) score += 80;
+      if (/enhanced|premium|siri|studio|wavenet/.test(name)) score += 65;
+      if (/google/.test(name)) score += 45;
+      if (/majed|maged|tarik|laila|fatima|shakir|salma/.test(name)) score += 35;
+      if (lang === "ar-sa") score += 40;
+      else if (/^ar-(ae|kw|bh|qa|om)/.test(lang)) score += 28;
+      else if (lang === "ar-eg") score += 15;
+      // Penalize harsh robotic local synthesizers
+      if (/espeak|festival|compact|david|zira|naayf/.test(name)) score -= 50;
+      return score;
+    }
+
+    function getBestArabicVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      const list = (speechSynthesis.getVoices() || [])
+        .map(v => ({ voice: v, score: scoreArabicVoice(v) }))
+        .filter(x => x.score >= 0)
+        .sort((a, b) => b.score - a.score);
+      return list;
+    }
+
+    function pickBestArabicVoice() {
+      const scored = getBestArabicVoices();
+      if (!scored.length) return null;
+      if (_preferredLocalVoiceName) {
+        const match = scored.find(x => x.voice.name === _preferredLocalVoiceName);
+        if (match) return match.voice;
+      }
+      return scored[0].voice;
+    }
+
+    function setPreferredLocalVoice(name) {
+      _preferredLocalVoiceName = name || "";
+      try { localStorage.setItem("liqaty_local_voice", _preferredLocalVoiceName); } catch (_) {}
+      if (name) showToast("تم اختيار الصوت: " + name);
+      fallbackBrowserSpeak("هلا بك! هذا هو صوت مدرب لياقتي الجديد.");
+    }
+
+    function splitArabicSentences(text) {
+      const raw = String(text || "").replace(/\s+/g, " ").trim();
+      if (!raw) return [];
+      const parts = raw.split(/(?<=[.!؟؛\n])\s+/).map(s => s.trim()).filter(Boolean);
+      const out = [];
+      for (const p of parts) {
+        if (p.length <= 160) out.push(p);
+        else {
+          const subs = p.split(/(?<=،)\s+/);
+          let buf = "";
+          for (const sub of subs) {
+            if ((buf + " " + sub).length <= 150) buf = buf ? buf + " " + sub : sub;
+            else { if (buf) out.push(buf); buf = sub; }
+          }
+          if (buf) out.push(buf);
+        }
+      }
+      return out.slice(0, 12);
+    }
+
+    function loadVoicesAsync() {
+      return new Promise(resolve => {
+        if (!("speechSynthesis" in window)) return resolve([]);
+        const cur = speechSynthesis.getVoices();
+        if (cur && cur.length > 0) { _browserVoicesLoaded = true; return resolve(cur); }
+        let done = false;
+        const finish = () => { if (!done) { done = true; _browserVoicesLoaded = true; resolve(speechSynthesis.getVoices() || []); } };
+        speechSynthesis.addEventListener("voiceschanged", finish, { once: true });
+        setTimeout(finish, 900);
+      });
+    }
+
+    // Check health for Azure Neural TTS availability too
+    const _rawProbeV92 = probeLiqatyApi;
+    probeLiqatyApi = async function(force = false) {
+      await _rawProbeV92(force);
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/health`, { headers: getApiHeaders() });
+        if (res.ok) {
+          const d = await res.json();
+          _azureTtsConfigured = Boolean(d.azureTtsConfigured);
+        }
+      } catch (_) {}
+    };
+
+    // Upgrade stopSpeaking so chunked speech cancels cleanly
+    const _rawStopV92 = stopSpeaking;
+    stopSpeaking = function() {
+      _voiceChunkCancel = true;
+      _rawStopV92();
+    };
+
+    // Upgrade speakText: try Gemini TTS -> Azure Saudi Neural TTS -> Smart Best-Scored Local Neural Voice
+    speakText = async function(text) {
+      const clean = cleanForSpeech(text);
+      if (!clean) return;
+      stopSpeaking();
+      _voiceChunkCancel = false;
+
+      if (hasLiveGeminiCap() || _azureTtsConfigured) {
+        const cacheKey = `${aiGeminiVoice}::${clean}`;
+        try {
+          setAIOrbState("speaking", "يجهّز الصوت الواقعي...");
+          let blob = aiTtsCache.get(cacheKey);
+          if (!blob) {
+            aiAudioAbort = new AbortController();
+            const res = await fetch(`${LIQATY_API_BASE}/api/tts`, {
+              method: "POST",
+              headers: getApiHeaders(),
+              body: JSON.stringify({ text: clean.slice(0, 950), voice: aiGeminiVoice }),
+              signal: aiAudioAbort.signal
+            });
+            aiAudioAbort = null;
+            if (!res.ok) throw new Error("TTS HTTP " + res.status);
+            blob = await res.blob();
+            if (aiTtsCache.size > 24) {
+              aiTtsCache.delete(aiTtsCache.keys().next().value);
+            }
+            aiTtsCache.set(cacheKey, blob);
+          }
+          const objUrl = URL.createObjectURL(blob);
+          const audio = new Audio(objUrl);
+          audio.playbackRate = aiSpeechRate;
+          aiAudioEl = audio;
+          audio.onplay = () => setAIOrbState("speaking", "يتحدث بصوت بشري واقعي...");
+          audio.onended = () => {
+            URL.revokeObjectURL(objUrl);
+            if (aiAudioEl === audio) aiAudioEl = null;
+            if (!aiListening) setAIOrbState("idle", "جاهز للاستماع");
+          };
+          audio.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            if (aiAudioEl === audio) aiAudioEl = null;
+            fallbackBrowserSpeak(clean);
+          };
+          await audio.play();
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      fallbackBrowserSpeak(clean);
+    };
+
+    // Dramatically upgraded smart fallback: async voice load + Natural/Neural scoring + sentence chunk pauses
+    fallbackBrowserSpeak = async function(clean) {
+      if (!("speechSynthesis" in window)) {
+        setAIOrbState("idle", "المتصفح لا يدعم الصوت");
+        return;
+      }
+      _voiceChunkCancel = false;
+      try { speechSynthesis.cancel(); } catch (_) {}
+      await loadVoicesAsync();
+      const best = pickBestArabicVoice();
+      const chunks = splitArabicSentences(clean);
+      if (!chunks.length) return;
+
+      const voiceLabel = best ? best.name.replace(/Microsoft |Google |Online \(Natural\)|\- Arabic.*/gi, "").trim() : "العربي";
+      let idx = 0;
+
+      const speakNext = () => {
+        if (_voiceChunkCancel || idx >= chunks.length) {
+          if (!aiListening) setAIOrbState("idle", "جاهز للاستماع");
+          return;
+        }
+        const utt = new SpeechSynthesisUtterance(chunks[idx++]);
+        utt.lang = best?.lang || "ar-SA";
+        if (best) utt.voice = best;
+        // Slightly warm natural cadence
+        utt.rate = Math.max(0.75, Math.min(1.25, (aiSpeechRate || 1.0) * 0.96));
+        utt.pitch = 0.98;
+        utt.onstart = () => setAIOrbState("speaking", `يتحدث بصوت ${voiceLabel}...`);
+        utt.onend = () => {
+          if (_voiceChunkCancel) return;
+          if (idx < chunks.length) setTimeout(speakNext, 130);
+          else if (!aiListening) setAIOrbState("idle", "جاهز للاستماع");
+        };
+        utt.onerror = () => {
+          if (_voiceChunkCancel) return;
+          if (idx < chunks.length) setTimeout(speakNext, 90);
+          else if (!aiListening) setAIOrbState("idle", "جاهز للاستماع");
+        };
+        try { speechSynthesis.speak(utt); } catch (_) { setAIOrbState("idle", "جاهز للاستماع"); }
+      };
+      speakNext();
+    };
+
+    // Add Local Neural Voice Picker directly into AI Settings modal!
+    const _rawOpenAISettingsV92 = openAISettingsModal;
+    openAISettingsModal = function() {
+      _rawOpenAISettingsV92();
+      setTimeout(async () => {
+        const mc = document.getElementById("modal-content");
+        if (!mc || document.getElementById("local-voice-picker-box")) return;
+        await loadVoicesAsync();
+        const arVoices = getBestArabicVoices();
+        const box = document.createElement("div");
+        box.id = "local-voice-picker-box";
+        box.className = "card card-tight mb-2";
+        box.style.marginTop = "12px";
+        box.style.borderColor = "rgba(56,189,248,0.4)";
+        if (arVoices.length) {
+          const bestName = _preferredLocalVoiceName || arVoices[0].voice.name;
+          box.innerHTML = `
+            <strong style="font-size:0.86rem;display:block;margin-bottom:5px;">🎙️ اختيار أفضل صوت عربي في جهازك (مجاني)</strong>
+            <div class="muted" style="font-size:0.74rem;margin-bottom:8px;">نصيحة: على متصفح <strong>Microsoft Edge</strong> يظهر صوت <strong>Hamed / Zariyah Natural</strong> السعودي مجاناً وبجودة ممتازة جداً!</div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <select class="select" id="local-voice-select" style="flex:1;min-width:190px;" onchange="setPreferredLocalVoice(this.value)">
+                ${arVoices.map(({ voice, score }) => `<option value="${escapeHtml(voice.name)}" ${voice.name === bestName ? "selected" : ""}>${escapeHtml(voice.name)} (${escapeHtml(voice.lang)})${score >= 120 ? " ⭐ طبيعي" : ""}</option>`).join("")}
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="fallbackBrowserSpeak('هلا بك في لياقتي! أنا مدربك الذكي، جاهز نبدأ اليوم؟')">🔊 جرّب</button>
+            </div>`;
+        } else {
+          box.innerHTML = `<strong style="font-size:0.84rem;">🎙️ لا توجد أصوات عربية مثبتة على جهازك حالياً</strong><div class="muted" style="font-size:0.75rem;margin-top:4px;">افتح الموقع من <strong>Microsoft Edge</strong> (فيه صوت Hamed السعودي الطبيعي مجاناً) أو أضف <code>GEMINI_API_KEY</code> أو <code>AZURE_SPEECH_KEY</code> في Cloudflare ليشتغل الصوت البشري على كل الأجهزة!</div>`;
+        }
+        mc.appendChild(box);
+      }, 60);
+    };
+
+    if ("speechSynthesis" in window) {
+      speechSynthesis.onvoiceschanged = () => { _browserVoicesLoaded = true; };
+    }
+
   </script>
 </body>
 </html>
