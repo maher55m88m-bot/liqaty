@@ -9952,6 +9952,233 @@
       if (activeTab === "meals") { renderMeals(); renderPlans(); }
     }, 950);
 
+  
+    /* ============================================================
+       v9.1: FIX AI AUTH HEADERS & ANTI-REPETITION ENGINE
+       ============================================================ */
+    let _aiLocalLastMealIds = [];
+    let _aiLocalLastReply = "";
+
+    // CRITICAL FIX: Attach Cloudflare Cloud Bearer Token to ALL AI API calls (/api/chat, /api/tts, /api/analyze-meal, /api/fridge, /api/weekly-report)
+    const _rawGetApiHeadersV91 = getApiHeaders;
+    getApiHeaders = function(extra = {}) {
+      const h = _rawGetApiHeadersV91(extra);
+      const tok = typeof getCloudToken === "function" ? getCloudToken() : "";
+      if (tok && !h["Authorization"]) {
+        h["Authorization"] = `Bearer ${tok}`;
+      }
+      return h;
+    };
+
+    function pickSmartCatalogSample(query, remCal) {
+      const q = String(query || "").toLowerCase();
+      const all = getAllMeals().filter(m => !isMealLockedForUser(m));
+      let pool = all;
+      if (/(فطور|صباح|افطار|إفطار)/.test(q)) pool = all.filter(m => m.type === "فطور");
+      else if (/(غداء|غدا)/.test(q)) pool = all.filter(m => m.type === "غداء");
+      else if (/(عشاء|عشا|ليل)/.test(q)) pool = all.filter(m => m.type === "عشاء");
+      else if (/(سناك|خفيف|حلى|قهوة)/.test(q)) pool = all.filter(m => m.type === "سناك");
+      if (pool.length < 6) pool = all;
+
+      const words = q.split(/\s+/).filter(w => w.length >= 3);
+      const scored = pool.map(m => {
+        let s = Math.random() * 2;
+        if (m.cal <= Math.max(380, remCal + 120)) s += 2;
+        const hay = (m.name + " " + (m.desc || "") + " " + (m.tags || []).join(" ")).toLowerCase();
+        for (const w of words) {
+          if (hay.includes(w)) s += 6;
+        }
+        return { m, s };
+      });
+      scored.sort((a, b) => b.s - a.s);
+      return scored.slice(0, 26).map(({ m }) => ({
+        id: m.id, name: m.name, cal: m.cal, prot: m.prot, type: m.type
+      }));
+    }
+
+    function pickVariant(options) {
+      const filtered = options.filter(o => o !== _aiLocalLastReply);
+      const arr = filtered.length ? filtered : options;
+      const chosen = arr[Math.floor(Math.random() * arr.length)];
+      _aiLocalLastReply = chosen;
+      return chosen;
+    }
+
+    // Upgrade sendAIMessage: real auth header, anti-repetition history, honest 401/402 handling, smart catalog sample
+    sendAIMessage = async function(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!isProUser()) return openProUpgradeModal("المدرب الذكي AI");
+      unlockAudioPlayback();
+      const inp = document.getElementById("ai-input");
+      const text = (inp.value || "").trim();
+      if (!text) return;
+      inp.value = "";
+
+      const hist = getAIChatHistory();
+      // Exclude initial canned greeting from AI history so the model focuses on real conversation
+      const realTurns = hist.filter((h, idx) => !(idx === 0 && h.role === "ai" && /أنا مدرب لياقتي الذكي/.test(h.text || "")));
+      const avoidReplies = realTurns.filter(h => h.role === "ai").slice(-3).map(h => h.text);
+
+      hist.push({ role: "user", text });
+      saveState();
+      renderAIChat();
+      setAIOrbState("speaking", "يفكّر في إجابة مخصّصة لك...");
+
+      let reply = null;
+      let authBlocked = false;
+
+      try {
+        const ctx = buildLiveContext();
+        const catalogSample = pickSmartCatalogSample(text, ctx.remCal);
+        const res = await fetch(`${LIQATY_API_BASE}/api/chat`, {
+          method: "POST",
+          headers: getApiHeaders(),
+          body: JSON.stringify({
+            message: text,
+            context: ctx,
+            history: realTurns.slice(-10).map(h => ({ role: h.role, text: h.text })),
+            avoidReplies,
+            catalogSample
+          })
+        });
+
+        if (res.status === 401 || res.status === 402) {
+          authBlocked = true;
+          const errData = await res.json().catch(() => ({}));
+          reply = {
+            text: errData.error || (res.status === 401
+              ? "سجّل الدخول بحسابك السحابي أولاً لتفعيل المدرب الذكي AI!"
+              : "المدرب الذكي AI متاح ضمن باقة Liqaty Pro — اشترك أو فعّل الكود لفتحه فوراً."),
+            executedActions: []
+          };
+          if (res.status === 402) setTimeout(() => openProUpgradeModal("المدرب الذكي AI"), 450);
+        } else if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply && String(data.reply).trim()) {
+            aiCloudAvailable = true;
+            const { executed, suggestedMeals } = executeAIActions(data.actions);
+            reply = {
+              text: String(data.reply).trim(),
+              voiceText: data.voiceText || data.reply,
+              meals: suggestedMeals,
+              executedActions: executed
+            };
+          }
+        } else {
+          aiCloudLastFailAt = Date.now();
+        }
+      } catch (_) {
+        aiCloudAvailable = false;
+        aiCloudLastFailAt = Date.now();
+      }
+
+      if (!reply && !authBlocked) {
+        reply = runLocalAICoach(text);
+      }
+
+      hist.push({
+        role: "ai",
+        text: reply.text,
+        voiceText: reply.voiceText || reply.text,
+        meals: reply.meals || [],
+        executedActions: reply.executedActions || []
+      });
+      if (hist.length > 60) state.aiChat = hist.slice(-60);
+      saveState();
+      renderAIChat();
+      if (aiVoiceAutoSpeak && !authBlocked) speakText(reply.voiceText || reply.text);
+      else setAIOrbState("idle", "جاهز للاستماع");
+    };
+
+    // Upgrade offline fallback coach: wide topic coverage + zero repeated meals or canned phrases
+    const _rawLocalCoachV91 = runLocalAICoach;
+    runLocalAICoach = function(raw) {
+      const q = String(raw || "").trim().toLowerCase();
+      const ctx = buildLiveContext();
+
+      // Greetings
+      if (/^(هلا|اهلا|أهلا|سلام|السلام عليكم|مرحبا|صباح الخير|مساء الخير|كيفك|شلونك|وش اخبارك|هاي)/.test(q) && q.length < 32) {
+        return { text: pickVariant([
+          `هلا بك يا ${ctx.userName.split(" ")[0]}! وش هدفك اليوم — وجبة جديدة، تمرين، ولا نحسب سعرات؟`,
+          `يا هلا والله! باقي لك اليوم ${fmtNum(Math.max(0, ctx.remCal))} سعرة و${Math.max(0, ctx.remProt)} جم بروتين. آمرني وش تحتاج؟`,
+          `مرحباً! كيف ماشي يومك مع الأكل والتمرين؟ اسألني عن أي شيء محدد وأرد عليك فوراً.`
+        ]) };
+      }
+
+      // Specific nutrition/fitness Q&A (before falling back to generic)
+      if (/(كرياتين|creatine)/.test(q)) {
+        return { text: "الكرياتين مونوهيدرات من أكثر المكملات أماناً وفعالية: خذ 3 إلى 5 جرام يومياً في أي وقت (مع الأكل أو بعد التمرين)، وزد شرب الماء اليومي — النتائج تظهر خلال 3–4 أسابيع من الانتظام." };
+      }
+      if (/(واي بروتين|بروتين باودر|مكمل|أوميجا|فيتامين)/.test(q)) {
+        return { text: `الواي بروتين يسهّل عليك إكمال احتياجك اليومي (باقي لك اليوم ${Math.max(0, ctx.remProt)} جم بروتين) خصوصاً بعد التمرين. الأساس دائماً الأكل الحقيقي مثل الدجاج والبيض والزبادي اليوناني، والمكمل يغطي النقص فقط.` };
+      }
+      if (/(تنشيف|حرق الدهون|انزل وزني|أنزل وزني|خسارة وزن|رجيم|دايت|كرش)/.test(q)) {
+        return { text: `أسرع طريقة صحية للتنشيف: التزم بعجز 400–500 سعرة يومياً (هدفك الحالي ${fmtNum(ctx.targetCal)} سعرة)، ارفع البروتين إلى ${ctx.targetProt} جم للحفاظ على العضل، وامشِ 8–10 آلاف خطوة مع تمارين المقاومة.` };
+      }
+      if (/(تضخيم|زيادة وزن|ابني عضل|أبني عضل|نحيف)/.test(q)) {
+        return { text: `للتضخيم النظيف: كل أعلى من احتياجك بـ 250–350 سعرة يومياً، ركّز على ${ctx.targetProt} جم بروتين يومياً وتدرّج في الأوزان (Progressive Overload) مع نوم 7–8 ساعات.` };
+      }
+      if (/(صيام|متقطع|رمضان|جوع الصبح)/.test(q)) {
+        return { text: "الصيام المتقطع (16/8) أداة لتنظيم السعرات وليس سحراً — الأهم إجمالي سعراتك وبروتينك داخل نافذة الأكل. في فترة الصيام اشرب ماء وقهوة سوداء بدون سكر." };
+      }
+      if (/(نوم|استشفاء|ارق|أرق|تعب|ارهاق|إرهاق)/.test(q)) {
+        return { text: "قلة النوم (أقل من 6 ساعات) ترفع هرمون الجوع وتبطئ الاستشفاء العضلي. حاول تنام 7–8 ساعات، وقف الكافيين قبل النوم بـ 6–8 ساعات، وخفف الإضاءة قبل النوم." };
+      }
+      if (/(كارب|رز|خبز|مكرونة|بطاطس|نشويات)/.test(q)) {
+        return { text: "الرز والبطاطس والشوفان مو عدوك! هي وقود التمرين. المهم هو الكمية ضمن سعراتك اليومية — مثلاً قبل التمرين بـ 1–2 ساعة خذ كارب سهل الهضم مثل موزة أو شوفان أو رز أبيض." };
+      }
+      if (/(ألم|اصابة|إصابة|ظهر|ركبة|كتف)/.test(q)) {
+        return { text: "لو فيه ألم حاد أو مفاجئ، وقف التمرين فوراً ولا تضغط على المفصل. استبدله بحركة خفيفة لا تسبب ألماً، وإذا استمر أكثر من أيام راجع طبيباً أو أخصائي علاج طبيعي." };
+      }
+
+      // Fresh meal suggestions across ALL 200 meals without repeating recent picks
+      let cat = null;
+      if (/(فطور|صباح|افطار|إفطار)/.test(q)) cat = "فطور";
+      else if (/(غداء|غدا)/.test(q)) cat = "غداء";
+      else if (/(عشاء|عشا|ليل|قبل النوم)/.test(q)) cat = "عشاء";
+      else if (/(سناك|خفيف|جوعان|حلى|قهوة|بين الوجبات)/.test(q)) cat = "سناك";
+      if (cat || /(اكل|آكل|وجبه|وجبة|اقترح|جوع|متبقي|عالي البروتين|سريع|نباتي|سعودي)/.test(q)) {
+        let pool = getAllMeals().filter(m => !isMealLockedForUser(m));
+        if (cat) pool = pool.filter(m => m.type === cat);
+        if (/(نباتي)/.test(q)) pool = pool.filter(m => (m.tags || []).includes("نباتي"));
+        if (/(سريع)/.test(q)) pool = pool.filter(m => (m.tags || []).includes("سريع"));
+        if (/(تنشيف|قليل السعرات|منخفض)/.test(q)) pool = pool.filter(m => m.cal <= 420);
+        const fresh = pool.filter(m => !_aiLocalLastMealIds.includes(m.id));
+        if (fresh.length >= 2) pool = fresh;
+        if (/(بروتين)/.test(q)) pool = [...pool].sort((a, b) => b.prot - a.prot).slice(0, 12);
+        const picks = pool.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+        _aiLocalLastMealIds = [..._aiLocalLastMealIds, ...picks.map(p => p.id)].slice(-8);
+        return {
+          text: pickVariant([
+            `هذي وجبتين ${cat || "مناسبة"} مختلفة تناسب وضعك الآن (${fmtNum(Math.max(0, ctx.remCal))} سعرة متبقية):`,
+            `اخترت لك خيارين ${cat || "صحيين"} جدد ما اقترحتهم عليك قبل شوي:`,
+            `جرّب وحدة من هالاقتراحات ${cat || "الخفيفة والمشبعة"} لليوم:`
+          ]),
+          meals: picks
+        };
+      }
+
+      // Delegate water/food-log/scanner/fridge/timer/summary/gym/bmi to original handler
+      const res = _rawLocalCoachV91(raw);
+      // Avoid repeating exact generic fallback
+      if (/جرب تقول لي مثلاً/.test(res.text || "")) {
+        return { text: pickVariant([
+          `ما وصلت لي تفاصيل سؤالك «${raw.slice(0, 40)}» — اكتب لي هدفك أو سؤالك بشكل أوضح (مثلاً: كيف أنزل وزني؟، وش فطور سريع عالي البروتين؟، أو كم سعره في وجبة معينة؟).`,
+          `تأكد أنك متّصل بالإنترنت عشان يجاوبك الذكاء الكامل! وحالياً تقدر تسألني عن السعرات، التنشيف، التضخيم، الكرياتين، جدول تمرينك، أو تسجيل وجباتك والماء.`
+        ]) };
+      }
+      return res;
+    };
+
+    // Ensure probeLiqatyApi runs with fresh auth token when switching to AI tab
+    const _rawSwitchV91 = switchTab;
+    switchTab = function(tabId) {
+      _rawSwitchV91(tabId);
+      if (tabId === "ai") {
+        aiCloudAvailable = null;
+      }
+    };
+
   </script>
 </body>
 </html>
