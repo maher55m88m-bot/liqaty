@@ -2414,6 +2414,82 @@
     .footer-links button:hover { color: var(--primary-bright); }
     .admin-tab-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     @media (max-width: 600px) { .pricing-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ================= v9.0: PRO-FIRST, APPLE PAY, MEAL LOCKS & 3-STEP ONBOARDING ================= */
+    .reg-steps { display: flex; gap: 6px; margin-bottom: 14px; }
+    .reg-step-pill {
+      flex: 1; text-align: center; padding: 6px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; color: var(--muted);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .reg-step-pill.active {
+      background: color-mix(in srgb, var(--primary) 18%, var(--surface-soft));
+      border-color: var(--primary); color: var(--primary-bright);
+    }
+    .reg-step-pill.done {
+      background: color-mix(in srgb, var(--gold) 14%, var(--surface-soft));
+      border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); color: var(--gold);
+    }
+    .reg-step-pane { display: none; }
+    .reg-step-pane.active { display: block; animation: fadeIn 0.22s ease; }
+    .reg-summary-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px;
+    }
+    .reg-sum-box {
+      padding: 10px 8px; border-radius: 12px; text-align: center;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .reg-sum-box strong { display: block; font-size: 1.02rem; font-weight: 900; color: var(--text); }
+    .reg-sum-box span { font-size: 0.7rem; color: var(--muted); }
+    .btn-apple-pay {
+      width: 100%; padding: 13px 16px; border-radius: 14px;
+      background: #000000; color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Cairo", sans-serif;
+      font-size: 0.98rem; font-weight: 800; letter-spacing: 0.01em;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-apple-pay:hover { transform: translateY(-1px); opacity: 0.93; }
+    .btn-apple-pay:disabled { opacity: 0.6; cursor: wait; }
+    .pay-brands { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 8px 0 4px; }
+    .pay-brand {
+      padding: 3px 9px; border-radius: 8px; font-size: 0.7rem; font-weight: 800;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--text);
+    }
+    .price-card { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .price-card:hover { transform: translateY(-2px); }
+    .price-card.selected {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 45%, transparent), 0 12px 26px rgba(234,179,8,0.16);
+    }
+    .meal-card.pro-locked { position: relative; overflow: hidden; }
+    .meal-card.pro-locked .meal-desc,
+    .meal-card.pro-locked .meal-macros-strip { filter: blur(4px); user-select: none; opacity: 0.65; }
+    .meal-pro-lock-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 900;
+      background: linear-gradient(135deg, #facc15, #d97706); color: #0b0f14;
+    }
+    .meals-pro-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 16px; border-radius: 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(234,179,8,0.14), rgba(16,185,129,0.08));
+      border: 1px solid rgba(250,204,21,0.38);
+    }
+    .ai-pro-gate {
+      display: none; text-align: center; padding: 34px 20px; border-radius: 22px;
+      background: linear-gradient(160deg, rgba(234,179,8,0.12), rgba(16,185,129,0.07));
+      border: 1.5px solid rgba(250,204,21,0.42); margin: 8px 0 18px;
+    }
+    .plan-card.pro-locked { border-color: rgba(250,204,21,0.35); }
+    .beta-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.4); color: #7dd3fc;
+    }
+    @media (max-width: 520px) { .reg-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -2767,16 +2843,23 @@
           </form>
 
           <!-- Register Form -->
-          <form id="register-form" class="auth-form-panel" onsubmit="handleRegister(event)">
-            <div class="form-group">
-              <label class="form-label" for="reg-name">الاسم الكامل</label>
-              <input class="input" type="text" id="reg-name" required minlength="2" maxlength="40" placeholder="اكتب اسمك هنا" />
+          <form id="register-form" class="auth-form-panel" onsubmit="handleRegister(event)" novalidate>
+            <div class="reg-steps" aria-label="خطوات إنشاء الحساب">
+              <div class="reg-step-pill active" id="rstep-pill-1">1. الحساب</div>
+              <div class="reg-step-pill" id="rstep-pill-2">2. جسمك</div>
+              <div class="reg-step-pill" id="rstep-pill-3">3. التأكيد</div>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="reg-email">البريد الإلكتروني</label>
-              <input class="input" type="email" id="reg-email" required placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:right;" />
-            </div>
-            <div class="form-grid">
+
+            <!-- Step 1: Credentials -->
+            <div class="reg-step-pane active" id="rstep-1">
+              <div class="form-group">
+                <label class="form-label" for="reg-name">الاسم الكامل</label>
+                <input class="input" type="text" id="reg-name" required minlength="2" maxlength="40" placeholder="اكتب اسمك هنا" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-email">البريد الإلكتروني</label>
+                <input class="input" type="email" id="reg-email" required placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:right;" />
+              </div>
               <div class="form-group">
                 <label class="form-label" for="reg-pass">كلمة المرور</label>
                 <div class="pass-wrap">
@@ -2788,25 +2871,94 @@
                 <div class="pw-meter"><div class="pw-meter-fill" id="pw-meter-fill"></div></div>
               </div>
               <div class="form-group">
-                <label class="form-label" for="reg-goal">هدفك الأساسي</label>
-                <select class="select" id="reg-goal">
-                  <option value="-400">تنشيف / خسارة دهون</option>
-                  <option value="0" selected>ثبات ولياقة</option>
-                  <option value="350">تضخيم وبناء عضل</option>
+                <label class="form-label">اختر لون ملفك الشخصي</label>
+                <div class="avatar-swatches" id="avatar-swatches">
+                  <button type="button" class="swatch active" data-grad="linear-gradient(135deg,#34d399,#059669)" style="background:linear-gradient(135deg,#34d399,#059669);" onclick="pickAvatarColor(this)">م</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#38bdf8,#0284c7)" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" onclick="pickAvatarColor(this)">ل</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#facc15,#ca8a04)" style="background:linear-gradient(135deg,#facc15,#ca8a04);" onclick="pickAvatarColor(this)">ط</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#c4b5fd,#7c3aed)" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed);" onclick="pickAvatarColor(this)">ن</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#fda4af,#e11d48)" style="background:linear-gradient(135deg,#fda4af,#e11d48);" onclick="pickAvatarColor(this)">س</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" onclick="goRegStep(2)">التالي: أسئلة جسمك ←</button>
+            </div>
+
+            <!-- Step 2: Body & Fitness Questionnaire -->
+            <div class="reg-step-pane" id="rstep-2">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="reg-gender">الجنس</label>
+                  <select class="select" id="reg-gender">
+                    <option value="male" selected>ذكر</option>
+                    <option value="female">أنثى</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-age">العمر (سنة)</label>
+                  <input class="input tabular" type="number" id="reg-age" min="13" max="90" value="25" required placeholder="25" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="reg-height">الطول (سم)</label>
+                  <input class="input tabular" type="number" id="reg-height" min="120" max="230" value="175" required placeholder="175" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-weight">الوزن الحالي (كجم)</label>
+                  <input class="input tabular" type="number" id="reg-weight" min="30" max="250" step="0.5" value="75" required placeholder="75" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="reg-target-weight">الوزن المستهدف (كجم)</label>
+                  <input class="input tabular" type="number" id="reg-target-weight" min="30" max="250" step="0.5" value="70" placeholder="70" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-goal">هدفك الأساسي</label>
+                  <select class="select" id="reg-goal">
+                    <option value="-400">تنشيف / خسارة دهون</option>
+                    <option value="0" selected>ثبات ولياقة</option>
+                    <option value="350">تضخيم وبناء عضل</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-activity">مستوى نشاطك اليومي</label>
+                <select class="select" id="reg-activity">
+                  <option value="1.2">خامل (قليل الحركة)</option>
+                  <option value="1.375">خفيف (تمرين 1–3 أيام)</option>
+                  <option value="1.55" selected>متوسط (تمرين 3–5 أيام)</option>
+                  <option value="1.725">نشيط (تمرين 6–7 أيام)</option>
+                  <option value="1.9">رياضي عالي النشاط</option>
                 </select>
               </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">اختر لون ملفك الشخصي</label>
-              <div class="avatar-swatches" id="avatar-swatches">
-                <button type="button" class="swatch active" data-grad="linear-gradient(135deg,#34d399,#059669)" style="background:linear-gradient(135deg,#34d399,#059669);" onclick="pickAvatarColor(this)">م</button>
-                <button type="button" class="swatch" data-grad="linear-gradient(135deg,#38bdf8,#0284c7)" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" onclick="pickAvatarColor(this)">ل</button>
-                <button type="button" class="swatch" data-grad="linear-gradient(135deg,#facc15,#ca8a04)" style="background:linear-gradient(135deg,#facc15,#ca8a04);" onclick="pickAvatarColor(this)">ط</button>
-                <button type="button" class="swatch" data-grad="linear-gradient(135deg,#c4b5fd,#7c3aed)" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed);" onclick="pickAvatarColor(this)">ن</button>
-                <button type="button" class="swatch" data-grad="linear-gradient(135deg,#fda4af,#e11d48)" style="background:linear-gradient(135deg,#fda4af,#e11d48);" onclick="pickAvatarColor(this)">س</button>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-surface" onclick="goRegStep(1)">رجوع</button>
+                <button type="button" class="btn btn-primary" style="flex:1;" onclick="goRegStep(3)">التالي: تأكيد خطتك ←</button>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب وبدء الرحلة</button>
+
+            <!-- Step 3: Confirmation Summary + Pay Full (Pro/Apple Pay) OR Skip to Beta -->
+            <div class="reg-step-pane" id="rstep-3">
+              <div style="text-align:center;margin-bottom:8px;">
+                <div style="font-size:0.86rem;font-weight:900;color:var(--primary-bright);">✓ خطتك جاهزة — أكّد بياناتك</div>
+                <div class="muted" id="reg-confirm-sub" style="font-size:0.78rem;margin-top:2px;"></div>
+              </div>
+              <div class="reg-summary-grid tabular" id="reg-confirm-grid"></div>
+              <div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);background:color-mix(in srgb,var(--gold) 8%,var(--surface-soft));text-align:center;">
+                <div style="font-weight:900;font-size:0.88rem;color:var(--gold);margin-bottom:4px;">اختر كيف تبدأ في لياقتي</div>
+                <div class="muted" style="font-size:0.75rem;line-height:1.55;">افتح <strong>الوصول الكامل (Pro)</strong> مع المدرب AI، تصوير الوجبات و200 وجبة — أو <strong>تخطَّ</strong> وابدأ بنسخة البيتا المجانية.</div>
+              </div>
+              <button type="button" class="btn-apple-pay" style="margin-bottom:8px;" onclick="completeRegisterChoice('pro')">
+                <span style="font-size:1.15rem;"></span>
+                <span>اشترك Pro (وصول كامل) • Apple Pay</span>
+              </button>
+              <button type="button" class="btn btn-surface btn-block" onclick="completeRegisterChoice('beta')">
+                تخطي واستخدام النسخة المجانية (بيتا)
+              </button>
+              <button type="button" style="background:none;border:none;color:var(--muted);font-size:0.78rem;cursor:pointer;display:block;margin:10px auto 0;font-weight:700;" onclick="goRegStep(2)">← تعديل العمر أو الطول أو الوزن</button>
+            </div>
+
             <p class="muted" style="text-align:center;font-size:0.84rem;margin-top:14px;">
               عندك حساب؟ <button type="button" style="background:none;border:none;color:var(--primary-bright);font-weight:700;cursor:pointer;" onclick="setAuthMode('login')">سجّل دخولك</button>
             </p>
@@ -2847,7 +2999,7 @@
         </button>
         <button class="nav-btn" data-tab="ai" onclick="switchTab('ai')">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-          المدرب AI
+          المدرب AI <span class="pro-tag">PRO</span>
         </button>
         <button class="nav-btn" data-tab="calc" onclick="switchTab('calc')">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3s4 4.2 4 8a4 4 0 1 1-8 0c0-1.6.7-3.2 1.6-4.5.3 1.4 1.2 2.2 1.9 2.5C11.2 7.5 12 5 12 3z"/></svg>
@@ -2937,9 +3089,9 @@
         <button type="button" class="qt-card" onclick="openBarcodeScannerModal()"><span class="qt-ico">🏷️</span><span>الباركود <span class="pro-tag">PRO</span></span></button>
         <button type="button" class="qt-card" onclick="openFridgeModal()"><span class="qt-ico">🧊</span><span>الثلاجة <span class="pro-tag">PRO</span></span></button>
         <button type="button" class="qt-card" onclick="openWeeklyPlannerModal()"><span class="qt-ico">📅</span><span>خطة الأسبوع <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico">🛒</span><span>التسوق</span></button>
-        <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico">🏃</span><span id="qt-steps-lbl">الخطوات</span></button>
-        <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico">📋</span><span>انسخ أمس</span></button>
+        <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico">🛒</span><span>التسوق <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico">🏃</span><span id="qt-steps-lbl">الخطوات</span> <span class="pro-tag">PRO</span></button>
+        <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico">📋</span><span>انسخ أمس <span class="pro-tag">PRO</span></span></button>
       </div>
 
       <div class="bento-hero">
@@ -3545,6 +3697,28 @@
           <button class="btn btn-surface btn-sm" onclick="clearAIChat()">محادثة جديدة</button>
         </div>
       </div>
+      <div id="ai-pro-gate" class="ai-pro-gate">
+        <div style="font-size:3rem;margin-bottom:10px;">🤖🔒</div>
+        <h2 style="margin:0 0 8px;font-size:1.45rem;">المدرب الصوتي AI ضمن باقة Liqaty Pro</h2>
+        <p class="muted" style="max-width:460px;margin:0 auto 14px;font-size:0.9rem;line-height:1.75;">
+          تحدث مع مدربك بالصوت البشري الواقعي، صوّر أي وجبة لحساب سعراتها، احصل على وصفات من ثلاجتك وتقريرك الأسبوعي الذكي.
+        </p>
+        <div style="max-width:340px;margin:0 auto;">
+          <button type="button" class="btn-apple-pay" onclick="openProUpgradeModal('المدرب الذكي AI والصوت الواقعي')">
+            <span style="font-size:1.15rem;"></span>
+            <span>اشترك في Liqaty Pro الآن</span>
+          </button>
+          <div class="pay-brands">
+            <span class="pay-brand"> Apple Pay</span>
+            <span class="pay-brand">مدى</span>
+            <span class="pay-brand">Visa</span>
+            <span class="pay-brand">كود تفعيل</span>
+          </div>
+          <div class="muted" style="font-size:0.74rem;margin-top:6px;">تبدأ الباقات من 19 ر.س/شهر • 49 ر.س/سنة • 99 ر.س مدى الحياة</div>
+        </div>
+      </div>
+
+      <div id="ai-pro-unlocked">
 
       <div class="ai-layout">
         <div class="ai-orb-panel">
@@ -3632,6 +3806,8 @@
             <button type="submit" class="btn btn-primary btn-sm" style="height:42px;padding:0 16px;">إرسال</button>
           </form>
         </div>
+      </div>
+    
       </div>
     </section>
   </main>
@@ -9226,6 +9402,552 @@
 
     // Boot v8.0 hooks
     setTimeout(() => { loadLiveSiteConfig(); refreshProStatus(); }, 800);
+
+  
+    /* ============================================================
+       v9.0: PRO-FIRST ENFORCEMENT, 50% MEAL LOCK, APPLE PAY CHECKOUT,
+             3-STEP REGISTRATION WIZARD (PAY OR SKIP BETA)
+       ============================================================ */
+    let selectedProPlan = "yearly";
+    let pendingRegAction = "beta";
+
+    // --- 50% Deterministic Meal Lock (balanced per category, custom meals always free) ---
+    const PRO_LOCKED_MEAL_IDS = (() => {
+      const locked = new Set();
+      const byType = {};
+      for (const m of DEFAULT_MEALS) {
+        if (!byType[m.type]) byType[m.type] = [];
+        byType[m.type].push(m.id);
+      }
+      for (const type of Object.keys(byType)) {
+        const arr = byType[type];
+        for (let i = 1; i < arr.length; i += 2) {
+          locked.add(arr[i]);
+        }
+      }
+      return locked;
+    })();
+
+    function isMealLockedForUser(mOrId) {
+      if (isProUser()) return false;
+      const id = typeof mOrId === "string" ? mOrId : (mOrId && mOrId.id);
+      if (!id) return false;
+      if (typeof mOrId === "object" && mOrId.isCustom) return false;
+      return PRO_LOCKED_MEAL_IDS.has(id);
+    }
+
+    const FREE_MENU_PLAN_IDS = new Set(["balance"]);
+    function isPlanLockedForUser(planId) {
+      if (isProUser()) return false;
+      return !FREE_MENU_PLAN_IDS.has(planId);
+    }
+
+    // --- 3-Step Registration Wizard ---
+    function readRegProfileDraft() {
+      const gender = document.getElementById("reg-gender")?.value || "male";
+      const age = Math.max(13, Math.min(90, parseInt(document.getElementById("reg-age")?.value, 10) || 25));
+      const height = Math.max(120, Math.min(230, parseFloat(document.getElementById("reg-height")?.value) || 175));
+      const weight = Math.max(30, Math.min(250, parseFloat(document.getElementById("reg-weight")?.value) || 75));
+      const targetWeight = Math.max(30, Math.min(250, parseFloat(document.getElementById("reg-target-weight")?.value) || weight));
+      const activity = parseFloat(document.getElementById("reg-activity")?.value) || 1.55;
+      const goalVal = parseFloat(document.getElementById("reg-goal")?.value);
+      const goal = Number.isFinite(goalVal) ? goalVal : 0;
+      const profile = { gender, age, height, weight, targetWeight, activity, goal, macroPreset: "balanced" };
+      computeProfileTargets(profile);
+      return profile;
+    }
+
+    function goRegStep(step) {
+      clearAuthError();
+      if (step === 2) {
+        const name = (document.getElementById("reg-name")?.value || "").trim();
+        const email = (document.getElementById("reg-email")?.value || "").trim().toLowerCase();
+        const pass = document.getElementById("reg-pass")?.value || "";
+        if (name.length < 2) return showAuthError("الرجاء إدخال اسمك الكامل.");
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showAuthError("الرجاء إدخال بريد إلكتروني صحيح.");
+        if (pass.length < 6) return showAuthError("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+      }
+      if (step === 3) {
+        const age = parseInt(document.getElementById("reg-age")?.value, 10);
+        const height = parseFloat(document.getElementById("reg-height")?.value);
+        const weight = parseFloat(document.getElementById("reg-weight")?.value);
+        if (!age || age < 13 || age > 90) return showAuthError("أدخل عمرك الصحيح (13–90 سنة).");
+        if (!height || height < 120 || height > 230) return showAuthError("أدخل طولك الصحيح بالسنتيمتر (120–230).");
+        if (!weight || weight < 30 || weight > 250) return showAuthError("أدخل وزنك الصحيح بالكيلوجرام (30–250).");
+
+        const p = readRegProfileDraft();
+        const goalTxt = p.goal < 0 ? "تنشيف / خسارة دهون" : (p.goal > 0 ? "تضخيم وبناء عضل" : "ثبات ولياقة");
+        const subEl = document.getElementById("reg-confirm-sub");
+        if (subEl) subEl.textContent = `${p.gender === "male" ? "ذكر" : "أنثى"} • ${p.age} سنة • ${p.height} سم • ${p.weight} كجم → هدفك: ${p.targetWeight} كجم (${goalTxt})`;
+        const gridEl = document.getElementById("reg-confirm-grid");
+        if (gridEl) {
+          gridEl.innerHTML = `
+            <div class="reg-sum-box"><strong class="text-primary">${fmtNum(p.targetCal)}</strong><span>سعرة يومياً</span></div>
+            <div class="reg-sum-box"><strong>${p.targetProt}g</strong><span>بروتين</span></div>
+            <div class="reg-sum-box"><strong>${p.targetCarb}g</strong><span>كارب</span></div>
+            <div class="reg-sum-box"><strong>${p.targetFat}g</strong><span>دهون صحية</span></div>
+            <div class="reg-sum-box"><strong>${p.waterTarget} أكواب</strong><span>ماء يومياً</span></div>
+            <div class="reg-sum-box"><strong>${fmtNum(p.bmr)}</strong><span>معدل الأيض</span></div>
+          `;
+        }
+      }
+      for (let i = 1; i <= 3; i++) {
+        const pane = document.getElementById("rstep-" + i);
+        const pill = document.getElementById("rstep-pill-" + i);
+        if (pane) pane.classList.toggle("active", i === step);
+        if (pill) {
+          pill.classList.toggle("active", i === step);
+          pill.classList.toggle("done", i < step);
+        }
+      }
+    }
+
+    function completeRegisterChoice(mode) {
+      pendingRegAction = mode === "pro" ? "pro" : "beta";
+      handleRegister({ preventDefault() {} });
+    }
+
+    handleRegister = async function(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      clearAuthError();
+      const name = (document.getElementById("reg-name")?.value || "").trim();
+      const email = (document.getElementById("reg-email")?.value || "").trim().toLowerCase();
+      const pass = document.getElementById("reg-pass")?.value || "";
+      if (!name || name.length < 2 || !email || pass.length < 6) {
+        goRegStep(1);
+        return showAuthError("يرجى تعبئة الاسم والبريد الإلكتروني وكلمة مرور من 6 أحرف على الأقل.");
+      }
+
+      const regProfile = readRegProfileDraft();
+      const initState = createDefaultState();
+      initState.profile = Object.assign({}, initState.profile, regProfile);
+      initState.weightHistory = [{ date: getLocalDateKey(), weight: regProfile.weight }];
+      computeProfileTargets(initState.profile);
+
+      const postRegister = () => {
+        showView("app");
+        updateAiProGateUI();
+        if (pendingRegAction === "pro" && !isOwnerAccount()) {
+          setTimeout(() => openProUpgradeModal("تفعيل باقة Liqaty Pro — الوصول الكامل"), 220);
+          showToast(`أهلاً يا ${name.split(" ")[0]}! خطتك جاهزة (${fmtNum(initState.profile.targetCal)} سعرة/يوم) — أكمل اشتراكك الآن`);
+        } else {
+          showToast(`أهلاً يا ${name.split(" ")[0]}! تم إنشاء حسابك على نسخة البيتا المجانية — هدفك ${fmtNum(initState.profile.targetCal)} سعرة/يوم ✓`);
+        }
+        pendingRegAction = "beta";
+      };
+
+      // Primary: Cloudflare KV Cloud Account (multi-device sync!)
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password: pass, avatarGrad: selectedAvatarGrad, initialState: initState })
+        });
+        const data = await res.json();
+        if (res.status === 409) {
+          goRegStep(1);
+          return showAuthError(data.error || "هذا البريد مسجّل مسبقاً — سجّل الدخول به مباشرة.");
+        }
+        if (res.ok && data.token && data.user) {
+          setCloudToken(data.token, true);
+          setSession(data.user, true);
+          state = initState;
+          _origSaveState();
+          postRegister();
+          return;
+        }
+      } catch (_) {}
+
+      // Fallback local account if offline
+      const users = loadUsers();
+      if (users.some(u => u.email === email)) {
+        goRegStep(1);
+        return showAuthError("هذا البريد الإلكتروني مسجّل مسبقاً — جرّب تسجيل الدخول.");
+      }
+      const salt = makeSalt();
+      const passHash = await hashPassword(pass, salt);
+      const user = { id: "u_" + Date.now().toString(36), name, email, salt, passHash, avatarGrad: selectedAvatarGrad, createdAt: getLocalDateKey() };
+      users.push(user);
+      saveUsers(users);
+      setSession({ id: user.id, name: user.name, email: user.email, avatarGrad: user.avatarGrad, isGuest: false, tier: "free" }, true);
+      state = initState;
+      saveState();
+      postRegister();
+    };
+
+    const _rawSetAuthModeV9 = setAuthMode;
+    setAuthMode = function(mode) {
+      _rawSetAuthModeV9(mode);
+      if (mode === "register") goRegStep(1);
+    };
+
+    // --- Enforce AI Coach Pro Gate UI & Functions ---
+    function updateAiProGateUI() {
+      const gate = document.getElementById("ai-pro-gate");
+      const wrap = document.getElementById("ai-pro-unlocked");
+      if (!gate || !wrap) return;
+      const unlocked = isProUser();
+      gate.style.display = unlocked ? "none" : "block";
+      wrap.style.display = unlocked ? "block" : "none";
+    }
+
+    const _rawSwitchTabV9 = switchTab;
+    switchTab = function(tabId) {
+      _rawSwitchTabV9(tabId);
+      if (tabId === "ai") updateAiProGateUI();
+    };
+
+    const _rawSendAI = sendAIMessage;
+    sendAIMessage = function(...args) {
+      if (!isProUser()) return openProUpgradeModal("المدرب الذكي AI");
+      return _rawSendAI.apply(this, args);
+    };
+    const _rawAskQuick = askQuickPrompt;
+    askQuickPrompt = function(...args) {
+      if (!isProUser()) return openProUpgradeModal("المدرب الذكي AI");
+      return _rawAskQuick.apply(this, args);
+    };
+    const _rawToggleVoice = toggleVoiceInput;
+    toggleVoiceInput = function(...args) {
+      if (!isProUser()) return openProUpgradeModal("المحادثة الصوتية مع المدرب AI");
+      return _rawToggleVoice.apply(this, args);
+    };
+    const _rawSpeakText = speakText;
+    speakText = function(...args) {
+      if (!isProUser()) return openProUpgradeModal("الصوت البشري الواقعي للمدرب AI");
+      return _rawSpeakText.apply(this, args);
+    };
+    const _rawWeeklyReport = openWeeklyReportModal;
+    openWeeklyReportModal = function() { return requirePro("التقرير الأسبوعي الذكي بالصوت", _rawWeeklyReport); };
+
+    const _rawEnterAI = enterAndOpenAI;
+    enterAndOpenAI = function() {
+      _rawEnterAI();
+      updateAiProGateUI();
+    };
+
+    // Lock additional tools behind Pro (keep basic tracker/water/calc/gym checklist free!)
+    const _rawGrocery = openGroceryListModal;
+    openGroceryListModal = function() { return requirePro("قائمة التسوق الذكية", _rawGrocery); };
+    const _rawSteps = openStepsCardioModal;
+    openStepsCardioModal = function() { return requirePro("حاسبة الخطوات والكارديو", _rawSteps); };
+    const _rawCopyYest = copyYesterdayMeals;
+    copyYesterdayMeals = function() { return requirePro("نسخ وجبات أمس بضغطة واحدة", _rawCopyYest); };
+    const _rawEditGym = openEditGymDayModal;
+    openEditGymDayModal = function(...args) { return requirePro("تعديل جدول التمارين الخاص بك", () => _rawEditGym.apply(this, args)); };
+    const _rawSuggest5 = suggestFiveMeals;
+    suggestFiveMeals = function() { return requirePro("اقتراح 5 وجبات فورية ذكية", _rawSuggest5); };
+
+    // --- Override renderMeals, openMealDetail, logMealById, suggestRandomMeal (50% PRO!) ---
+    const _rawRenderMealsV9 = renderMeals;
+    renderMeals = function() {
+      const grid = document.getElementById("meals-grid");
+      const list = getFilteredMeals();
+      if (!grid) return _rawRenderMealsV9();
+
+      const browse = document.getElementById("meals-browse-view");
+      let ban = document.getElementById("meals-pro-counter-banner");
+      if (!isProUser() && browse) {
+        const freeCount = DEFAULT_MEALS.length - PRO_LOCKED_MEAL_IDS.size;
+        const proCount = PRO_LOCKED_MEAL_IDS.size;
+        if (!ban) {
+          ban = document.createElement("div");
+          ban.id = "meals-pro-counter-banner";
+          ban.className = "meals-pro-banner";
+          grid.parentNode.insertBefore(ban, grid);
+        }
+        ban.innerHTML = `
+          <div>
+            <div style="font-weight:900;font-size:0.9rem;">🍽️ متاح لك الآن <span class="text-primary">${freeCount} وجبة مجانية (بيتا)</span> • <span style="color:var(--gold);">${proCount} وجبة حصرية في Pro</span></div>
+            <div class="muted" style="font-size:0.76rem;margin-top:2px;">افتح كامل مكتبة الـ 200 وجبة + التصوير بالذكاء + المدرب الصوتي عبر Apple Pay أو كود التفعيل.</div>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openProUpgradeModal('فتح جميع الوجبات الـ 200')">⭐ افتح الكل</button>
+        `;
+      } else if (ban) {
+        ban.remove();
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>لا توجد وجبات مطابقة</strong>جرّب تغيير البحث أو إزالة أحد الفلاتر.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => {
+        const locked = isMealLockedForUser(m);
+        const isFav = state.favorites.includes(m.id);
+        const accent = locked ? "#eab308" : (CAT_COLORS[m.type] || "#10b981");
+        const tagsHtml = (m.tags || []).slice(0, 3).map(t => {
+          let cls = "tag";
+          if (t === "سريع" || t === "منخفض السعرات") cls = "tag tag-sky";
+          else if (t === "تضخيم" || t === "قبل التمرين") cls = "tag tag-gold";
+          else if (t === "نباتي") cls = "tag tag-violet";
+          return `<span class="${cls}">${escapeHtml(t)}</span>`;
+        }).join("");
+
+        return `
+          <article class="meal-card ${locked ? "pro-locked" : ""}" style="--meal-accent:${accent};">
+            <div class="meal-card-top">
+              <div class="flex-gap" style="gap:6px;flex-wrap:wrap;">
+                <span class="meal-cat-badge">${escapeHtml(m.type)}</span>
+                <span class="muted tabular" style="font-size:0.74rem;">${m.time || 10} د</span>
+                ${m.isCustom ? '<span class="tag tag-gold">خاصة</span>' : ''}
+                ${locked ? '<span class="meal-pro-lock-chip">🔒 PRO</span>' : '<span class="beta-pill">مجاني</span>'}
+              </div>
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="${locked ? "openProUpgradeModal('وجبات Liqaty Pro')" : `toggleFavorite('${escapeHtml(m.id)}')`}" title="المفضلة" aria-label="حفظ في المفضلة">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              </button>
+            </div>
+            <div class="meal-title">${escapeHtml(m.name)}</div>
+            <div class="meal-desc">${escapeHtml(m.desc || "")}</div>
+            <div class="meal-tags">${tagsHtml}</div>
+            <div class="meal-macros-strip tabular">
+              <div><div class="mm-val text-primary">${m.cal}</div><div class="mm-lbl">سعرة</div></div>
+              <div><div class="mm-val">${m.prot}g</div><div class="mm-lbl">بروتين</div></div>
+              <div><div class="mm-val">${m.carbs}g</div><div class="mm-lbl">كارب</div></div>
+              <div><div class="mm-val">${m.fat}g</div><div class="mm-lbl">دهون</div></div>
+            </div>
+            <div class="meal-actions">
+              ${locked
+                ? `<button class="btn btn-gold btn-sm" style="flex:1;" onclick="openProUpgradeModal('وجبة: ${escapeHtml(m.name)}')">🔒 افتح مع Pro</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="logMealById('${escapeHtml(m.id)}', 1)">+ أضف لليوم</button>
+                   <button class="btn btn-surface btn-sm" onclick="openMealDetail('${escapeHtml(m.id)}')">التفاصيل</button>`}
+            </div>
+          </article>`;
+      }).join("");
+    };
+
+    const _rawLogMealV9 = logMealById;
+    logMealById = function(id, mult = 1) {
+      if (isMealLockedForUser(id)) return openProUpgradeModal("الوصفات الحصرية في Liqaty Pro");
+      return _rawLogMealV9(id, mult);
+    };
+    const _rawOpenMealDetailV9 = openMealDetail;
+    openMealDetail = function(id) {
+      if (isMealLockedForUser(id)) return openProUpgradeModal("تفاصيل ومقادير وجبات Liqaty Pro");
+      return _rawOpenMealDetailV9(id);
+    };
+    const _rawApplyMenuPlanV9 = applyMenuPlan;
+    applyMenuPlan = function(planId) {
+      if (isPlanLockedForUser(planId)) return openProUpgradeModal("خطط اليوم الكامل (Pro)");
+      return _rawApplyMenuPlanV9(planId);
+    };
+    const _rawRenderPlansV9 = renderPlans;
+    renderPlans = function() {
+      _rawRenderPlansV9();
+      const cards = document.querySelectorAll("#plans-grid .plan-card");
+      MENU_PLANS.forEach((plan, idx) => {
+        const card = cards[idx];
+        if (!card) return;
+        const locked = isPlanLockedForUser(plan.id);
+        card.classList.toggle("pro-locked", locked);
+        const btn = card.querySelector("button.btn");
+        if (btn && locked) {
+          btn.className = "btn btn-gold btn-block";
+          btn.textContent = "🔒 افتح " + plan.title + " مع Pro";
+        }
+      });
+    };
+
+    const _rawSuggestRandomV9 = suggestRandomMeal;
+    suggestRandomMeal = function(fitRemaining) {
+      if (isProUser()) return _rawSuggestRandomV9(fitRemaining);
+      let pool = (fitRemaining ? getAllMeals() : getFilteredMeals()).filter(m => !isMealLockedForUser(m));
+      if (fitRemaining) {
+        const rem = state.profile.targetCal - getTodayTotals().cal;
+        const fit = pool.filter(m => m.cal <= Math.max(200, rem + 30));
+        if (fit.length > 0) pool = fit;
+      }
+      if (pool.length === 0) return openProUpgradeModal("اقتراحات وجبات Pro");
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const box = document.getElementById("random-meal-reveal");
+      if (!box) return;
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="random-reveal">
+          <div>
+            <div class="text-gold" style="font-size:0.78rem;font-weight:700;">اقتراح مجاني (بيتا) • ${escapeHtml(pick.type)}</div>
+            <div style="font-size:1.1rem;font-weight:800;">${escapeHtml(pick.name)}</div>
+            <div class="muted tabular" style="font-size:0.82rem;">${pick.cal} سعرة • ${pick.prot}g بروتين</div>
+          </div>
+          <div class="flex-gap">
+            <button class="btn btn-primary btn-sm" onclick="logMealById('${escapeHtml(pick.id)}',1)">+ أضف</button>
+            <button class="btn btn-gold btn-sm" onclick="openProUpgradeModal('فتح جميع الـ 200 وجبة')">+100 وجبة Pro</button>
+          </div>
+        </div>`;
+    };
+
+    // --- Upgraded Subscriptions & Apple Pay Checkout Modal ---
+    const PLAN_META_V9 = {
+      monthly:  { id: "monthly",  label: "شهري",       price: 19, sub: "يتجدد شهرياً / 30 يوم" },
+      yearly:   { id: "yearly",   label: "سنوي 🔥",    price: 49, sub: "وفر 78% — 365 يوم" },
+      lifetime: { id: "lifetime", label: "مدى الحياة", price: 99, sub: "دفعة واحدة فقط للأبد" }
+    };
+
+    function selectProPlan(planId) {
+      selectedProPlan = PLAN_META_V9[planId] ? planId : "yearly";
+      document.querySelectorAll(".price-card[data-plan]").forEach(el => {
+        el.classList.toggle("selected", el.dataset.plan === selectedProPlan);
+      });
+      const apLbl = document.getElementById("apple-pay-btn-label");
+      const meta = PLAN_META_V9[selectedProPlan];
+      if (apLbl && meta) apLbl.textContent = `اشترك بـ Apple Pay — ${meta.price} ر.س (${meta.label.replace(" 🔥","")})`;
+    }
+
+    async function startApplePayCheckout() {
+      const meta = PLAN_META_V9[selectedProPlan] || PLAN_META_V9.yearly;
+      const tok = getCloudToken();
+      if (!tok || !currentUser || currentUser.isGuest) {
+        closeModal();
+        openAuthView("register");
+        return showToast("أنشئ حسابك أولاً ثم أكمل الاشتراك عبر Apple Pay", true);
+      }
+      const btn = document.getElementById("apple-pay-btn-main");
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/pro/create-checkout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+          body: JSON.stringify({ plan: meta.id })
+        });
+        const data = await res.json();
+        if (res.ok && data.checkoutUrl) {
+          showToast("جاري تحويلك لبوابة Apple Pay الآمنة (Moyasar)...");
+          window.location.href = data.checkoutUrl;
+          return;
+        }
+        const msgBox = document.getElementById("apple-pay-status-box");
+        if (msgBox) {
+          msgBox.style.display = "block";
+          msgBox.innerHTML = `<strong>⚠️ Apple Pay جاهز تقنياً وبانتظار مفتاح التاجر:</strong><br/>لتفعيل الدفع التلقائي بـ Apple Pay / مدى، أضف <code>MOYASAR_SECRET_KEY</code> داخل Cloudflare Secrets وملف التحقق الخاص بدومين Apple. <strong>حالياً:</strong> يمكنك تفعيل باقة <strong>${meta.label} (${meta.price} ر.س)</strong> فوراً من مربع <strong>كود التفعيل</strong> بالأسفل!`;
+        }
+        const inp = document.getElementById("pro-code-input");
+        if (inp) inp.focus();
+      } catch (_) {
+        showToast("تعذر الاتصال ببوابة الدفع — تأكد من الاتصال بالإنترنت.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    openProUpgradeModal = function(featureName = "ميزات Liqaty Pro") {
+      const alreadyPro = isProUser();
+      const meta = PLAN_META_V9[selectedProPlan] || PLAN_META_V9.yearly;
+      const expText = currentUser?.proExpiresAt ? new Date(currentUser.proExpiresAt).toLocaleDateString("ar-SA") : "مدى الحياة";
+      const planName = isOwnerAccount() ? "المالك 👑 (مفتوح للأبد)" : (alreadyPro ? (`Pro — ${currentUser?.proPlan === "monthly" ? "شهري" : currentUser?.proPlan === "yearly" ? "سنوي" : "مدى الحياة"} (${expText})`) : "بيتا مجاني");
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">⭐ اشتراكات Liqaty Pro</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.82rem;">${alreadyPro ? "حسابك مفعّل بالكامل ✓" : `ميزة «${escapeHtml(featureName)}» ضمن باقة Pro الرمزية.`}</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="card card-tight mb-2" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-color:${alreadyPro ? "rgba(52,211,153,0.45)" : "rgba(56,189,248,0.35)"};">
+          <div style="font-size:0.84rem;"><strong>حالة اشتراكك:</strong> <span class="${alreadyPro ? "text-primary" : ""}">${planName}</span></div>
+          ${alreadyPro ? '<span class="score-badge">نشط ✓</span>' : '<span class="beta-pill">نسخة بيتا</span>'}
+        </div>
+
+        ${alreadyPro ? "" : `
+        <div class="pricing-grid">
+          <div class="price-card ${selectedProPlan === "monthly" ? "selected" : ""}" data-plan="monthly" onclick="selectProPlan('monthly')">
+            <div style="font-weight:800;">شهري</div>
+            <div class="price-amt">19 <span style="font-size:0.8rem;color:var(--muted);">ر.س</span></div>
+            <div class="muted" style="font-size:0.72rem;">30 يوم</div>
+          </div>
+          <div class="price-card featured ${selectedProPlan === "yearly" ? "selected" : ""}" data-plan="yearly" onclick="selectProPlan('yearly')">
+            <div style="font-weight:800;color:var(--gold);">سنوي 🔥</div>
+            <div class="price-amt">49 <span style="font-size:0.8rem;color:var(--muted);">ر.س</span></div>
+            <div class="muted" style="font-size:0.72rem;">وفر 78% • سنة كاملة</div>
+          </div>
+          <div class="price-card ${selectedProPlan === "lifetime" ? "selected" : ""}" data-plan="lifetime" onclick="selectProPlan('lifetime')">
+            <div style="font-weight:800;">مدى الحياة</div>
+            <div class="price-amt">99 <span style="font-size:0.8rem;color:var(--muted);">ر.س</span></div>
+            <div class="muted" style="font-size:0.72rem;">دفعة واحدة</div>
+          </div>
+        </div>
+
+        <button type="button" id="apple-pay-btn-main" class="btn-apple-pay" onclick="startApplePayCheckout()">
+          <span style="font-size:1.18rem;"></span>
+          <span id="apple-pay-btn-label">اشترك بـ Apple Pay — ${meta.price} ر.س (${meta.label.replace(" 🔥","")})</span>
+        </button>
+        <div class="pay-brands">
+          <span class="pay-brand"> Apple Pay</span>
+          <span class="pay-brand">مدى Mada</span>
+          <span class="pay-brand">Visa / MasterCard</span>
+          <span class="pay-brand">STC Pay (كود)</span>
+        </div>
+        <div id="apple-pay-status-box" class="card card-tight mb-2" style="display:none;margin-top:8px;font-size:0.78rem;line-height:1.65;border-color:rgba(250,204,21,0.45);background:rgba(234,179,8,0.08);"></div>
+
+        <div class="card card-tight mb-2" style="margin-top:10px;">
+          <strong style="font-size:0.86rem;display:block;margin-bottom:5px;">ماذا تفتح لك باقة Liqaty Pro؟</strong>
+          <div class="muted" style="font-size:0.78rem;line-height:1.75;">
+            🤖 المدرب الذكي AI والصوت البشري الواقعي • 📸 تصوير الوجبات وحساب السعرات • 🍽️ باقي الـ 100 وجبة حصرية (إجمالي 200 وجبة) • 🍔 المطاعم السعودية • 🏷️ ماسح الباركود • 🧊 الثلاجة • 📅 خطة الأسبوع والتسوق • 🔄 5 أنظمة تمارين وتعديل الجدول • 📊 التقرير الأسبوعي • 🏃 حاسبة الخطوات والكارديو
+          </div>
+        </div>`}
+
+        <form onsubmit="redeemProCode(event)" class="card card-tight">
+          <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">🎟️ لديك كود تفعيل فوري؟</strong>
+          <div class="flex-gap">
+            <input class="input" id="pro-code-input" placeholder="LIQ-XXXX-XXXX-XXXX" dir="ltr" style="text-transform:uppercase;font-weight:700;" />
+            <button type="submit" class="btn btn-primary btn-sm">تفعيل</button>
+          </div>
+        </form>
+      `);
+    };
+
+    // Upgrade admin code generator to include plan duration selector
+    adminCreateProCode = async function() {
+      const tok = getCloudToken();
+      const note = (document.getElementById("new-code-note")?.value || "").trim();
+      const plan = document.getElementById("new-code-plan")?.value || "yearly";
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/create-code`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ note, plan })
+      });
+      const data = await res.json();
+      if (res.ok && data.code) {
+        try { await navigator.clipboard.writeText(data.code); } catch (_) {}
+        showToast(`تم توليد كود (${plan}) ونسخه: ${data.code}`);
+        loadAdminTab();
+      } else showToast("تعذر توليد الكود", true);
+    };
+
+    const _rawLoadAdminTabV9 = loadAdminTab;
+    loadAdminTab = async function() {
+      await _rawLoadAdminTabV9();
+      if (adminActiveTab === "codes") {
+        const noteEl = document.getElementById("new-code-note");
+        if (noteEl && !document.getElementById("new-code-plan")) {
+          const sel = document.createElement("select");
+          sel.id = "new-code-plan";
+          sel.className = "select";
+          sel.style.maxWidth = "135px";
+          sel.innerHTML = '<option value="monthly">شهري (30 يوم)</option><option value="yearly" selected>سنوي (365 يوم)</option><option value="lifetime">مدى الحياة</option>';
+          noteEl.parentNode.insertBefore(sel, noteEl.nextSibling);
+        }
+      }
+    };
+
+    // Refresh Pro status + check return from Moyasar Apple Pay checkout + sync UI gates
+    const _rawRefreshProV9 = refreshProStatus;
+    refreshProStatus = async function() {
+      await _rawRefreshProV9();
+      updateAiProGateUI();
+      if (activeTab === "meals") { renderMeals(); renderPlans(); }
+    };
+
+    setTimeout(() => {
+      updateAiProGateUI();
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("pro_status") === "success") {
+        refreshProStatus().then(() => showToast("جاري تأكيد اشتراكك في Liqaty Pro 🎉"));
+        history.replaceState({}, "", window.location.pathname);
+      }
+      if (activeTab === "meals") { renderMeals(); renderPlans(); }
+    }, 950);
 
   </script>
 </body>
