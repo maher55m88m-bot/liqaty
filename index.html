@@ -7413,9 +7413,9 @@
        📊 WEEKLY AI REPORT
        ============================================================ */
     async function openWeeklyReportModal() {
-      const keys = Object.keys(state.logs || {}).sort().slice(-7);
+      const keys = Object.keys(state.dailyLogs || {}).sort().slice(-7);
       const days = keys.map(k => {
-        const l = state.logs[k] || { meals: [], water: 0 };
+        const l = state.dailyLogs[k] || { meals: [], water: 0 };
         const cal = (l.meals || []).reduce((s, m) => s + (Number(m.cal) || 0), 0);
         const prot = (l.meals || []).reduce((s, m) => s + (Number(m.prot) || 0), 0);
         return { date: k, cal: Math.round(cal), prot: Math.round(prot), water: l.water || 0 };
@@ -8315,7 +8315,7 @@
 
     // ============== ACHIEVEMENTS BADGES & SMART REMINDERS ==============
     function openBadgesModal() {
-      const logs = state.logs || {};
+      const logs = state.dailyLogs || {};
       const dayKeys = Object.keys(logs);
       const totalMeals = dayKeys.reduce((s, k) => s + ((logs[k]?.meals || []).length), 0);
       const maxWater = Math.max(0, ...dayKeys.map(k => logs[k]?.water || 0));
@@ -8444,7 +8444,7 @@
         const dt = new Date();
         dt.setDate(dt.getDate() - i);
         const key = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
-        const log = (state.logs && state.logs[key]) || { meals: [], water: 0, steps: 0, cardioCal: 0 };
+        const log = (state.dailyLogs && state.dailyLogs[key]) || { meals: [], water: 0, steps: 0, cardioCal: 0 };
         const cal = Math.round((log.meals || []).reduce((s, m) => s + (Number(m.cal) || 0), 0));
         const prot = Math.round((log.meals || []).reduce((s, m) => s + (Number(m.prot) || 0), 0));
         const burned = Math.round((Number(log.steps) || 0) * 0.04 + (Number(log.cardioCal) || 0));
@@ -8526,7 +8526,7 @@
       const y = new Date();
       y.setDate(y.getDate() - 1);
       const yKey = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
-      const yLog = state.logs && state.logs[yKey];
+      const yLog = state.dailyLogs && state.dailyLogs[yKey];
       if (!yLog || !Array.isArray(yLog.meals) || yLog.meals.length === 0) {
         return showToast("لا توجد وجبات مسجّلة في يوم أمس لنسخها", true);
       }
