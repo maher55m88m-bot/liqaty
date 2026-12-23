@@ -3853,6 +3853,7 @@
       <button type="button" onclick="openLegalModal('terms')">شروط الاستخدام</button>
       <button type="button" onclick="openLegalModal('medical')">إخلاء المسؤولية الطبية</button>
       <button type="button" onclick="openLegalModal('contact')">الدعم والتواصل</button>
+      <a href="mailto:contact.liqaty@gmail.com" style="color:var(--primary-bright);font-weight:700;text-decoration:none;font-size:0.8rem;" dir="ltr">contact.liqaty@gmail.com</a>
     </div>
   </footer>
   </div> <!-- /#app-view -->
@@ -9180,7 +9181,7 @@
       const map = {
         privacy: {
           title: "🔒 سياسة الخصوصية",
-          body: "نحترم خصوصيتك بالكامل. تُحفظ بيانات حسابك (الاسم، البريد، سجل الوجبات والتمارين) مشفّرة باستخدام PBKDF2 على خوادم Cloudflare الآمنة، ولا نبيع أو نشارك بياناتك أو صور وجباتك مع أي طرف ثالث. يمكنك طلب حذف حسابك وبياناتك في أي وقت."
+          body: "نحترم خصوصيتك بالكامل. تُحفظ بيانات حسابك (الاسم، البريد، سجل الوجبات والتمارين) مشفّرة باستخدام PBKDF2 على خوادم Cloudflare الآمنة، ولا نبيع أو نشارك بياناتك أو صور وجباتك مع أي طرف ثالث. يمكنك طلب حذف حسابك وبياناتك في أي وقت عبر مراسلتنا على contact.liqaty@gmail.com."
         },
         terms: {
           title: "📜 شروط الاستخدام",
@@ -9192,7 +9193,7 @@
         },
         contact: {
           title: "📩 الدعم والتواصل",
-          body: "للاقتراحات، الشكاوى، تفعيل باقة Liqaty Pro، أو الشراكات التجارية والرعايات، تواصل مع إدارة المنصة مباشرة وسنرد عليك في أقرب وقت."
+          body: "للاقتراحات، الشكاوى، تفعيل باقة Liqaty Pro، أو الشراكات التجارية والرعايات، تواصل معنا مباشرة عبر البريد الرسمي للمنصة وسنرد عليك في أقرب وقت.", extraHtml: `<div class="card card-tight mb-2" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-color:rgba(52,211,153,0.4);"><a href="mailto:contact.liqaty@gmail.com" dir="ltr" style="color:var(--primary-bright);font-weight:900;font-size:0.96rem;text-decoration:none;">contact.liqaty@gmail.com</a><div class="flex-gap"><button type="button" class="btn btn-surface btn-sm" onclick="navigator.clipboard.writeText('contact.liqaty@gmail.com');showToast('تم نسخ الإيميل ✓')">نسخ</button><a href="mailto:contact.liqaty@gmail.com?subject=دعم%20لياقـتي%20(Liqaty)" class="btn btn-primary btn-sm" style="text-decoration:none;">إرسال رسالة</a></div></div>`
         }
       };
       const item = map[kind] || map.privacy;
@@ -9202,6 +9203,7 @@
           <button class="icon-btn" onclick="closeModal()">✕</button>
         </div>
         <p style="font-size:0.9rem;line-height:1.85;margin:0 0 14px;">${item.body}</p>
+        ${item.extraHtml || ""}
         <div class="muted" style="font-size:0.78rem;">آخر تحديث: ديسمبر 2026 • منصة Liqaty</div>
       `);
     }
@@ -9893,6 +9895,7 @@
             <input class="input" id="pro-code-input" placeholder="LIQ-XXXX-XXXX-XXXX" dir="ltr" style="text-transform:uppercase;font-weight:700;" />
             <button type="submit" class="btn btn-primary btn-sm">تفعيل</button>
           </div>
+          <div class="muted" style="font-size:0.73rem;margin-top:7px;">تحتاج كود تفعيل أو مساعدة في الاشتراك؟ راسلنا على <a href="mailto:contact.liqaty@gmail.com?subject=تفعيل%20Liqaty%20Pro" dir="ltr" style="color:var(--primary-bright);font-weight:800;text-decoration:none;">contact.liqaty@gmail.com</a></div>
         </form>
       `);
     };
