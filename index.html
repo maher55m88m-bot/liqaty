@@ -2317,6 +2317,56 @@
       background: linear-gradient(135deg, #34d399, #059669); color: #03150d;
       display: grid; place-items: center; font-weight: 900; font-size: 0.86rem;
     }
+
+    /* ================= v7.0: QUICK TOOLS LAUNCHPAD, WEEKLY CHART & PLANNER ================= */
+    .quick-tools-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .qt-card {
+      padding: 11px 8px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .qt-card:hover {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--surface-solid));
+      transform: translateY(-2px);
+    }
+    .qt-card .qt-ico { font-size: 1.32rem; line-height: 1; }
+    .qt-card.qt-gold {
+      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+      background: color-mix(in srgb, var(--gold) 8%, var(--surface-solid));
+    }
+    .wp-day-card {
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .wp-meal-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 9px; border-radius: 10px;
+      background: color-mix(in srgb, var(--surface-solid) 75%, transparent);
+      font-size: 0.8rem;
+    }
+    .chart-kpi-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .quick-tools-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+      .qt-card { padding: 9px 4px; font-size: 0.7rem; }
+      .chart-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -2454,20 +2504,20 @@
       <!-- Stats Strip -->
       <div class="land-stats">
         <div class="land-stat-card">
-          <div class="land-stat-num text-primary tabular">100</div>
+          <div class="land-stat-num text-primary tabular">200</div>
           <div class="land-stat-lbl">وجبة صحية محسوبة الماكروز</div>
         </div>
         <div class="land-stat-card">
-          <div class="land-stat-num text-gold tabular">6</div>
-          <div class="land-stat-lbl">خطط يوم كامل جاهزة</div>
+          <div class="land-stat-num text-gold tabular">10+</div>
+          <div class="land-stat-lbl">مطاعم سعودية + ماسح باركود</div>
         </div>
         <div class="land-stat-card">
           <div class="land-stat-num text-sky">AI</div>
           <div class="land-stat-lbl">مدرب صوتي عربي تفاعلي</div>
         </div>
         <div class="land-stat-card">
-          <div class="land-stat-num tabular">7</div>
-          <div class="land-stat-lbl">أيام جدول نادي متكامل</div>
+          <div class="land-stat-num tabular">5</div>
+          <div class="land-stat-lbl">جداول تمارين جاهزة وقابلة للتعديل</div>
         </div>
       </div>
 
@@ -2819,6 +2869,18 @@
             اختر وجبة
           </button>
         </div>
+      </div>
+
+      <!-- v7.0 Smart Tools Launchpad -->
+      <div class="quick-tools-strip" aria-label="أدوات لياقتي الذكية">
+        <button type="button" class="qt-card qt-gold" onclick="openMealScannerModal()"><span class="qt-ico">📸</span><span>صوّر وجبتك</span></button>
+        <button type="button" class="qt-card" onclick="openRestaurantsModal()"><span class="qt-ico">🍔</span><span>المطاعم</span></button>
+        <button type="button" class="qt-card" onclick="openBarcodeScannerModal()"><span class="qt-ico">🏷️</span><span>الباركود</span></button>
+        <button type="button" class="qt-card" onclick="openFridgeModal()"><span class="qt-ico">🧊</span><span>الثلاجة</span></button>
+        <button type="button" class="qt-card" onclick="openWeeklyPlannerModal()"><span class="qt-ico">📅</span><span>خطة الأسبوع</span></button>
+        <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico">🛒</span><span>التسوق</span></button>
+        <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico">🏃</span><span id="qt-steps-lbl">الخطوات</span></button>
+        <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico">📋</span><span>انسخ أمس</span></button>
       </div>
 
       <div class="bento-hero">
@@ -3269,6 +3331,21 @@
           <h1 class="page-title">المتابعة اليومية والتقدم</h1>
           <p class="page-sub">الماء والمهام تُصفّر تلقائياً كل يوم جديد، مع حفظ تاريخ وزنك وسلسلة التزامك.</p>
         </div>
+      </div>
+
+      <!-- v7.0 Weekly Progress SVG Bar Chart -->
+      <div class="card mb-2" id="tracker-weekly-chart-card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="badge-icon bi-emerald">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            ملخص آخر 7 أيام (السعرات والالتزام)
+          </div>
+          <button type="button" class="btn btn-surface btn-sm" onclick="openStepsCardioModal()">🏃 خطواتي والكارديو</button>
+        </div>
+        <div class="chart-kpi-row tabular" id="weekly-kpi-row"></div>
+        <div id="weekly-cal-svg-wrap" style="width:100%;overflow-x:auto;"></div>
       </div>
 
       <div class="grid-2 mb-2">
@@ -8348,6 +8425,333 @@
       try { await deferredInstallPrompt.userChoice; } catch (_) {}
       deferredInstallPrompt = null;
       closeModal();
+    }
+
+  
+    /* ============================================================
+       v7.0: WEEKLY MEAL PLANNER, 7-DAY SVG CHART, STEPS & CARDIO BURN,
+             COPY YESTERDAY'S MEALS & DASHBOARD BADGES UPDATE
+       ============================================================ */
+    function renderWeeklyCalChart() {
+      const kpiEl = document.getElementById("weekly-kpi-row");
+      const wrapEl = document.getElementById("weekly-cal-svg-wrap");
+      if (!kpiEl || !wrapEl) return;
+
+      const target = Math.max(1000, Math.round(state.profile.targetCal || 2000));
+      const days = [];
+      const dayNames = ["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() - i);
+        const key = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+        const log = (state.logs && state.logs[key]) || { meals: [], water: 0, steps: 0, cardioCal: 0 };
+        const cal = Math.round((log.meals || []).reduce((s, m) => s + (Number(m.cal) || 0), 0));
+        const prot = Math.round((log.meals || []).reduce((s, m) => s + (Number(m.prot) || 0), 0));
+        const burned = Math.round((Number(log.steps) || 0) * 0.04 + (Number(log.cardioCal) || 0));
+        days.push({ label: i === 0 ? "اليوم" : dayNames[dt.getDay()], key, cal, prot, water: log.water || 0, burned });
+      }
+
+      const activeDays = days.filter(d => d.cal > 0);
+      const avgCal = activeDays.length ? Math.round(activeDays.reduce((s, d) => s + d.cal, 0) / activeDays.length) : 0;
+      const avgProt = activeDays.length ? Math.round(activeDays.reduce((s, d) => s + d.prot, 0) / activeDays.length) : 0;
+      const totalBurn = days.reduce((s, d) => s + d.burned, 0);
+      let streak = 0;
+      for (let i = days.length - 1; i >= 0; i--) {
+        if (days[i].cal > 0 || days[i].water > 0) streak++;
+        else break;
+      }
+
+      kpiEl.innerHTML = `
+        <div class="scan-macro-box"><strong class="text-primary">${fmtNum(avgCal)}</strong><span>متوسط السعرات</span></div>
+        <div class="scan-macro-box"><strong>${avgProt}g</strong><span>متوسط البروتين</span></div>
+        <div class="scan-macro-box"><strong style="color:var(--gold);">${streak} 🔥</strong><span>سلسلة الأيام</span></div>
+        <div class="scan-macro-box"><strong style="color:var(--sky);">${fmtNum(totalBurn)}</strong><span>حرق خطوات/كارديو</span></div>`;
+
+      const maxVal = Math.max(target * 1.18, ...days.map(d => d.cal), 500);
+      const W = 680, H = 175, padL = 26, padR = 26, padT = 18, padB = 34;
+      const chartH = H - padT - padB;
+      const stepW = (W - padL - padR) / 7;
+      const targetY = padT + chartH - (target / maxVal) * chartH;
+
+      const bars = days.map((d, i) => {
+        const bw = Math.min(48, stepW * 0.56);
+        const cx = padL + stepW * i + stepW / 2;
+        const bh = Math.max(d.cal > 0 ? 6 : 2, (d.cal / maxVal) * chartH);
+        const by = padT + chartH - bh;
+        const over = d.cal > target * 1.05;
+        const fill = d.cal === 0 ? "rgba(148,163,184,0.2)" : (over ? "#f59e0b" : "url(#barEm)");
+        return `
+          <g>
+            <rect x="${(cx - bw / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="8" fill="${fill}" />
+            ${d.cal > 0 ? `<text x="${cx.toFixed(1)}" y="${Math.max(12, by - 5).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">${d.cal}</text>` : ""}
+            <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">${d.label}</text>
+          </g>`;
+      }).join("");
+
+      wrapEl.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:780px;height:auto;display:block;margin:0 auto;">
+          <defs>
+            <linearGradient id="barEm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${W - padR}" y2="${targetY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.75"/>
+          <text x="${padL + 2}" y="${Math.max(12, targetY - 5).toFixed(1)}" fill="#7dd3fc" font-size="10.5" font-weight="700">الهدف ${target}</text>
+          ${bars}
+        </svg>`;
+    }
+
+    // Hook renderTracker & renderDashboard safely to refresh v7.0 chart & steps label
+    const _origRenderTrackerV7 = renderTracker;
+    renderTracker = function() {
+      _origRenderTrackerV7();
+      renderWeeklyCalChart();
+    };
+
+    function updateStepsChipLabel() {
+      const el = document.getElementById("qt-steps-lbl");
+      if (!el) return;
+      const st = Number(getDayLog().steps) || 0;
+      el.textContent = st > 0 ? `${(st / 1000).toFixed(1)}k خطوة` : "الخطوات";
+    }
+    const _origRenderDashV7 = renderDashboard;
+    renderDashboard = function() {
+      _origRenderDashV7();
+      updateStepsChipLabel();
+    };
+
+    // ============== COPY YESTERDAY'S MEALS ==============
+    function copyYesterdayMeals() {
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      const yKey = y.getFullYear() + "-" + String(y.getMonth() + 1).padStart(2, "0") + "-" + String(y.getDate()).padStart(2, "0");
+      const yLog = state.logs && state.logs[yKey];
+      if (!yLog || !Array.isArray(yLog.meals) || yLog.meals.length === 0) {
+        return showToast("لا توجد وجبات مسجّلة في يوم أمس لنسخها", true);
+      }
+      const today = getDayLog();
+      for (const m of yLog.meals) {
+        today.meals.push({ ...m, id: "cp_" + Date.now() + "_" + Math.floor(Math.random() * 999) });
+      }
+      saveState();
+      renderDashboard();
+      showToast(`تم نسخ ${yLog.meals.length} وجبات من أمس إلى يومك ✓`);
+    }
+
+    // ============== STEPS & CARDIO BURN CALCULATOR ==============
+    function openStepsCardioModal() {
+      const log = getDayLog();
+      const steps = Number(log.steps) || 0;
+      const cardioMin = Number(log.cardioMin) || 0;
+      const cardioCal = Number(log.cardioCal) || 0;
+      const stepCal = Math.round(steps * 0.04);
+      const totalBurn = stepCal + cardioCal;
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">🏃 عدّاد الخطوات والكارديو اليومي</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">احسب سعرات المشي والتمارين الهوائية المضافة لنشاطك اليوم.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="scan-macro-grid tabular" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <div class="scan-macro-box"><strong class="text-primary">${fmtNum(steps)}</strong><span>خطوة اليوم</span></div>
+          <div class="scan-macro-box"><strong>${cardioMin} د</strong><span>كارديو</span></div>
+          <div class="scan-macro-box"><strong style="color:var(--gold);">${fmtNum(totalBurn)}</strong><span>سعرة محروقة</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">إضافة خطوات سريعة</label>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-surface btn-sm" onclick="addDailySteps(1000)">+1,000</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="addDailySteps(2500)">+2,500</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="addDailySteps(5000)">+5,000</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="addDailySteps(-1000)">-1,000</button>
+          </div>
+        </div>
+        <form onsubmit="saveCardioSession(event)" class="card card-tight">
+          <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">تسجيل جلسة كارديو</strong>
+          <div class="form-grid">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label">النشاط</label>
+              <select class="select" id="cardio-type">
+                <option value="4">مشي سريع (خفيف)</option>
+                <option value="6">مشي مائل / Incline</option>
+                <option value="9">جري متوسط</option>
+                <option value="7">دراجة ثابتة</option>
+                <option value="11">نط حبل / HIIT</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label">المدة (دقيقة)</label>
+              <input class="input" type="number" id="cardio-mins" min="5" max="180" value="30" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-sm">احسب وأضف الكارديو لليوم</button>
+        </form>
+      `);
+    }
+
+    function addDailySteps(delta) {
+      const log = getDayLog();
+      log.steps = Math.max(0, (Number(log.steps) || 0) + delta);
+      saveState();
+      updateStepsChipLabel();
+      openStepsCardioModal();
+    }
+
+    function saveCardioSession(e) {
+      e.preventDefault();
+      const met = Number(document.getElementById("cardio-type")?.value || 5);
+      const mins = Math.max(5, Math.min(180, Number(document.getElementById("cardio-mins")?.value || 30)));
+      const wt = Math.max(40, Number(state.profile?.weight) || 75);
+      const burned = Math.round(met * wt * (mins / 60));
+      const log = getDayLog();
+      log.cardioMin = (Number(log.cardioMin) || 0) + mins;
+      log.cardioCal = (Number(log.cardioCal) || 0) + burned;
+      saveState();
+      if (activeTab === "tracker") renderWeeklyCalChart();
+      showToast(`تم تسجيل ${mins} دقيقة كارديو (~ ${burned} سعرة محروقة) 🔥`);
+      openStepsCardioModal();
+    }
+
+    // ============== 7-DAY SMART WEEKLY MEAL PLANNER ==============
+    const WEEK_DAYS_AR = ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+
+    function generateWeeklyMealPlan() {
+      const target = Math.max(1200, Math.round(state.profile?.targetCal || 2000));
+      const all = getAllMeals();
+      const pick = (type, usedSet) => {
+        let pool = all.filter(m => m.type === type && !usedSet.has(m.id));
+        if (pool.length === 0) pool = all.filter(m => m.type === type);
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        if (chosen) usedSet.add(chosen.id);
+        return chosen ? chosen.id : null;
+      };
+      const used = new Set();
+      state.weeklyPlan = WEEK_DAYS_AR.map(day => {
+        const b = pick("فطور", used);
+        const l = pick("غداء", used);
+        const d = pick("عشاء", used);
+        const s = pick("سناك", used);
+        const ids = [b, l, d, s].filter(Boolean);
+        // Add an extra snack automatically if target calories are high (>2100)
+        if (target >= 2100) {
+          const s2 = pick("سناك", used);
+          if (s2) ids.push(s2);
+        }
+        return { day, mealIds: ids };
+      });
+      saveState();
+    }
+
+    function openWeeklyPlannerModal() {
+      if (!Array.isArray(state.weeklyPlan) || state.weeklyPlan.length !== 7) {
+        generateWeeklyMealPlan();
+      }
+      const all = getAllMeals();
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">📅 مخطّط الأسبوع الغذائي (7 أيام)</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">موزّع تلقائياً من مكتبة الـ 200 وجبة ليناسب هدفك (${fmtNum(state.profile.targetCal)} سعرة/يوم).</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="flex-gap mb-2" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" onclick="generateWeeklyMealPlan();openWeeklyPlannerModal();showToast('تم توليد خطة أسبوعية جديدة ✨')">🔄 توليد أسبوع جديد</button>
+          <button type="button" class="btn btn-surface btn-sm" onclick="openWeeklyGroceryModal()">🛒 قائمة تسوق الأسبوع كامل</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;max-height:400px;overflow:auto;">
+          ${state.weeklyPlan.map((wd, dayIdx) => {
+            const ms = wd.mealIds.map(id => all.find(x => x.id === id)).filter(Boolean);
+            const sumCal = ms.reduce((s, m) => s + m.cal, 0);
+            const sumProt = ms.reduce((s, m) => s + m.prot, 0);
+            return `
+              <div class="wp-day-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong>${escapeHtml(wd.day)} <span class="muted tabular" style="font-size:0.78rem;">(${fmtNum(sumCal)} سعرة • ${sumProt}g بروتين)</span></strong>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="applyWeeklyDayToToday(${dayIdx})">+ طبّق على اليوم</button>
+                </div>
+                ${ms.map((m, slotIdx) => `
+                  <div class="wp-meal-line">
+                    <span><strong class="text-primary">${escapeHtml(m.type)}:</strong> ${escapeHtml(m.name)} <span class="muted tabular">(${m.cal})</span></span>
+                    <button type="button" class="btn btn-surface btn-sm" style="padding:3px 8px;font-size:0.72rem;" onclick="swapWeeklyMeal(${dayIdx},${slotIdx})">بدّل</button>
+                  </div>`).join("")}
+              </div>`;
+          }).join("")}
+        </div>
+      `);
+    }
+
+    function swapWeeklyMeal(dayIdx, slotIdx) {
+      const wd = state.weeklyPlan?.[dayIdx];
+      if (!wd) return;
+      const all = getAllMeals();
+      const oldMeal = all.find(m => m.id === wd.mealIds[slotIdx]);
+      const type = oldMeal ? oldMeal.type : "غداء";
+      const pool = all.filter(m => m.type === type && m.id !== wd.mealIds[slotIdx]);
+      if (pool.length) {
+        wd.mealIds[slotIdx] = pool[Math.floor(Math.random() * pool.length)].id;
+        saveState();
+        openWeeklyPlannerModal();
+      }
+    }
+
+    function applyWeeklyDayToToday(dayIdx) {
+      const wd = state.weeklyPlan?.[dayIdx];
+      if (!wd) return;
+      const all = getAllMeals();
+      const today = getDayLog();
+      let added = 0;
+      for (const id of wd.mealIds) {
+        const m = all.find(x => x.id === id);
+        if (m) {
+          today.meals.push({ id: m.id, name: m.name, type: m.type, cal: m.cal, prot: m.prot, carbs: m.carbs, fat: m.fat });
+          added++;
+        }
+      }
+      saveState();
+      if (activeTab === "dashboard") renderDashboard();
+      closeModal();
+      showToast(`تم تطبيق وجبات يوم ${wd.day} (${added} وجبات) على اليوم ✓`);
+    }
+
+    function openWeeklyGroceryModal() {
+      const all = getAllMeals();
+      const map = new Map();
+      for (const wd of (state.weeklyPlan || [])) {
+        for (const id of (wd.mealIds || [])) {
+          const m = all.find(x => x.id === id);
+          if (m && Array.isArray(m.ingredients)) {
+            m.ingredients.forEach(ing => {
+              const k = ing.trim();
+              if (k) map.set(k, (map.get(k) || 0) + 1);
+            });
+          }
+        }
+      }
+      const list = Array.from(map.entries());
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;">🛒 قائمة تسوق الأسبوع كامل</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.82rem;">${list.length} عنصر مجمّع تلقائياً من خطة الأسبوع.</p>
+          </div>
+          <button class="icon-btn" onclick="openWeeklyPlannerModal()">← رجوع</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:380px;overflow:auto;">
+          ${list.map(([ing, cnt]) => `
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);cursor:pointer;">
+              <span style="display:flex;align-items:center;gap:9px;">
+                <input type="checkbox" style="width:17px;height:17px;accent-color:var(--primary);" />
+                <span style="font-size:0.84rem;">${escapeHtml(ing)}</span>
+              </span>
+              ${cnt > 1 ? `<span class="muted tabular" style="font-size:0.74rem;">×${cnt}</span>` : ""}
+            </label>`).join("")}
+        </div>
+      `);
     }
 
   </script>
