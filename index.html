@@ -2367,9 +2367,65 @@
       .qt-card { padding: 9px 4px; font-size: 0.7rem; }
       .chart-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* ================= v8.0: PRO PAYWALL, ANNOUNCEMENT, LEGAL & ADMIN TABS ================= */
+    #global-ann-bar {
+      display: none; padding: 9px 16px; text-align: center; font-size: 0.84rem; font-weight: 800;
+      position: sticky; top: 0; z-index: 90; backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    #global-ann-bar.emerald { background: rgba(16,185,129,0.22); border-bottom: 1px solid rgba(52,211,153,0.45); color: #a7f3d0; }
+    #global-ann-bar.gold { background: rgba(234,179,8,0.22); border-bottom: 1px solid rgba(250,204,21,0.5); color: #fef08a; }
+    #global-ann-bar.sky { background: rgba(56,189,248,0.22); border-bottom: 1px solid rgba(56,189,248,0.45); color: #bae6fd; }
+    #maintenance-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 25%, #0c1f1a, #050910);
+      align-items: center; justify-content: center; padding: 24px; text-align: center;
+    }
+    .pro-tag {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 999px; font-size: 0.65rem; font-weight: 900;
+      background: linear-gradient(135deg, #facc15, #d97706); color: #0b0f14;
+      margin-right: 4px;
+    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .price-card {
+      padding: 16px 12px; border-radius: 16px; text-align: center;
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .price-card.featured {
+      border-color: var(--gold);
+      background: color-mix(in srgb, var(--gold) 10%, var(--surface-soft));
+      box-shadow: 0 12px 30px rgba(234,179,8,0.16);
+    }
+    .price-amt { font-size: 1.5rem; font-weight: 900; color: var(--text); }
+    .site-footer {
+      max-width: 1180px; margin: 36px auto 96px; padding: 20px 18px 8px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-links button {
+      background: none; border: none; color: var(--muted); font-family: inherit;
+      font-size: 0.8rem; cursor: pointer; padding: 0; font-weight: 600;
+    }
+    .footer-links button:hover { color: var(--primary-bright); }
+    .admin-tab-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    @media (max-width: 600px) { .pricing-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
+  <div id="global-ann-bar" role="banner"></div>
+  <div id="maintenance-overlay">
+    <div style="max-width:440px;">
+      <div style="font-size:3rem;margin-bottom:10px;">🛠️</div>
+      <h1 style="margin:0 0 10px;font-size:1.7rem;">لياقـتي تحت التحديث الآن</h1>
+      <p id="maintenance-msg" style="color:#cbd5e1;font-size:0.95rem;line-height:1.7;">نجري تحسينات وتحديثات لحمايتك وتطوير تجربتك — نرجع لك خلال دقائق!</p>
+      <button type="button" class="btn btn-surface btn-sm" style="margin-top:16px;" onclick="document.getElementById('maintenance-overlay').style.display='none';openAuthView('login')">دخول المالك</button>
+    </div>
+  </div>
   <!-- Global Animated Aurora Background -->
   <div class="aurora-bg" aria-hidden="true">
     <div class="aurora-orb o1"></div>
@@ -2826,6 +2882,9 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
               المدرب الصوتي AI
             </button>
+            <button type="button" class="acc-item" style="color:var(--gold);font-weight:800;" onclick="closeAccountMenu();openProUpgradeModal('باقة Liqaty Pro')">
+              ⭐ باقة Liqaty Pro / كود تفعيل
+            </button>
             <button type="button" class="acc-item" id="admin-menu-btn" style="display:none;color:var(--gold);font-weight:800;" onclick="closeAccountMenu();openAdminPanelModal()">
               👑 لوحة المالك (Admin)
             </button>
@@ -2873,11 +2932,11 @@
 
       <!-- v7.0 Smart Tools Launchpad -->
       <div class="quick-tools-strip" aria-label="أدوات لياقتي الذكية">
-        <button type="button" class="qt-card qt-gold" onclick="openMealScannerModal()"><span class="qt-ico">📸</span><span>صوّر وجبتك</span></button>
-        <button type="button" class="qt-card" onclick="openRestaurantsModal()"><span class="qt-ico">🍔</span><span>المطاعم</span></button>
-        <button type="button" class="qt-card" onclick="openBarcodeScannerModal()"><span class="qt-ico">🏷️</span><span>الباركود</span></button>
-        <button type="button" class="qt-card" onclick="openFridgeModal()"><span class="qt-ico">🧊</span><span>الثلاجة</span></button>
-        <button type="button" class="qt-card" onclick="openWeeklyPlannerModal()"><span class="qt-ico">📅</span><span>خطة الأسبوع</span></button>
+        <button type="button" class="qt-card qt-gold" onclick="openMealScannerModal()"><span class="qt-ico">📸</span><span>صوّر وجبتك <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openRestaurantsModal()"><span class="qt-ico">🍔</span><span>المطاعم <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openBarcodeScannerModal()"><span class="qt-ico">🏷️</span><span>الباركود <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openFridgeModal()"><span class="qt-ico">🧊</span><span>الثلاجة <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openWeeklyPlannerModal()"><span class="qt-ico">📅</span><span>خطة الأسبوع <span class="pro-tag">PRO</span></span></button>
         <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico">🛒</span><span>التسوق</span></button>
         <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico">🏃</span><span id="qt-steps-lbl">الخطوات</span></button>
         <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico">📋</span><span>انسخ أمس</span></button>
@@ -3609,6 +3668,17 @@
       المتابعة
     </button>
   </nav>
+
+  <footer class="site-footer" aria-label="روابط الموقع الرسمية">
+    <div>© 2026 <strong>لياقـتي (Liqaty)</strong> — جميع الحقوق محفوظة • محمي بـ Cloudflare Edge</div>
+    <div class="footer-links">
+      <button type="button" onclick="openProUpgradeModal('باقة Liqaty Pro')">⭐ باقة Pro</button>
+      <button type="button" onclick="openLegalModal('privacy')">سياسة الخصوصية</button>
+      <button type="button" onclick="openLegalModal('terms')">شروط الاستخدام</button>
+      <button type="button" onclick="openLegalModal('medical')">إخلاء المسؤولية الطبية</button>
+      <button type="button" onclick="openLegalModal('contact')">الدعم والتواصل</button>
+    </div>
+  </footer>
   </div> <!-- /#app-view -->
 
   <!-- Modal Container -->
@@ -8754,6 +8824,408 @@
         </div>
       `);
     }
+
+  
+    /* ============================================================
+       v8.0: LIQATY PRO MONETIZATION, ACTIVATION CODES,
+             OWNER CONTROL CENTER (3 TABS) & LEGAL PAGES
+       ============================================================ */
+    let siteLiveConfig = null;
+    let adminActiveTab = "users";
+    let adminCachedUsers = [];
+    let adminCachedCodes = [];
+
+    function isOwnerAccount() {
+      return Boolean(currentUser && !currentUser.isGuest && String(currentUser.email || "").toLowerCase() === "maher55m88m@gmail.com");
+    }
+
+    function isProUser() {
+      if (isOwnerAccount()) return true;
+      return Boolean(currentUser && currentUser.tier === "pro");
+    }
+
+    function requirePro(featureName, actionFn) {
+      if (isProUser()) return actionFn();
+      openProUpgradeModal(featureName);
+    }
+
+    // Wrap premium modal openers cleanly with server-backed Pro check
+    const _rawOpenMealScanner = openMealScannerModal;
+    openMealScannerModal = function() { return requirePro("تصوير الوجبات وحساب السعرات", _rawOpenMealScanner); };
+
+    const _rawOpenRestaurants = openRestaurantsModal;
+    openRestaurantsModal = function() { return requirePro("دليل المطاعم السعودية", _rawOpenRestaurants); };
+
+    const _rawOpenBarcode = openBarcodeScannerModal;
+    openBarcodeScannerModal = function() { return requirePro("ماسح باركود السوبرماركت", _rawOpenBarcode); };
+
+    const _rawOpenFridge = openFridgeModal;
+    openFridgeModal = function() { return requirePro("أداة «وش في ثلاجتك؟»", _rawOpenFridge); };
+
+    const _rawOpenWeeklyPlanner = openWeeklyPlannerModal;
+    openWeeklyPlannerModal = function() { return requirePro("مخطّط الأسبوع الغذائي (7 أيام)", _rawOpenWeeklyPlanner); };
+
+    const _rawOpenGymTemplates = openGymTemplatesModal;
+    openGymTemplatesModal = function() { return requirePro("تغيير جدول التمارين (الـ 5 أنظمة الجاهزة)", _rawOpenGymTemplates); };
+
+    async function refreshProStatus() {
+      const tok = getCloudToken();
+      if (!tok || !currentUser || currentUser.isGuest) return;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/pro/status`, {
+          headers: { "Authorization": `Bearer ${tok}` }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.authenticated) {
+          currentUser.tier = data.isOwner ? "pro" : (data.tier || "free");
+          currentUser.isOwner = Boolean(data.isOwner);
+          setSession(currentUser, true);
+          updateAccountHeader();
+        }
+      } catch (_) {}
+    }
+
+    function openProUpgradeModal(featureName = "ميزات Liqaty Pro") {
+      const alreadyPro = isProUser();
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">⭐ Liqaty Pro — افتح القوة الكاملة</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">${alreadyPro ? "حسابك مفعّل على باقة Pro ✓ — شكراً لدعمك!" : `ميزة «${escapeHtml(featureName)}» ضمن باقة Pro الرمزية لحماية الأفكار وتطوير المنصة.`}</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        ${alreadyPro ? `<div class="card card-tight mb-2" style="border-color:rgba(52,211,153,0.45);"><strong class="text-primary">✓ جميع ميزات Liqaty Pro مفتوحة لك!</strong><div class="muted" style="font-size:0.82rem;margin-top:4px;">${isOwnerAccount() ? "أنت المالك — كل الميزات مفتوحة لك للأبد." : "شكراً لاشتراكك في Liqaty Pro."}</div></div>` : `
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div style="font-weight:800;">شهري</div>
+            <div class="price-amt">19 <span style="font-size:0.82rem;color:var(--muted);">ر.س</span></div>
+            <div class="muted" style="font-size:0.74rem;">سعر رمزي للتجربة</div>
+            <button type="button" class="btn btn-surface btn-sm" style="margin-top:6px;" onclick="openPaymentNotice('الباقة الشهرية — 19 ريال')">اشترك الآن</button>
+          </div>
+          <div class="price-card featured">
+            <div style="font-weight:800;color:var(--gold);">سنوي 🔥</div>
+            <div class="price-amt">49 <span style="font-size:0.82rem;color:var(--muted);">ر.س</span></div>
+            <div class="muted" style="font-size:0.74rem;">وفر أكثر من 75%</div>
+            <button type="button" class="btn btn-gold btn-sm" style="margin-top:6px;" onclick="openPaymentNotice('الباقة السنوية — 49 ريال')">الأفضل قيمة</button>
+          </div>
+          <div class="price-card">
+            <div style="font-weight:800;">مدى الحياة</div>
+            <div class="price-amt">99 <span style="font-size:0.82rem;color:var(--muted);">ر.س</span></div>
+            <div class="muted" style="font-size:0.74rem;">دفع مرة واحدة فقط</div>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="openPaymentNotice('باقة مدى الحياة — 99 ريال')">احجزها الآن</button>
+          </div>
+        </div>
+
+        <div class="card card-tight mb-2">
+          <strong style="font-size:0.88rem;display:block;margin-bottom:6px;">الميزات التي تفتح مع Liqaty Pro:</strong>
+          <div class="muted" style="font-size:0.8rem;line-height:1.75;">
+            📸 تصوير الوجبات وحساب السعرات • 🍔 دليل المطاعم السعودية • 🏷 ماسح باركود السوبرماركت • 🧊 وش في ثلاجتك؟ • 📅 مخطّط الأسبوع الغذائي • 🔄 5 جداول تمارين جاهزة • 📊 تقرير الأسبوع الصوتي
+          </div>
+        </div>`}
+
+        <form onsubmit="redeemProCode(event)" class="card card-tight">
+          <strong style="font-size:0.88rem;display:block;margin-bottom:6px;">🎟️ لديك كود تفعيل Pro؟</strong>
+          <div class="flex-gap">
+            <input class="input" id="pro-code-input" placeholder="LIQ-XXXX-XXXX-XXXX" dir="ltr" style="text-transform:uppercase;font-weight:700;" />
+            <button type="submit" class="btn btn-primary btn-sm">تفعيل الكود</button>
+          </div>
+          <div class="muted" style="font-size:0.72rem;margin-top:6px;">للحصول على كود فوري (بعد التحويل عبر STC Pay / Apple Pay)، تواصل مع المالك أو فعّل بوابة Moyasar / Stripe.</div>
+        </form>
+      `);
+    }
+
+    function openPaymentNotice(planLabel) {
+      showToast(`بوابة الدفع الإلكتروني (${planLabel}) جاهزة للربط مع Moyasar / Stripe — حالياً يمكنك التفعيل فوراً عبر كود التفعيل!`);
+      const inp = document.getElementById("pro-code-input");
+      if (inp) inp.focus();
+    }
+
+    async function redeemProCode(e) {
+      e.preventDefault();
+      const code = (document.getElementById("pro-code-input")?.value || "").trim().toUpperCase();
+      if (!code) return showToast("أدخل كود التفعيل أولاً", true);
+      const tok = getCloudToken();
+      if (!tok) {
+        closeModal();
+        openAuthView("login");
+        return showToast("سجّل الدخول بحسابك أولاً ثم فعّل كود Pro", true);
+      }
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/pro/redeem`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.error || "الكود غير صالح", true);
+        currentUser.tier = "pro";
+        setSession(currentUser, true);
+        updateAccountHeader();
+        showToast(data.message || "تم تفعيل Liqaty Pro بنجاح 🎉");
+        openProUpgradeModal();
+      } catch (_) {
+        showToast("تعذر الاتصال بالخادم", true);
+      }
+    }
+
+    // ============== LIVE ANNOUNCEMENT BANNER & MAINTENANCE MODE ==============
+    async function loadLiveSiteConfig() {
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/config`);
+        if (!res.ok) return;
+        siteLiveConfig = await res.json();
+        const bar = document.getElementById("global-ann-bar");
+        if (bar && siteLiveConfig.announcement && siteLiveConfig.announcement.enabled && siteLiveConfig.announcement.text) {
+          bar.className = siteLiveConfig.announcement.style || "emerald";
+          const linkHtml = siteLiveConfig.announcement.link
+            ? ` <a href="${escapeHtml(siteLiveConfig.announcement.link)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;font-weight:900;">اعرف أكثر</a>`
+            : "";
+          bar.innerHTML = `<span>${escapeHtml(siteLiveConfig.announcement.text)}${linkHtml}</span><button type="button" onclick="this.parentElement.style.display='none'" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:900;">✕</button>`;
+          bar.style.display = "flex";
+        } else if (bar) {
+          bar.style.display = "none";
+        }
+        const ov = document.getElementById("maintenance-overlay");
+        if (ov && siteLiveConfig.maintenance && siteLiveConfig.maintenance.enabled && !isOwnerAccount()) {
+          const msgEl = document.getElementById("maintenance-msg");
+          if (msgEl && siteLiveConfig.maintenance.message) msgEl.textContent = siteLiveConfig.maintenance.message;
+          ov.style.display = "flex";
+        } else if (ov) {
+          ov.style.display = "none";
+        }
+      } catch (_) {}
+    }
+
+    // ============== LEGAL, PRIVACY, TERMS & SUPPORT MODALS ==============
+    function openLegalModal(kind) {
+      const map = {
+        privacy: {
+          title: "🔒 سياسة الخصوصية",
+          body: "نحترم خصوصيتك بالكامل. تُحفظ بيانات حسابك (الاسم، البريد، سجل الوجبات والتمارين) مشفّرة باستخدام PBKDF2 على خوادم Cloudflare الآمنة، ولا نبيع أو نشارك بياناتك أو صور وجباتك مع أي طرف ثالث. يمكنك طلب حذف حسابك وبياناتك في أي وقت."
+        },
+        terms: {
+          title: "📜 شروط الاستخدام",
+          body: "باستخدامك لمنصة لياقتي (Liqaty)، توافق على عدم نسخ أو إعادة توزيع الكود أو التصميم أو محاولة استغلال الخوادم أو استخدام أدوات الكشط الآلي (Scraping). يحق لإدارة المنصة تحديث الباقات والميزات المدفوعة (Liqaty Pro) أو تعليق أي حساب يخالف الشروط."
+        },
+        medical: {
+          title: "⚕️ إخلاء المسؤولية الطبية",
+          body: "المعلومات والسعرات والتقديرات المعروضة عبر الذكاء الاصطناعي أو تحليل الصور هي لأغراض إرشادية وتثقيفية فقط، ولا تُعد بديلاً عن استشارة طبيب أو أخصائي تغذية مرخّص خصوصاً لأصحاب الحالات الصحية المزمنة أو الحوامل."
+        },
+        contact: {
+          title: "📩 الدعم والتواصل",
+          body: "للاقتراحات، الشكاوى، تفعيل باقة Liqaty Pro، أو الشراكات التجارية والرعايات، تواصل مع إدارة المنصة مباشرة وسنرد عليك في أقرب وقت."
+        }
+      };
+      const item = map[kind] || map.privacy;
+      openModal(`
+        <div class="modal-head">
+          <h2 style="margin:0;font-size:1.2rem;">${item.title}</h2>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.9rem;line-height:1.85;margin:0 0 14px;">${item.body}</p>
+        <div class="muted" style="font-size:0.78rem;">آخر تحديث: ديسمبر 2026 • منصة Liqaty</div>
+      `);
+    }
+
+    // ============== UPGRADED 3-TAB OWNER / ADMIN PANEL ==============
+    openAdminPanelModal = async function() {
+      adminActiveTab = "users";
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">👑 مركز تحكم المالك — Liqaty Admin</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">المستخدمين وPro • أكواد التفعيل • الإعلان العام والصيانة</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="admin-tab-row">
+          <button type="button" class="pill active" onclick="switchAdminTab('users',this)">👥 المستخدمين وPro</button>
+          <button type="button" class="pill" onclick="switchAdminTab('codes',this)">🎟️ أكواد التفعيل</button>
+          <button type="button" class="pill" onclick="switchAdminTab('config',this)">📢 الإعلان والصيانة</button>
+        </div>
+        <div id="admin-panel-body"><div class="muted" style="text-align:center;padding:20px;">جاري التحميل...</div></div>
+      `);
+      await loadAdminTab();
+    };
+
+    function switchAdminTab(tab, btn) {
+      adminActiveTab = tab;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      loadAdminTab();
+    }
+
+    async function loadAdminTab() {
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) {
+        box.innerHTML = `<div class="card card-tight">سجّل الدخول بحساب المالك السحابي أولاً.</div>`;
+        return;
+      }
+      if (adminActiveTab === "users") {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/overview`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json();
+        if (!res.ok) { box.innerHTML = `<div class="card card-tight">${escapeHtml(data.error || "غير مصرح")}</div>`; return; }
+        adminCachedUsers = Array.isArray(data.users) ? data.users : [];
+        const totalMeals = adminCachedUsers.reduce((s, u) => s + (u.totalMealsLogged || 0), 0);
+        const proCount = adminCachedUsers.filter(u => u.tier === "pro" || u.isOwner).length;
+        box.innerHTML = `
+          <div class="scan-macro-grid tabular" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+            <div class="scan-macro-box"><strong class="text-primary">${data.totalUsers || 0}</strong><span>حساب مسجّل</span></div>
+            <div class="scan-macro-box"><strong style="color:var(--gold);">${proCount}</strong><span>حساب Pro</span></div>
+            <div class="scan-macro-box"><strong>${totalMeals}</strong><span>وجبة مسجلة</span></div>
+            <div class="scan-macro-box"><strong>${data.geminiConfigured ? "مفعّل ✓" : "ناقص"}</strong><span>Gemini TTS</span></div>
+          </div>
+          <div class="flex-gap mb-2" style="justify-content:space-between;flex-wrap:wrap;">
+            <strong style="font-size:0.88rem;">إدارة الحسابات</strong>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="exportUsersCsv()">⬇ تصدير CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminTab()">🔄 تحديث</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto;">
+            ${adminCachedUsers.map(u => `
+              <div class="scan-item-row" style="flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800;">${escapeHtml(u.name || "—")} ${u.isOwner ? "👑" : (u.tier === "pro" ? '<span class="pro-tag">PRO</span>' : "")}</div>
+                  <div class="muted" dir="ltr" style="font-size:0.74rem;text-align:right;">${escapeHtml(u.email)}</div>
+                  <div class="muted tabular" style="font-size:0.7rem;">أيام: ${u.mealDays || 0} • وجبات: ${u.totalMealsLogged || 0}</div>
+                </div>
+                ${u.isOwner ? '<span class="score-badge">المالك</span>' : `
+                  <div class="flex-gap">
+                    <button type="button" class="btn ${u.tier === "pro" ? "btn-surface" : "btn-gold"} btn-sm" onclick="adminToggleTier('${escapeHtml(u.email)}','${u.tier === "pro" ? "free" : "pro"}')">${u.tier === "pro" ? "إلغاء Pro" : "تفعيل Pro"}</button>
+                    <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminDeleteUser('${escapeHtml(u.email)}')">حذف</button>
+                  </div>`}
+              </div>`).join("") || '<div class="muted" style="text-align:center;padding:14px;">لا توجد حسابات بعد.</div>'}
+          </div>`;
+      } else if (adminActiveTab === "codes") {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/codes`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json();
+        adminCachedCodes = Array.isArray(data.codes) ? data.codes : [];
+        box.innerHTML = `
+          <div class="flex-gap mb-2" style="flex-wrap:wrap;">
+            <input class="input" id="new-code-note" placeholder="ملاحظة اختيارية (مثال: عميل انستقرام)" style="flex:1;min-width:180px;" />
+            <button type="button" class="btn btn-gold btn-sm" onclick="adminCreateProCode()">+ توليد كود Pro جديد</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;max-height:310px;overflow:auto;">
+            ${adminCachedCodes.map(c => `
+              <div class="scan-item-row" style="flex-wrap:wrap;">
+                <div>
+                  <code dir="ltr" style="font-weight:900;font-size:0.9rem;color:${c.used ? "var(--muted)" : "var(--primary-bright)"};">${escapeHtml(c.code)}</code>
+                  <div class="muted" style="font-size:0.72rem;">${c.used ? `مستخدم بواسطة: ${escapeHtml(c.usedBy || "")}` : "متاح للبيع/الاستخدام ✓"} ${c.note ? "• " + escapeHtml(c.note) : ""}</div>
+                </div>
+                ${c.used ? "" : `<button type="button" class="btn btn-surface btn-sm" onclick="navigator.clipboard.writeText('${escapeHtml(c.code)}');showToast('تم نسخ الكود ✓')">نسخ</button>`}
+              </div>`).join("") || '<div class="muted" style="text-align:center;padding:14px;">لم يتم توليد أكواد بعد.</div>'}
+          </div>`;
+      } else if (adminActiveTab === "config") {
+        await loadLiveSiteConfig();
+        const ann = siteLiveConfig?.announcement || {};
+        const mnt = siteLiveConfig?.maintenance || {};
+        box.innerHTML = `
+          <form onsubmit="saveAdminSiteConfig(event)" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card card-tight">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px;cursor:pointer;">
+                <input type="checkbox" id="cfg-ann-on" ${ann.enabled ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--primary);" />
+                📢 تفعيل شريط الإعلان العام لكل الزوار
+              </label>
+              <input class="input mb-2" id="cfg-ann-text" placeholder="مثال: 🔥 تحديث جديد! احصل على كود Pro بسعر رمزي" value="${escapeHtml(ann.text || "")}" />
+              <div class="form-grid">
+                <input class="input" id="cfg-ann-link" placeholder="رابط اختياري (https://...)" value="${escapeHtml(ann.link || "")}" dir="ltr" />
+                <select class="select" id="cfg-ann-style">
+                  <option value="emerald" ${ann.style === "emerald" ? "selected" : ""}>أخضر</option>
+                  <option value="gold" ${ann.style === "gold" ? "selected" : ""}>ذهبي</option>
+                  <option value="sky" ${ann.style === "sky" ? "selected" : ""}>أزرق</option>
+                </select>
+              </div>
+            </div>
+            <div class="card card-tight" style="border-color:rgba(244,63,94,0.35);">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px;cursor:pointer;">
+                <input type="checkbox" id="cfg-mnt-on" ${mnt.enabled ? "checked" : ""} style="width:18px;height:18px;accent-color:#f43f5e;" />
+                🔒 تفعيل وضع الصيانة (يُقفل الموقع للزوار ويبقى مفتوحاً لك!)
+              </label>
+              <input class="input" id="cfg-mnt-msg" placeholder="رسالة الصيانة للزوار..." value="${escapeHtml(mnt.message || "")}" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">حفظ الإعدادات وتطبيقها فوراً</button>
+          </form>`;
+      }
+    }
+
+    async function adminToggleTier(email, tier) {
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/set-tier`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ email, tier })
+      });
+      if (res.ok) { showToast(`تم تحديث ${email} إلى ${tier.toUpperCase()} ✓`); loadAdminTab(); }
+      else showToast("تعذر التحديث", true);
+    }
+
+    async function adminCreateProCode() {
+      const tok = getCloudToken();
+      const note = (document.getElementById("new-code-note")?.value || "").trim();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/create-code`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ note })
+      });
+      const data = await res.json();
+      if (res.ok && data.code) {
+        try { await navigator.clipboard.writeText(data.code); } catch (_) {}
+        showToast(`تم توليد الكود ونسخه: ${data.code}`);
+        loadAdminTab();
+      } else showToast("تعذر توليد الكود", true);
+    }
+
+    async function saveAdminSiteConfig(e) {
+      e.preventDefault();
+      const tok = getCloudToken();
+      const body = {
+        announcement: {
+          enabled: document.getElementById("cfg-ann-on").checked,
+          text: document.getElementById("cfg-ann-text").value.trim(),
+          link: document.getElementById("cfg-ann-link").value.trim(),
+          style: document.getElementById("cfg-ann-style").value
+        },
+        maintenance: {
+          enabled: document.getElementById("cfg-mnt-on").checked,
+          message: document.getElementById("cfg-mnt-msg").value.trim()
+        }
+      };
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/config`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) {
+        showToast("تم حفظ وتطبيق الإعدادات مباشرة على الموقع ✓");
+        loadLiveSiteConfig();
+      } else showToast("تعذر حفظ الإعدادات", true);
+    }
+
+    function exportUsersCsv() {
+      const rows = [["Name","Email","Tier","MealDays","TotalMeals","CreatedAt"]];
+      for (const u of adminCachedUsers) {
+        rows.push([u.name || "", u.email || "", u.tier || "free", u.mealDays || 0, u.totalMealsLogged || 0, u.createdAt || ""]);
+      }
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "liqaty-users.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("تم تصدير قائمة المستخدمين إلى CSV ✓");
+    }
+
+    // Boot v8.0 hooks
+    setTimeout(() => { loadLiveSiteConfig(); refreshProStatus(); }, 800);
 
   </script>
 </body>
