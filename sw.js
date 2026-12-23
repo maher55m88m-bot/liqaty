@@ -1,4 +1,4 @@
-const CACHE_NAME = "liqaty-v5.1-cache";
+const CACHE_NAME = "liqaty-v6-cache";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET" || event.request.url.includes("/api/") || event.request.url.includes("workers.dev")) return;
+  if (event.request.method !== "GET" || event.request.url.includes("/api/") || event.request.url.includes("workers.dev") || event.request.url.includes("openfoodfacts.org")) return;
   event.respondWith(
     caches.match(event.request).then((cached) =>
       cached || fetch(event.request).catch(() => caches.match("./index.html"))
