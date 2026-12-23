@@ -2745,6 +2745,9 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
               المدرب الصوتي AI
             </button>
+            <button type="button" class="acc-item" id="admin-menu-btn" style="display:none;color:var(--gold);font-weight:800;" onclick="closeAccountMenu();openAdminPanelModal()">
+              👑 لوحة المالك (Admin)
+            </button>
             <button type="button" class="acc-item" onclick="closeAccountMenu();openAuthView('register')">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
               إنشاء حساب / تبديل حساب
@@ -6274,6 +6277,10 @@
       if (mn) mn.textContent = u.name;
       const me = document.getElementById("menu-user-email");
       if (me) me.textContent = u.email;
+      const adminBtn = document.getElementById("admin-menu-btn");
+      const isOwnerUser = Boolean(u && !u.isGuest && String(u.email || "").toLowerCase() === "maher55m88m@gmail.com" && (u.isOwner !== false));
+      if (adminBtn) adminBtn.style.display = isOwnerUser ? "flex" : "none";
+      if (nm && isOwnerUser) nm.textContent = firstName + " 👑";
     }
 
     function renderLandingShowcase() {
@@ -7829,6 +7836,98 @@
       renderGymExercises();
       closeModal();
       showToast("تم تحويل اليوم إلى يوم راحة");
+    }
+
+    /* ============================================================
+       👑 v5.1: OWNER / ADMIN PANEL (Strictly Owner Session Only)
+       ============================================================ */
+    async function openAdminPanelModal() {
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">👑 لوحة المالك — Liqaty Admin</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.82rem;">إدارة الحسابات السحابية وحالة الخادم (محمية بتوكن المالك فقط).</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div id="admin-panel-body"><div class="muted" style="text-align:center;padding:24px;">جاري تحميل بيانات المالك...</div></div>
+      `);
+      await loadAdminOverview();
+    }
+
+    async function loadAdminOverview() {
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) {
+        box.innerHTML = `<div class="card card-tight"><div style="font-weight:800;margin-bottom:6px;">سجّل الدخول السحابي أولاً</div><p class="muted" style="font-size:0.84rem;">تأكد أنك مسجل دخولك بحسابك السحابي <code>maher55m88m@gmail.com</code> عبر الخادم.</p><button class="btn btn-primary btn-sm" onclick="closeModal();openAuthView('login')">تسجيل الدخول</button></div>`;
+        return;
+      }
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/overview`, {
+          headers: { "Authorization": `Bearer ${tok}` }
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<div class="card card-tight" style="border-color:rgba(244,63,94,0.45);"><div style="font-weight:800;color:#fb7185;">غير مصرح أو انتهت الجلسة</div><p class="muted" style="font-size:0.84rem;">${escapeHtml(data.error || "سجّل الدخول مرة أخرى بحساب المالك.")}</p></div>`;
+          return;
+        }
+        const users = Array.isArray(data.users) ? data.users : [];
+        box.innerHTML = `
+          <div class="scan-macro-grid tabular" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <div class="scan-macro-box"><strong class="text-primary">${data.totalUsers || 0}</strong><span>حساب مسجّل</span></div>
+            <div class="scan-macro-box"><strong>${data.geminiConfigured ? "مفعّل ✓" : "غير مضاف"}</strong><span>Gemini TTS</span></div>
+            <div class="scan-macro-box"><strong>${data.version || "5.1"}</strong><span>إصدار الخادم</span></div>
+          </div>
+          <div class="flex-gap" style="margin-bottom:10px;justify-content:space-between;flex-wrap:wrap;">
+            <strong style="font-size:0.9rem;">قائمة الحسابات المسجلة</strong>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="openAISettingsModal()">⚙ إعدادات AI</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminOverview()">🔄 تحديث</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto;">
+            ${users.map(u => `
+              <div class="scan-item-row" style="flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800;">${escapeHtml(u.name || "—")} ${u.isOwner ? "👑" : ""}</div>
+                  <div class="muted" dir="ltr" style="font-size:0.76rem;text-align:right;">${escapeHtml(u.email)}</div>
+                  <div class="muted tabular" style="font-size:0.72rem;">أيام مسجلة: ${u.mealDays || 0} • وجبات: ${u.totalMealsLogged || 0}</div>
+                </div>
+                ${u.isOwner ? `<span class="score-badge">المالك</span>` : `
+                  <div class="flex-gap">
+                    <button type="button" class="btn btn-surface btn-sm" onclick="adminResetUser('${escapeHtml(u.email)}')">تصفير</button>
+                    <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminDeleteUser('${escapeHtml(u.email)}')">حذف</button>
+                  </div>`}
+              </div>`).join("") || `<div class="muted" style="text-align:center;padding:14px;">لا توجد حسابات مسجلة بعد.</div>`}
+          </div>`;
+      } catch (_) {
+        box.innerHTML = `<div class="muted" style="text-align:center;padding:18px;">تعذر الاتصال بالخادم، حاول مرة أخرى.</div>`;
+      }
+    }
+
+    async function adminResetUser(email) {
+      if (!confirm(`هل تريد تصفير بيانات المستخدم ${email}؟`)) return;
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/reset-user-data`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) { showToast(`تم تصفير بيانات ${email}`); loadAdminOverview(); }
+      else showToast("تعذر تنفيذ العملية", true);
+    }
+
+    async function adminDeleteUser(email) {
+      if (!confirm(`تحذير: حذف الحساب ${email} نهائياً؟`)) return;
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/delete-user`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) { showToast(`تم حذف الحساب ${email}`); loadAdminOverview(); }
+      else showToast("تعذر حذف الحساب", true);
     }
 
   </script>
