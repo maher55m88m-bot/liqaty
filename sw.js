@@ -1,4 +1,4 @@
-const CACHE_NAME = "liyagati-v3-cache";
+const CACHE_NAME = "liqaty-v4-cache";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET" || event.request.url.includes("/api/")) return;
+  if (event.request.method !== "GET" || event.request.url.includes("/api/") || event.request.url.includes("workers.dev")) return;
   event.respondWith(
     caches.match(event.request).then((cached) =>
       cached || fetch(event.request).catch(() => caches.match("./index.html"))
