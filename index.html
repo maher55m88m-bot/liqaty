@@ -7198,9 +7198,17 @@
       const me = document.getElementById("menu-user-email");
       if (me) me.textContent = u.email;
       const adminBtn = document.getElementById("admin-menu-btn");
-      const isOwnerUser = Boolean(u && !u.isGuest && String(u.email || "").toLowerCase() === "maher55m88m@gmail.com" && (u.isOwner !== false));
-      if (adminBtn) adminBtn.style.display = isOwnerUser ? "flex" : "none";
-      if (nm && isOwnerUser) nm.textContent = firstName + " 👑";
+      const uEm = String(u && u.email || "").toLowerCase();
+      const isOwnerUser = Boolean(u && !u.isGuest && uEm === "maher55m88m@gmail.com" && (u.isOwner !== false));
+      const isAdminUser = Boolean(isOwnerUser || (u && !u.isGuest && (uEm === "contact.liqaty@gmail.com" || u.isAdmin === true || u.role === "admin")));
+      if (adminBtn) {
+        adminBtn.style.display = isAdminUser ? "flex" : "none";
+        adminBtn.innerHTML = isOwnerUser
+          ? '<svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> لوحة المالك (Owner)'
+          : '<svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> لوحة الأدمن (Support &amp; Errors)';
+      }
+      if (nm && isOwnerUser) nm.textContent = firstName + " • Owner";
+      else if (nm && isAdminUser) nm.textContent = firstName + " • Admin";
     }
 
     function renderLandingShowcase() {
@@ -13856,6 +13864,134 @@
     // Boot v15 cleanly on already-saved EN preference
     if (currentSiteLang === "en") {
       setTimeout(() => applySiteLang("en"), 80);
+    }
+
+    /* ============================================================
+       v15.2: ADMIN ROLE SUPPORT (contact.liqaty@gmail.com) +
+              LIVE CLIENT ERROR TELEMETRY & 6TH ADMIN TAB ("الأخطاء")
+       ============================================================ */
+    const LIQATY_ADMIN_EMAILS = new Set(["maher55m88m@gmail.com", "contact.liqaty@gmail.com"]);
+    function isCurrentUserAdmin() {
+      const em = String((currentUser && currentUser.email) || "").toLowerCase();
+      return Boolean(currentUser && !currentUser.isGuest && (LIQATY_ADMIN_EMAILS.has(em) || currentUser.isAdmin === true || currentUser.role === "admin"));
+    }
+    function isCurrentUserOwner() {
+      const em = String((currentUser && currentUser.email) || "").toLowerCase();
+      return Boolean(currentUser && !currentUser.isGuest && em === "maher55m88m@gmail.com" && currentUser.isOwner !== false);
+    }
+
+    // Throttled anonymous error telemetry -> Cloudflare KV (visible in Admin > Errors)
+    let _liqatyErrSentCount = 0;
+    function sendClientErrorTelemetry(kind, message, stack) {
+      try {
+        if (_liqatyErrSentCount >= 5) return;
+        const msg = String(message || "").trim();
+        if (!msg || msg === "Script error.") return;
+        _liqatyErrSentCount++;
+        const tok = (typeof getCloudToken === "function") ? getCloudToken() : "";
+        fetch(`${LIQATY_API_BASE}/api/error-log`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...(tok ? { "Authorization": `Bearer ${tok}` } : {}) },
+          body: JSON.stringify({
+            kind,
+            message: msg.slice(0, 280),
+            stack: String(stack || "").slice(0, 560),
+            page: location.pathname + location.search,
+            view: (typeof activeTab === "string" ? activeTab : "unknown"),
+            lang: (typeof currentSiteLang === "string" ? currentSiteLang : "ar")
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+    window.addEventListener("error", (ev) => {
+      sendClientErrorTelemetry("js_error", ev && ev.message, ev && ev.error && ev.error.stack);
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      const r = ev && ev.reason;
+      sendClientErrorTelemetry("promise", (r && r.message) || String(r || ""), r && r.stack);
+    });
+
+    // Add 6th tab "الأخطاء" (Live Error Log) inside Admin Panel + safe role UI
+    const _rawOpenAdminV152 = openAdminPanelModal;
+    openAdminPanelModal = async function() {
+      if (!isCurrentUserOwner() && isCurrentUserAdmin()) adminActiveTab = "tickets";
+      await _rawOpenAdminV152();
+      const row = document.querySelector("#modal-content .admin-tab-row");
+      if (row && !document.getElementById("admin-tab-errors-btn")) {
+        const eb = document.createElement("button");
+        eb.id = "admin-tab-errors-btn";
+        eb.type = "button";
+        eb.className = "pill";
+        eb.innerHTML = '<svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> الأخطاء';
+        eb.onclick = function() { switchAdminTab("errors", this); };
+        row.appendChild(eb);
+      }
+      // Hide owner-only Config tab for non-owner admin role (also enforced server-side with 403)
+      if (!isCurrentUserOwner() && row) {
+        row.querySelectorAll(".pill").forEach(p => {
+          const oc = p.getAttribute("onclick") || "";
+          if (oc.includes("'config'")) p.style.display = "none";
+          p.classList.toggle("active", p.id === "admin-tab-tickets-btn");
+        });
+      }
+    };
+
+    async function clearAdminErrors() {
+      const tok = getCloudToken();
+      if (!tok) return;
+      if (!confirm("هل تريد مسح سجل الأخطاء بالكامل بعد مراجعتها؟")) return;
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/errors`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${tok}` }
+      });
+      if (res.ok) { showToast("تم مسح سجل الأخطاء"); loadAdminTab(); }
+      else showToast("تعذر مسح السجل", true);
+    }
+
+    const _rawLoadAdminV152 = loadAdminTab;
+    loadAdminTab = async function() {
+      if (adminActiveTab !== "errors") return _rawLoadAdminV152();
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) { box.innerHTML = '<div class="card card-tight">سجّل الدخول بحساب الأدمن أولاً.</div>'; return; }
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/errors`, { headers: { "Authorization": `Bearer ${tok}` } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { box.innerHTML = `<div class="card card-tight">${escapeHtml(data.error || "غير مصرح")}</div>`; return; }
+      const list = Array.isArray(data.errors) ? data.errors : [];
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;">سجل أخطاء الموقع المباشرة (${list.length})</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">تحديث</button>
+            ${list.length ? '<button type="button" class="btn btn-danger-ghost btn-sm" onclick="clearAdminErrors()">مسح السجل</button>' : ""}
+          </div>
+        </div>
+        ${list.length === 0
+          ? '<div class="empty-state" style="padding:26px 12px;"><strong>لا توجد أخطاء مسجّلة</strong>الموقع يعمل حالياً بدون أخطاء JS مسجّلة.</div>'
+          : `<div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;">${list.map(er => `
+              <div class="ticket-card" dir="ltr" style="text-align:left;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:0.8rem;color:#fbbf24;">[${escapeHtml(er.kind || "error")}] ${escapeHtml(er.view || "app")} • ${escapeHtml(er.lang || "ar")}</strong>
+                  <span class="muted" style="font-size:0.7rem;">${escapeHtml(er.ts || "")}</span>
+                </div>
+                <div style="font-size:0.8rem;line-height:1.45;">${escapeHtml(er.message || "")}</div>
+                ${er.stack ? `<pre class="muted" style="margin:4px 0 0;font-size:0.68rem;white-space:pre-wrap;word-break:break-word;max-height:90px;overflow:auto;">${escapeHtml(er.stack)}</pre>` : ""}
+              </div>`).join("")}</div>`}`;
+      if (currentSiteLang === "en") translateScope(box, "en");
+    };
+
+    if (typeof AR_EN_EXACT !== "undefined") {
+      Object.assign(AR_EN_EXACT, {
+        "الأخطاء": "Errors",
+        "لوحة المالك (Owner)": "Owner Panel",
+        "لوحة الأدمن (Support & Errors)": "Admin Panel (Support & Errors)",
+        "تحديث": "Refresh",
+        "مسح السجل": "Clear Log",
+        "لا توجد أخطاء مسجّلة": "No errors logged",
+        "الموقع يعمل حالياً بدون أخطاء JS مسجّلة.": "Site is running cleanly with zero logged JS errors.",
+        "مركز تحكم المالك — Liqaty Admin": "Liqaty Control Center — Admin"
+      });
     }
 
   </script>
