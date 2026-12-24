@@ -23698,6 +23698,98 @@ if (typeof window !== "undefined") {
     };
     setTimeout(() => { v21SyncCoachLang(); _v23SyncTopPill(false); }, 420);
 
+    /* ============================================================
+       v23.1: STRICTLY ONE FIXED VOICE ONLY (ar-AE-HamdanNeural — حمدان)
+       ============================================================ */
+    try { localStorage.removeItem("liqaty_ar_voice_id"); } catch (_) {}
+    aiArVoiceId = "ar-AE-HamdanNeural";
+
+    _v23VoiceShortLabel = function() {
+      return currentSiteLang === "en" ? "Orion" : "حمدان";
+    };
+
+    v23SetArVoice = function() {
+      aiArVoiceId = "ar-AE-HamdanNeural";
+      playLockedVoiceSample("hamdan");
+    };
+
+    openAISettingsModal = async function() {
+      const savedKey = getByokKey();
+      const styles = [
+        ["balanced", "متوازن", "Balanced"],
+        ["strict", "تنشيف حازم", "Strict Cut"],
+        ["bulk", "بناء عضل", "Muscle Gain"],
+        ["quick", "مختصر", "Quick"]
+      ];
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.18rem;">${AL("إعدادات وأدوات المدرب", "Coach Settings & Tools")}</h2>
+            <p class="muted" style="margin:3px 0 0;font-size:0.78rem;">${AL("صوت موحّد واحد ثابت لكل ردود المدرب.", "One single fixed voice for all coach replies.")}</p>
+          </div>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="${AL("إغلاق", "Close")}">✕</button>
+        </div>
+
+        <div class="v23-setting-group">
+          <div class="v23-setting-title">${AL("أدوات سريعة", "Quick Tools")}</div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" onclick="closeModal();openMealScannerModal()">${AL("صوّر وجبتك", "Scan Meal")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="closeModal();openFridgeModal()">${AL("الثلاجة AI", "Fridge AI")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="closeModal();openWeeklyReportModal()">${AL("تقرير الأسبوع", "Weekly Report")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="exportAIChat()">${AL("تصدير المحادثة", "Export Chat")}</button>
+          </div>
+        </div>
+
+        <div class="v23-setting-group">
+          <div class="v23-setting-title">${AL("صوت المدرب الثابت", "Fixed Coach Voice")}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--primary) 12%,var(--surface-solid));border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));margin-bottom:10px;">
+            <div>
+              <strong style="font-size:0.86rem;display:block;">${AL("حمدان — الصوت الموحّد الثابت", "Orion — Fixed Studio Voice")}</strong>
+              <span class="muted" style="font-size:0.72rem;">${AL("صوت واحد فقط لجميع الردود بدون تبديل", "Single locked voice with zero switching")}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="playLockedVoiceSample('hamdan')">${AL("استمع", "Sample")}</button>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;justify-content:space-between;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="toggleAutoSpeak();openAISettingsModal()">${aiVoiceAutoSpeak ? AL("النطق التلقائي: مفعّل", "Auto-speak: ON") : AL("النطق التلقائي: متوقف", "Auto-speak: OFF")}</button>
+            <select class="select" style="width:auto;padding:6px 10px;font-size:0.8rem;" onchange="setSpeechRate(this.value)" aria-label="${AL("السرعة", "Speed")}">
+              <option value="0.9" ${aiSpeechRate===0.9?"selected":""}>${AL("هادئ 0.9×", "Calm 0.9×")}</option>
+              <option value="1" ${aiSpeechRate===1?"selected":""}>${AL("طبيعي 1.0×", "Normal 1.0×")}</option>
+              <option value="1.15" ${aiSpeechRate===1.15?"selected":""}>${AL("سريع 1.15×", "Fast 1.15×")}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="v23-setting-group">
+          <div class="v23-setting-title">${AL("أسلوب المدرب", "Coach Style")}</div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            ${styles.map(([k, ar, en]) => `<button type="button" class="pill ${aiCoachStyle===k?"active":""}" onclick="setAICoachStyle('${k}');openAISettingsModal()">${AL(ar, en)}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="v23-setting-group" style="margin-bottom:0;">
+          <div class="v23-setting-title">${AL("مفتاح Gemini للصور (اختياري)", "Optional Gemini Key (for Photos)")}</div>
+          <div class="muted" style="font-size:0.75rem;margin-bottom:8px;" id="set-worker-status">${AL("جاري فحص الخادم...", "Checking server...")}</div>
+          <input class="input" type="password" id="byok-key-input" placeholder="AIza... (Gemini API Key)" value="${escapeHtml(savedKey)}" dir="ltr" style="margin-bottom:8px;" />
+          <div class="flex-gap">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveByokKey()">${AL("حفظ", "Save")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="clearByokKey()">${AL("مسح", "Clear")}</button>
+          </div>
+        </div>
+      `);
+      refreshWorkerStatusUI();
+    };
+
+    // Disable browser robot fallback from silently playing a DIFFERENT voice — if cloud voice is busy/429, show clean toast instead of mixing a second robotic voice!
+    fallbackBrowserSpeak = function(clean, expectedSeq) {
+      const mySeq = (typeof expectedSeq === "number") ? expectedSeq : window._v23PlaySeq;
+      if (mySeq !== window._v23PlaySeq) return;
+      _v23SyncTopPill(false);
+      setAIOrbState("idle", AL("الصوت مشغول مؤقتاً — حاول بعد قليل", "Voice busy — try shortly"));
+      showToast(AL("صوت «حمدان» مشغول مؤقتاً — لن يتم تشغيل صوت مختلف بداله.", "Voice temporarily busy — no alternate voice played."), true);
+    };
+
+    setTimeout(() => { _v23SyncTopPill(false); }, 450);
+
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
   <div id="cmdk-backdrop" onclick="if(event.target===this)closeCmdK()">
