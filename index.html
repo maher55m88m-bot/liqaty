@@ -2491,6 +2491,34 @@
     }
     @media (max-width: 520px) { .reg-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 820px) { .auth-showcase { display: none !important; } .auth-frame { grid-template-columns: minmax(0, 1fr) !important; } .auth-shell { padding-top: 12px !important; } }
+
+    /* ================= v9.4: LIQATY PAY CHECKOUT, QR CODE & OWNER PAYMENTS TAB ================= */
+    .pay-method-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .pay-m-btn {
+      padding: 10px 8px; border-radius: 14px; font-family: inherit; font-weight: 800; font-size: 0.8rem;
+      background: var(--surface-soft); border: 1.5px solid var(--border); color: var(--text);
+      cursor: pointer; transition: all 0.16s ease; text-align: center;
+    }
+    .pay-m-btn.active {
+      border-color: var(--primary); color: var(--primary-bright);
+      background: color-mix(in srgb, var(--primary) 14%, var(--surface-soft));
+    }
+    .pay-plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0; }
+    .pay-qr-box {
+      background: #ffffff; padding: 10px; border-radius: 14px; display: inline-flex;
+      flex-direction: column; align-items: center; gap: 4px; color: #052e1c;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .pay-qr-box svg { width: 150px; height: 150px; display: block; }
+    .pay-info-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 12px; background: rgba(0,0,0,0.18); margin: 6px 0;
+    }
+    .pay-status-pill { padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 900; }
+    .pay-status-pending { background: rgba(250,204,21,0.2); color: #fde047; }
+    .pay-status-approved { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+    .pay-status-rejected { background: rgba(244,63,94,0.2); color: #fda4af; }
+    @media (max-width: 560px) { .pay-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -2955,7 +2983,7 @@
                 <div class="muted" style="font-size:0.75rem;line-height:1.55;">افتح <strong>الوصول الكامل (Pro)</strong> مع المدرب AI، تصوير الوجبات و200 وجبة — أو <strong>تخطَّ</strong> وابدأ بنسخة البيتا المجانية.</div>
               </div>
               <button type="button" class="btn-apple-pay" style="margin-bottom:8px;" onclick="completeRegisterChoice('pro')">
-                <span style="font-size:1.15rem;"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg>
                 <span>اشترك Pro (وصول كامل) • Apple Pay</span>
               </button>
               <button type="button" class="btn btn-surface btn-block" onclick="completeRegisterChoice('beta')">
@@ -3710,11 +3738,11 @@
         </p>
         <div style="max-width:340px;margin:0 auto;">
           <button type="button" class="btn-apple-pay" onclick="openProUpgradeModal('المدرب الذكي AI والصوت الواقعي')">
-            <span style="font-size:1.15rem;"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg>
             <span>اشترك في Liqaty Pro الآن</span>
           </button>
           <div class="pay-brands">
-            <span class="pay-brand"> Apple Pay</span>
+            <span class="pay-brand" style="display:inline-flex;align-items:center;gap:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg> Pay</span>
             <span class="pay-brand">مدى</span>
             <span class="pay-brand">Visa</span>
             <span class="pay-brand">كود تفعيل</span>
@@ -3853,6 +3881,7 @@
   <footer class="site-footer" aria-label="روابط الموقع الرسمية">
     <div>© 2026 <strong>لياقـتي (Liqaty)</strong> — جميع الحقوق محفوظة • محمي بـ Cloudflare Edge</div>
     <div class="footer-links">
+      <button type="button" onclick="openLiqatyPayModal()">💳 الدفع والاشتراك</button>
       <button type="button" onclick="openProUpgradeModal('باقة Liqaty Pro')">⭐ باقة Pro</button>
       <button type="button" onclick="openLegalModal('privacy')">سياسة الخصوصية</button>
       <button type="button" onclick="openLegalModal('terms')">شروط الاستخدام</button>
@@ -9876,11 +9905,11 @@
         </div>
 
         <button type="button" id="apple-pay-btn-main" class="btn-apple-pay" onclick="startApplePayCheckout()">
-          <span style="font-size:1.18rem;"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg>
           <span id="apple-pay-btn-label">اشترك بـ Apple Pay — ${meta.price} ر.س (${meta.label.replace(" 🔥","")})</span>
         </button>
         <div class="pay-brands">
-          <span class="pay-brand"> Apple Pay</span>
+          <span class="pay-brand" style="display:inline-flex;align-items:center;gap:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg> Pay</span>
           <span class="pay-brand">مدى Mada</span>
           <span class="pay-brand">Visa / MasterCard</span>
           <span class="pay-brand">STC Pay (كود)</span>
@@ -10479,6 +10508,316 @@
         for (const r of regs) r.update().catch(() => {});
       }).catch(() => {});
     }
+
+  
+    /* ============================================================
+       v9.4: LIQATY PAY CHECKOUT (PAYPAL / AL RAJHI / STC PAY + QR)
+             & OWNER PAYMENT APPROVALS CENTER (4TH ADMIN TAB)
+       ============================================================ */
+    const LIQATY_PAY_URL = "https://liqaty.pages.dev/?pay=1";
+    const LIQATY_PAY_QR_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"220\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h33v33H0z\"/><path stroke=\"#052e1c\" d=\"M2 2.5h7m8 0h2m1 0h3m1 0h7M2 3.5h1m5 0h1m2 0h2m11 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m4 0h2m4 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h8m3 0h2m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h1m2 0h5m4 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m3 0h1m1 0h1m2 0h3M2 10.5h1m1 0h5m3 0h3m1 0h2m1 0h3m2 0h5M3 11.5h1m2 0h1m2 0h1m4 0h1m2 0h5m2 0h3m3 0h1M6 12.5h1m1 0h3m2 0h2m4 0h1m2 0h1m2 0h2M2 13.5h2m5 0h3m4 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1M5 14.5h6m2 0h1m4 0h3m1 0h1m4 0h2M3 15.5h1m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1m1 0h2m1 0h3m3 0h1M5 16.5h1m1 0h4m4 0h5m2 0h7M2 17.5h1m1 0h1m1 0h1m8 0h1m1 0h1m4 0h1m3 0h1m2 0h1M2 18.5h1m2 0h5m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2M2 19.5h1m1 0h1m1 0h2m1 0h2m1 0h2m3 0h2m2 0h6m1 0h1m1 0h1M2 20.5h1m3 0h1m1 0h3m2 0h1m6 0h1m1 0h1m1 0h3m1 0h1M2 21.5h1m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h5m4 0h1M2 22.5h1m1 0h2m1 0h4m2 0h2m4 0h1m2 0h5m1 0h3M10 23.5h1m1 0h1m2 0h3m2 0h1m1 0h1m3 0h5M2 24.5h7m2 0h8m1 0h3m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h2m2 0h2m1 0h1m3 0h2m3 0h1m3 0h1M2 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h4m2 0h5m1 0h1m1 0h1M2 27.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h2M2 28.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m3 0h6M2 29.5h1m5 0h1m2 0h1m1 0h1m1 0h4m3 0h2m2 0h2m1 0h1M2 30.5h7m1 0h3m3 0h1m1 0h4m1 0h1m1 0h1m2 0h1\"/></svg>";
+    const PAY_PLANS_V94 = [
+      { id: "monthly",   label: "شهر واحد",  sar: 19, sub: "30 يوم" },
+      { id: "bimonthly", label: "شهرين",     sar: 35, sub: "60 يوم" },
+      { id: "quarterly", label: "3 شهور 🔥", sar: 49, sub: "90 يوم • الأفضل" },
+      { id: "yearly",    label: "سنة كاملة", sar: 99, sub: "365 يوم • وفر 57%" }
+    ];
+    let paySelectedPlan = "quarterly";
+    let paySelectedMethod = "paypal";
+
+    function copyTextNice(txt, label = "تم النسخ ✓") {
+      if (!txt) return;
+      try { navigator.clipboard.writeText(txt); } catch (_) {}
+      showToast(label);
+    }
+
+    function getConfiguredPay() {
+      return (siteLiveConfig && siteLiveConfig.payment) || {};
+    }
+
+    function formatPayPalDirectUrl(base, sar) {
+      const clean = String(base || "").trim();
+      if (!clean) return "";
+      if (/paypal\.me\/[^/]+\/?$/i.test(clean)) {
+        return clean.replace(/\/+$/, "") + "/" + sar + "SAR";
+      }
+      return clean;
+    }
+
+    async function openLiqatyPayModal(defaultPlan = "quarterly") {
+      if (PAY_PLANS_V94.some(p => p.id === defaultPlan)) paySelectedPlan = defaultPlan;
+      await loadLiveSiteConfig().catch(() => {});
+      renderLiqatyPayModal();
+    }
+
+    function selectPayPlan(id) {
+      paySelectedPlan = id;
+      renderLiqatyPayModal();
+    }
+
+    function selectPayMethod(m) {
+      paySelectedMethod = m;
+      renderLiqatyPayModal();
+    }
+
+    function renderLiqatyPayModal() {
+      const plan = PAY_PLANS_V94.find(p => p.id === paySelectedPlan) || PAY_PLANS_V94[2];
+      const cfg = getConfiguredPay();
+      const userEmail = (currentUser && !currentUser.isGuest && currentUser.email) ? currentUser.email : "";
+      const ppUrl = formatPayPalDirectUrl(cfg.paypalLink, plan.sar);
+
+      let methodBody = "";
+      if (paySelectedMethod === "paypal") {
+        methodBody = ppUrl
+          ? `<div class="card card-tight mb-2" style="border-color:rgba(56,189,248,0.45);">
+               <div style="font-weight:900;margin-bottom:6px;color:#7dd3fc;">💙 الدفع عبر PayPal — ${plan.sar} ر.س (${plan.label})</div>
+               <a href="${escapeHtml(ppUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-decoration:none;margin-bottom:8px;">افتح PayPal وادفع ${plan.sar} ر.س ←</a>
+               <div class="muted" style="font-size:0.74rem;">بعد الدفع في PayPal، الصق رقم العملية أو إيميل حساب PayPal بالأسفل واضغط إرسال لتفعيل اشتراكك!</div>
+             </div>`
+          : `<div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);font-size:0.8rem;line-height:1.7;">
+               ⏳ حساب <strong>PayPal</strong> لم يُضَف بعد — المالك يقدر يضيفه الآن من <strong>👑 لوحة المالك ← 💳 طلبات الدفع ← إعدادات الاستلام</strong>، وبعدها يظهر زر الدفع المباشر فوراً لكل الزوار!
+             </div>`;
+      } else if (paySelectedMethod === "rajhi") {
+        methodBody = (cfg.rajhiIban || cfg.rajhiName)
+          ? `<div class="card card-tight mb-2" style="border-color:rgba(16,185,129,0.4);">
+               <div style="font-weight:900;margin-bottom:6px;color:var(--primary-bright);">🏦 تحويل بنكي — مصرف الراجحي (${plan.sar} ر.س)</div>
+               ${cfg.rajhiName ? `<div class="pay-info-line"><span class="muted" style="font-size:0.76rem;">اسم المستفيد</span><strong>${escapeHtml(cfg.rajhiName)}</strong></div>` : ""}
+               ${cfg.rajhiIban ? `<div class="pay-info-line"><span dir="ltr" style="font-weight:800;font-size:0.82rem;">${escapeHtml(cfg.rajhiIban)}</span><button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${escapeHtml(cfg.rajhiIban)}','تم نسخ الآيبان ✓')">نسخ IBAN</button></div>` : ""}
+             </div>`
+          : `<div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);font-size:0.8rem;line-height:1.7;">
+               ⏳ بيانات حساب <strong>الراجحي</strong> لم تُضَف بعد — أضف اسم المستفيد والآيبان من <strong>👑 لوحة المالك ← 💳 طلبات الدفع</strong> ليظهر هنا مع زر النسخ!
+             </div>`;
+      } else {
+        methodBody = cfg.stcPayNumber
+          ? `<div class="card card-tight mb-2" style="border-color:rgba(196,181,253,0.45);">
+               <div style="font-weight:900;margin-bottom:6px;color:#c4b5fd;">💜 التحويل عبر STC Pay (${plan.sar} ر.س)</div>
+               <div class="pay-info-line"><span dir="ltr" style="font-weight:900;font-size:1rem;">${escapeHtml(cfg.stcPayNumber)}</span><button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${escapeHtml(cfg.stcPayNumber)}','تم نسخ رقم STC Pay ✓')">نسخ الرقم</button></div>
+             </div>`
+          : `<div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);font-size:0.8rem;line-height:1.7;">
+               ⏳ رقم <strong>STC Pay</strong> لم يُضَف بعد — أضفه من <strong>👑 لوحة المالك ← 💳 طلبات الدفع</strong> ليظهر هنا فوراً!
+             </div>`;
+      }
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">💳 Liqaty Pay — الدفع المباشر والاشتراك</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">اختر المدة (شهر / شهرين / 3 شهور / سنة) وادفع بـ PayPal أو الراجحي أو STC Pay.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="pay-plan-grid">
+          ${PAY_PLANS_V94.map(p => `
+            <div class="price-card ${p.id === paySelectedPlan ? "selected featured" : ""}" style="padding:11px 6px;" onclick="selectPayPlan('${p.id}')">
+              <div style="font-weight:800;font-size:0.78rem;">${p.label}</div>
+              <div class="price-amt" style="font-size:1.25rem;">${p.sar} <span style="font-size:0.72rem;color:var(--muted);">ر.س</span></div>
+              <div class="muted" style="font-size:0.66rem;">${p.sub}</div>
+            </div>`).join("")}
+        </div>
+
+        <div class="pay-method-tabs">
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')">💙 PayPal</button>
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')">🏦 الراجحي</button>
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "stcpay" ? "active" : ""}" onclick="selectPayMethod('stcpay')">💜 STC Pay</button>
+        </div>
+
+        ${methodBody}
+
+        <form onsubmit="submitPaymentProofForm(event)" class="card card-tight mb-2">
+          <strong style="font-size:0.86rem;display:block;margin-bottom:8px;">✓ الخطوة الأخيرة: أرسل رقم العملية لتفعيل حسابك</strong>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <input class="input" type="email" id="pay-proof-email" required placeholder="إيميل حسابك في لياقتي" value="${escapeHtml(userEmail)}" dir="ltr" style="text-align:right;" />
+            <input class="input" type="text" id="pay-proof-name" placeholder="اسم المحوّل (اختياري)" />
+          </div>
+          <input class="input mb-2" type="text" id="pay-proof-ref" required placeholder="رقم العملية / المرجع أو إيميل PayPal المحوّل منه" />
+          <button type="submit" class="btn btn-gold btn-block">أرسلت ${plan.sar} ر.س — أرسل طلب التفعيل ✓</button>
+          <div id="pay-proof-msg" class="muted" style="font-size:0.74rem;margin-top:6px;text-align:center;">${escapeHtml(cfg.note || "يتم مراجعة التحويل وتفعيل اشتراكك مباشرة من إدارة لياقتي.")}</div>
+        </form>
+
+        <div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:170px;">
+            <strong style="font-size:0.85rem;display:block;margin-bottom:4px;">📱 رابط وباركود صفحة الدفع المباشر</strong>
+            <div class="muted" style="font-size:0.73rem;margin-bottom:8px;">شارك هذا الرابط أو صوّر الباركود ليدخل العميل مباشرة لصفحة الاشتراك:</div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${LIQATY_PAY_URL}','تم نسخ رابط الدفع المباشر ✓')">🔗 نسخ الرابط</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProUpgradeModal('كود تفعيل Pro')">🎟️ عندي كود تفعيل</button>
+            </div>
+          </div>
+          <div class="pay-qr-box">
+            ${LIQATY_PAY_QR_SVG}
+            <span style="font-size:0.65rem;font-weight:900;">امسح للدفع • Liqaty</span>
+          </div>
+        </div>
+      `);
+    }
+
+    async function submitPaymentProofForm(e) {
+      e.preventDefault();
+      const email = (document.getElementById("pay-proof-email")?.value || "").trim().toLowerCase();
+      const senderName = (document.getElementById("pay-proof-name")?.value || "").trim();
+      const reference = (document.getElementById("pay-proof-ref")?.value || "").trim();
+      if (!email || !reference) return showToast("أدخل البريد الإلكتروني ورقم العملية", true);
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/pro/submit-payment`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, senderName, reference, plan: paySelectedPlan, method: paySelectedMethod })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.error || "تعذر إرسال الطلب", true);
+        showToast(data.message || "تم استلام طلبك بنجاح ✓");
+        const box = document.getElementById("pay-proof-msg");
+        if (box) box.innerHTML = `<strong style="color:var(--primary-bright);">✓ تم استلام طلبك (${escapeHtml(data.id || "")})!</strong> سيتم تفعيل باقة Pro على <code>${escapeHtml(email)}</code> فور التأكد من وصول الحوالة.`;
+        e.target.reset();
+      } catch (_) {
+        showToast("تعذر الاتصال بالخادم", true);
+      }
+    }
+
+    // Add button inside Pro Upgrade Modal linking straight to Liqaty Pay (PayPal/Rajhi/STC Pay)
+    const _rawOpenProV94 = openProUpgradeModal;
+    openProUpgradeModal = function(featureName = "ميزات Liqaty Pro") {
+      _rawOpenProV94(featureName);
+      setTimeout(() => {
+        const mc = document.getElementById("modal-content");
+        if (!mc || document.getElementById("goto-liqaty-pay-btn") || isProUser()) return;
+        const ap = document.getElementById("apple-pay-btn-main");
+        if (ap && ap.parentNode) {
+          const btn = document.createElement("button");
+          btn.id = "goto-liqaty-pay-btn";
+          btn.type = "button";
+          btn.className = "btn btn-primary btn-block";
+          btn.style.marginTop = "8px";
+          btn.textContent = "💳 ادفع بـ PayPal / الراجحي / STC Pay (مع باركود)";
+          btn.onclick = () => openLiqatyPayModal(selectedProPlan || "quarterly");
+          ap.parentNode.insertBefore(btn, ap.nextSibling);
+        }
+      }, 30);
+    };
+
+    // Upgrade Owner Control Center to 4 Tabs (adds 💳 طلبات الدفع وإعداداتها!)
+    const _rawOpenAdminV94 = openAdminPanelModal;
+    openAdminPanelModal = async function() {
+      await _rawOpenAdminV94();
+      const row = document.querySelector("#modal-content .admin-tab-row");
+      if (row && !document.getElementById("admin-tab-payments-btn")) {
+        const b = document.createElement("button");
+        b.id = "admin-tab-payments-btn";
+        b.type = "button";
+        b.className = "pill";
+        b.textContent = "💳 طلبات الدفع";
+        b.onclick = function() { switchAdminTab("payments", this); };
+        row.insertBefore(b, row.children[1] || null);
+      }
+    };
+
+    const _rawLoadAdminV94 = loadAdminTab;
+    loadAdminTab = async function() {
+      if (adminActiveTab !== "payments") {
+        await _rawLoadAdminV94();
+        if (adminActiveTab === "codes") {
+          const sel = document.getElementById("new-code-plan");
+          if (sel) {
+            sel.innerHTML = '<option value="monthly">شهر (30 يوم)</option><option value="bimonthly">شهرين (60 يوم)</option><option value="quarterly" selected>3 شهور (90 يوم)</option><option value="yearly">سنة (365 يوم)</option><option value="lifetime">مدى الحياة</option>';
+          }
+        }
+        return;
+      }
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) { box.innerHTML = '<div class="card card-tight">سجّل الدخول بحساب المالك أولاً.</div>'; return; }
+      await loadLiveSiteConfig().catch(() => {});
+      const payCfg = getConfiguredPay();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/payments`, { headers: { "Authorization": `Bearer ${tok}` } });
+      const data = await res.json().catch(() => ({}));
+      const list = Array.isArray(data.payments) ? data.payments : [];
+      box.innerHTML = `
+        <form onsubmit="saveOwnerPaymentSettings(event)" class="card card-tight mb-2">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <strong style="font-size:0.86rem;">⚙️ حسابات استلام الدفع (تظهر في صفحة Liqaty Pay)</strong>
+            <button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${LIQATY_PAY_URL}','تم نسخ رابط الدفع ✓')">🔗 نسخ رابط الدفع</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:7px;">
+            <input class="input" id="cfg-pay-paypal" placeholder="رابط PayPal.me (مثال: https://paypal.me/اسمك)" value="${escapeHtml(payCfg.paypalLink || "")}" dir="ltr" />
+            <input class="input" id="cfg-pay-stc" placeholder="رقم STC Pay (مثال: 05XXXXXXXX)" value="${escapeHtml(payCfg.stcPayNumber || "")}" dir="ltr" />
+          </div>
+          <div class="form-grid" style="margin-bottom:7px;">
+            <input class="input" id="cfg-pay-rname" placeholder="اسم المستفيد (مصرف الراجحي)" value="${escapeHtml(payCfg.rajhiName || "")}" />
+            <input class="input" id="cfg-pay-riban" placeholder="رقم الآيبان (SA...)" value="${escapeHtml(payCfg.rajhiIban || "")}" dir="ltr" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm btn-block">💾 حفظ حسابات الدفع وتفعيلها فوراً</button>
+        </form>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:0.86rem;">📥 طلبات التحويل الواردة (${list.length})</strong>
+          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">🔄 تحديث</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;max-height:240px;overflow:auto;">
+          ${list.map(p => `
+            <div class="scan-item-row" style="flex-wrap:wrap;gap:8px;">
+              <div>
+                <div style="font-weight:800;font-size:0.84rem;">${escapeHtml(p.planLabel || p.plan)} — ${p.amountSar} ر.س (${p.method === "paypal" ? "PayPal" : p.method === "rajhi" ? "الراجحي" : "STC Pay"}) <span class="pay-status-pill pay-status-${p.status}">${p.status === "approved" ? "مفعّل ✓" : p.status === "rejected" ? "مرفوض" : "بانتظار التأكيد"}</span></div>
+                <div class="muted" dir="ltr" style="font-size:0.74rem;text-align:right;">${escapeHtml(p.email)}</div>
+                <div class="muted" style="font-size:0.72rem;">المرجع: <code>${escapeHtml(p.reference)}</code> ${p.senderName ? "• " + escapeHtml(p.senderName) : ""}</div>
+              </div>
+              ${p.status === "pending" ? `
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-gold btn-sm" onclick="adminHandlePayment('${escapeHtml(p.id)}','approve')">✓ تفعيل Pro</button>
+                  <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminHandlePayment('${escapeHtml(p.id)}','reject')">رفض</button>
+                </div>` : ""}
+            </div>`).join("") || '<div class="muted" style="text-align:center;padding:12px;">لا توجد طلبات دفع بعد.</div>'}
+        </div>`;
+    };
+
+    async function saveOwnerPaymentSettings(e) {
+      e.preventDefault();
+      const tok = getCloudToken();
+      await loadLiveSiteConfig().catch(() => {});
+      const body = {
+        announcement: siteLiveConfig?.announcement || { enabled: false, text: "", link: "", style: "emerald" },
+        maintenance: siteLiveConfig?.maintenance || { enabled: false, message: "" },
+        payment: {
+          paypalLink: (document.getElementById("cfg-pay-paypal")?.value || "").trim(),
+          stcPayNumber: (document.getElementById("cfg-pay-stc")?.value || "").trim(),
+          rajhiName: (document.getElementById("cfg-pay-rname")?.value || "").trim(),
+          rajhiIban: (document.getElementById("cfg-pay-riban")?.value || "").trim(),
+          note: "بعد التحويل أدخل رقم العملية واضغط إرسال لتفعيل حسابك فور التأكيد."
+        }
+      };
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/config`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) { showToast("تم حفظ وتفعيل حسابات PayPal / الراجحي / STC Pay ✓"); await loadLiveSiteConfig(); }
+      else showToast("تعذر حفظ الإعدادات", true);
+    }
+
+    async function adminHandlePayment(id, action) {
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/handle-payment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ id, action })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        showToast(action === "approve" ? "تم تأكيد الدفع وتفعيل اشتراك Pro للعميل ✓" : "تم رفض الطلب");
+        loadAdminTab();
+      } else {
+        showToast(data.error || "تعذر تنفيذ العملية", true);
+      }
+    }
+
+    // Auto-open Liqaty Pay directly when visiting https://liqaty.pages.dev/?pay=1 !
+    setTimeout(() => {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("pay") === "1") {
+        openLiqatyPayModal(sp.get("plan") || "quarterly");
+      }
+    }, 650);
 
   </script>
 </body>
