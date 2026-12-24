@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1220'/%3E%3Cpath d='M18 35l8 8 20-22' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070b11;
@@ -2853,7 +2853,7 @@
       bottom: 24px !important;
     }
     html[lang="en"] body {
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif !important;
+      font-family: 'Inter', 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif !important;
       letter-spacing: -0.01em;
     }
     html[lang="en"] .ram-countdown-pills { direction: ltr; }
@@ -2868,6 +2868,127 @@
     }
     html[dir="ltr"] .auth-tabs[data-mode="register"]::before, html[dir="ltr"] .auth-tab-indicator { transform: translateX(100%) !important; }
     html[dir="ltr"] .auth-tabs[data-mode="login"]::before { transform: translateX(0%) !important; }
+    /* ================= v16.0: AUDIT FIXES (FONTS, DROPDOWN, GYM LTR, WIDE ADMIN, FABS) ================= */
+    html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Inter', system-ui, sans-serif !important; }
+    html[lang="en"] body { font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .brand-name { font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+
+    /* #2: Fix account dropdown clipping on right edge in LTR & left edge in RTL */
+    .account-menu {
+      left: auto !important;
+      right: auto !important;
+      inset-inline-end: 0 !important;
+      inset-inline-start: auto !important;
+      min-width: 245px !important;
+      max-width: min(300px, calc(100vw - 24px)) !important;
+      background: #0f1826 !important;
+      opacity: 1 !important;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.62) !important;
+    }
+    html[data-theme="light"] .account-menu { background: #ffffff !important; box-shadow: 0 18px 46px rgba(15,23,42,0.16) !important; }
+    .account-name-lbl { white-space: nowrap !important; }
+    #app-lang-btn, #land-lang-btn { font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Inter', system-ui, sans-serif !important; }
+    .account-menu.open { animation: none !important; display: block !important; }
+    .acc-item { text-align: start !important; }
+
+    /* #7: Fix Gym exercise alignment in LTR English so name sits right beside checkbox */
+    .exercise-name {
+      flex: 1 !important;
+      text-align: start !important;
+      unicode-bidi: plaintext !important;
+    }
+    .exercise-inputs {
+      padding-right: 0 !important;
+      padding-inline-start: 38px !important;
+    }
+
+    /* #8: Spacious Admin Control Center modal (1040px on desktop) */
+    .modal.admin-wide {
+      width: min(1040px, 96vw) !important;
+      max-width: 1040px !important;
+      max-height: 92vh !important;
+    }
+    .admin-tab-row {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .admin-tab-row .pill { position: relative; white-space: nowrap; }
+    .admin-tab-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: #f43f5e; color: #fff; font-size: 0.68rem; font-weight: 800;
+      margin-inline-start: 4px;
+    }
+    .admin-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .admin-grid-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 720px) { .admin-grid-2 { grid-template-columns: minmax(0, 1fr); } }
+    .admin-field label {
+      display: block; font-size: 0.76rem; font-weight: 700;
+      color: var(--text-secondary); margin-bottom: 4px;
+    }
+    .admin-field .input, .admin-field .select { width: 100%; }
+    .admin-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .admin-filter-pills .pill { padding: 4px 10px; font-size: 0.75rem; }
+    .admin-role-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      background: color-mix(in srgb, var(--sky) 16%, transparent);
+      color: var(--sky); border: 1px solid color-mix(in srgb, var(--sky) 35%, transparent);
+    }
+    .admin-role-chip.owner {
+      background: color-mix(in srgb, var(--gold) 16%, transparent);
+      color: var(--gold); border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+    }
+    .admin-pager {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 10px; font-size: 0.8rem;
+    }
+    .audit-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 14px;
+      background: rgba(0,0,0,0.2); border: 1px solid var(--border);
+      max-height: 180px; overflow-y: auto; font-size: 0.74rem;
+    }
+    .audit-row {
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .audit-row:last-child { border-bottom: none; }
+
+    /* #14: Sleek floating buttons with generous clearance so zero content is occluded */
+    .section { padding-bottom: 112px !important; }
+    footer, .app-footer, .land-footer { padding-bottom: 88px !important; }
+    #support-fab {
+      right: 16px !important;
+      left: auto !important;
+      bottom: 16px !important;
+      height: 36px !important;
+      padding: 0 12px !important;
+      font-size: 0.76rem !important;
+      border-radius: 999px !important;
+      z-index: 60 !important;
+    }
+    .ai-fab {
+      left: 16px !important;
+      right: auto !important;
+      bottom: 16px !important;
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 13px !important;
+      z-index: 60 !important;
+    }
+    @media (max-width: 960px) {
+      #support-fab { bottom: 76px !important; right: 12px !important; height: 34px !important; padding: 0 10px !important; }
+    }
+    /* Lift AI voice compose area cleanly above compact FABs */
+    #toast-wrap { bottom: 68px !important; }
+    /* #15: Ensure AI labels align naturally in both RTL & LTR */
+    #lbl-ai-voice, #lbl-ai-rate { text-align: start !important; }
+
   </style>
 </head>
 <body>
@@ -3430,7 +3551,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-toggle-btn" id="app-lang-btn" onclick="toggleSiteLang()">EN</button>
+        <button type="button" class="lang-toggle-btn" id="app-lang-btn" onclick="toggleSiteLang()" aria-label="Switch language to English" title="Switch language to English">EN</button>
         <div class="date-badge" id="header-date">اليوم</div>
         <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="تبديل المظهر" aria-label="تبديل المظهر">
           <svg class="icon icon-sm theme-icon-sync" id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -4239,7 +4360,7 @@
             </div>
 
             <div class="form-group" style="margin:6px 0 0;text-align:right;">
-              <label class="form-label" style="font-size:0.76rem;" for="ai-voice-select">اختيار صوت المدرب الواقعي</label>
+              <label class="form-label" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-voice-select" id="lbl-ai-voice">اختيار صوت المدرب الواقعي</label>
               <select class="select" id="ai-voice-select" style="padding:7px 10px;font-size:0.8rem;" onchange="onGeminiVoiceChange(this.value)">
                 <option value="Puck">Puck — حماسي وودود (مقترح)</option>
                 <option value="Charon">Charon — عميق وفخم</option>
@@ -4250,7 +4371,7 @@
             </div>
 
             <div class="form-group" style="margin:4px 0 0;text-align:right;">
-              <label class="form-label" style="font-size:0.76rem;" for="ai-rate-select">سرعة التحدث</label>
+              <label class="form-label" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-rate-select" id="lbl-ai-rate">سرعة التحدث</label>
               <select class="select" id="ai-rate-select" style="padding:7px 10px;font-size:0.8rem;" onchange="setSpeechRate(this.value)">
                 <option value="0.9">هادئ (0.9×)</option>
                 <option value="1" selected>طبيعي (1.0×)</option>
@@ -11303,7 +11424,6 @@
           </div>
           <div class="form-grid" style="margin-bottom:7px;">
             <input class="input" id="cfg-pay-paypal" placeholder="رابط PayPal.me (مثال: https://paypal.me/اسمك)" value="${escapeHtml(payCfg.paypalLink || "")}" dir="ltr" />
-            <input class="input" id="cfg-pay-stc" type="hidden" value="" />
           </div>
           <div class="form-grid" style="margin-bottom:7px;">
             <input class="input" id="cfg-pay-rname" placeholder="اسم المستفيد (مصرف الراجحي)" value="${escapeHtml(payCfg.rajhiName || "")}" />
@@ -11343,7 +11463,7 @@
         maintenance: siteLiveConfig?.maintenance || { enabled: false, message: "" },
         payment: {
           paypalLink: (document.getElementById("cfg-pay-paypal")?.value || "").trim(),
-          stcPayNumber: (document.getElementById("cfg-pay-stc")?.value || "").trim(),
+          stcPayNumber: "",
           rajhiName: (document.getElementById("cfg-pay-rname")?.value || "").trim(),
           rajhiIban: (document.getElementById("cfg-pay-riban")?.value || "").trim(),
           note: "بعد التحويل أدخل رقم العملية واضغط إرسال لتفعيل حسابك فور التأكيد."
@@ -11859,7 +11979,7 @@
                 <span class="pay-status-pill ${statusCls}">${statusTxt}</span>
               </div>
               <div class="muted" style="font-size:0.79rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(lastMsg || "")}</div>
-              <div style="font-size:0.72rem;color:var(--primary-bright);font-weight:800;">افتح الدردشة والرد المباشر ← (${(t.messages || []).length} رسائل)</div>
+              <div style="font-size:0.72rem;color:var(--primary-bright);font-weight:800;">افتح الدردشة والرد المباشر ← (${formatArabicMsgCount((t.messages || []).length)})</div>
             </div>`;
         }).join("") || '<div class="muted" style="text-align:center;padding:16px;">ما عندك محادثات حالياً — افتح تذكرة جديدة من التبويب الأول.</div>';
       } catch (_) {
@@ -11906,7 +12026,7 @@
                 </div>
                 <div class="muted" dir="ltr" style="font-size:0.72rem;text-align:right;">${escapeHtml(t.email)}</div>
                 <div style="font-size:0.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(lastMsg || "")}</div>
-                <div style="font-size:0.73rem;color:var(--primary-bright);font-weight:800;">افتح الدردشة والرد على العميل ← (${(t.messages || []).length} رسائل)</div>
+                <div style="font-size:0.73rem;color:var(--primary-bright);font-weight:800;">افتح الدردشة والرد على العميل ← (${formatArabicMsgCount((t.messages || []).length)})</div>
               </div>`;
           }).join("") || '<div class="muted" style="text-align:center;padding:16px;">لا توجد محادثات دعم حالياً.</div>'}
         </div>`;
@@ -13993,6 +14113,793 @@
         "مركز تحكم المالك — Liqaty Admin": "Liqaty Control Center — Admin"
       });
     }
+
+    /* ============================================================
+       v16.0: UNIFIED LIQATY CONTROL CENTER, AUDIT LOG, FULL I18N,
+              API ERROR TELEMETRY & ACCESSIBILITY FIXES
+       ============================================================ */
+    const AL = (ar, en) => (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? en : ar;
+
+    // #12: Proper Arabic & English message pluralization
+    function formatArabicMsgCount(n) {
+      const c = Number(n) || 0;
+      if (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") {
+        return c === 1 ? "1 message" : `${c} messages`;
+      }
+      if (c === 0) return "لا توجد رسائل";
+      if (c === 1) return "رسالة واحدة";
+      if (c === 2) return "رسالتان";
+      if (c <= 10) return `${c} رسائل`;
+      return `${c} رسالة`;
+    }
+
+    function fmtAdminDate(iso) {
+      if (!iso) return "—";
+      try {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "—";
+        return d.toLocaleDateString(currentSiteLang === "en" ? "en-US" : "ar-SA", { year: "numeric", month: "short", day: "numeric" });
+      } catch (_) { return String(iso).slice(0, 10); }
+    }
+
+    // #13: Capture API >= 500 & Network failures cleanly via fetch interceptor (non-recursive)
+    const _origFetchV16 = window.fetch.bind(window);
+    window.fetch = async function(...args) {
+      const urlStr = typeof args[0] === "string" ? args[0] : (args[0] && args[0].url) || "";
+      const isApi = typeof LIQATY_API_BASE === "string" && urlStr.startsWith(LIQATY_API_BASE);
+      const isErrLog = urlStr.includes("/api/error-log");
+      try {
+        const resp = await _origFetchV16(...args);
+        if (isApi && !isErrLog && resp && resp.status >= 500) {
+          sendClientErrorTelemetryV16("api_error", `HTTP ${resp.status} on ${urlStr.replace(LIQATY_API_BASE, "")}`, "", "error", resp.status);
+        }
+        return resp;
+      } catch (err) {
+        if (isApi && !isErrLog) {
+          sendClientErrorTelemetryV16("network", `Network failure: ${(err && err.message) || "fetch failed"} (${urlStr.replace(LIQATY_API_BASE, "")})`, "", "error", 0);
+        }
+        throw err;
+      }
+    };
+
+    function sendClientErrorTelemetryV16(kind, message, stack, severity = "error", status = null) {
+      try {
+        if (typeof _liqatyErrSentCount !== "undefined" && _liqatyErrSentCount >= 8) return;
+        const msg = String(message || "").trim();
+        if (!msg || msg === "Script error.") return;
+        if (typeof _liqatyErrSentCount !== "undefined") _liqatyErrSentCount++;
+        const tok = (typeof getCloudToken === "function") ? getCloudToken() : "";
+        _origFetchV16(`${LIQATY_API_BASE}/api/error-log`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...(tok ? { "Authorization": `Bearer ${tok}` } : {}) },
+          body: JSON.stringify({
+            kind,
+            severity,
+            status,
+            message: msg.slice(0, 280),
+            stack: String(stack || "").slice(0, 560),
+            page: location.pathname + location.search,
+            view: (typeof activeTab === "string" ? activeTab : "unknown"),
+            lang: (typeof currentSiteLang === "string" ? currentSiteLang : "ar")
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    // #6: Dynamic A11y aria-label / title on #theme-toggle, #app-lang-btn, #land-lang-btn & Account Menu unity
+    const _v16AccountMenuLabels = () => {
+      const m = document.getElementById("account-menu");
+      if (!m) return;
+      const items = m.querySelectorAll(".acc-item");
+      const map = [
+        ["showView('landing')", "الواجهة الرئيسية للموقع", "Home Page"],
+        ["switchTab('ai')", "المدرب الصوتي AI", "AI Voice Coach"],
+        ["openProUpgradeModal", "باقة Liqaty Pro / كود تفعيل", "Liqaty Pro / Redeem Code"],
+        ["openBadgesModal", "شاراتي والتذكيرات الذكية", "Badges & Smart Reminders"],
+        ["openInstallAppModal", "ثبّت لياقتي على جهازك", "Install Liqaty App"],
+        ["openAuthView('register')", "إنشاء حساب / تبديل حساب", "Create / Switch Account"],
+        ["logoutAccount", "تسجيل الخروج", "Sign Out"]
+      ];
+      items.forEach(btn => {
+        const oc = btn.getAttribute("onclick") || "";
+        if (btn.id === "admin-menu-btn") {
+          const isOwn = isCurrentUserOwner();
+          btn.innerHTML = isOwn
+            ? `<svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> ${AL("لوحة المالك", "Owner Panel")}`
+            : `<svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> ${AL("لوحة الأدمن", "Admin Panel")}`;
+          return;
+        }
+        for (const [key, ar, en] of map) {
+          if (oc.includes(key)) {
+            const svg = btn.querySelector("svg");
+            const txt = AL(ar, en);
+            if (svg) btn.innerHTML = svg.outerHTML + " " + txt;
+            else btn.textContent = txt;
+            break;
+          }
+        }
+      });
+    };
+
+    const _v16SyncA11yAndAI = () => {
+      const th = document.getElementById("theme-toggle");
+      if (th) {
+        const lbl = AL("تبديل المظهر الفاتح/الداكن", "Toggle dark/light theme");
+        th.setAttribute("aria-label", lbl);
+        th.setAttribute("title", lbl);
+      }
+      for (const id of ["app-lang-btn", "land-lang-btn"]) {
+        const lb = document.getElementById(id);
+        if (lb) {
+          const lbl = AL("Switch language to English", "التبديل إلى اللغة العربية");
+          lb.setAttribute("aria-label", lbl);
+          lb.setAttribute("title", lbl);
+        }
+      }
+      _v16AccountMenuLabels();
+      const warn = document.getElementById("ai-setup-warn");
+      if (warn) {
+        const sp = warn.querySelector("span");
+        const bt = warn.querySelector("button");
+        if (sp) sp.innerHTML = AL("لتفعيل <strong>صوت Gemini الواقعي</strong> و<strong>تصوير الوجبات</strong> أضف مفتاح Gemini في Cloudflare Secrets مرة واحدة.", "To enable <strong>Gemini Studio Voice</strong> &amp; <strong>meal photo scanning</strong>, add GEMINI_API_KEY in Cloudflare Secrets.");
+        if (bt) bt.textContent = AL("⚙ إعدادات الصوت", "⚙ Voice Settings");
+      }
+      const lv = document.getElementById("lbl-ai-voice");
+      if (lv) lv.textContent = AL("اختيار صوت المدرب الواقعي", "Coach Voice Selection");
+      const lr = document.getElementById("lbl-ai-rate");
+      if (lr) lr.textContent = AL("سرعة التحدث", "Speech Speed");
+      // Translate AI quick prompts
+      const promptMap = [
+        ["openMealScannerModal", "صوّر وجبتي", "Scan Meal"],
+        ["وش آكل الحين", "وش آكل الحين؟", "What to eat?"],
+        ["كم باقي لي سعرات", "كم باقي لي سعرات؟", "Calories left?"],
+        ["شربت كوبين ماء", "+ كوبين ماء", "+2 Water Cups"],
+        ["أكلت بيضتين", "سجّل فطوري", "Log Breakfast"],
+        ["وش تمريني اليوم", "وش تمريني اليوم؟", "Today's Workout"],
+        ["مؤقت الراحة", "مؤقت 90ث", "90s Timer"]
+      ];
+      document.querySelectorAll(".ai-prompts .pill").forEach(p => {
+        const oc = p.getAttribute("onclick") || "";
+        for (const [k, ar, en] of promptMap) {
+          if (oc.includes(k)) { p.textContent = AL(ar, en); break; }
+        }
+      });
+    };
+
+    // Hook applySiteLang, updateAccountHeader, updateAIBadges, renderAIChat cleanly
+    const _origUpdateAccV16 = updateAccountHeader;
+    updateAccountHeader = function() {
+      _origUpdateAccV16();
+      _v16AccountMenuLabels();
+    };
+
+    const _origUpdateAIBadgesV16 = updateAIBadges;
+    updateAIBadges = function() {
+      _origUpdateAIBadgesV16();
+      const vTag = document.getElementById("ai-voice-engine-tag");
+      const conn = document.getElementById("ai-conn-sub");
+      if (vTag) {
+        vTag.textContent = hasLiveGeminiCap()
+          ? AL(`صوت Gemini الواقعي (${aiGeminiVoice})`, `Gemini Studio Voice (${aiGeminiVoice})`)
+          : AL("صوت المتصفح المؤقت — مفتاح Gemini غير مضاف", "Browser voice active — Gemini key not configured");
+      }
+      if (conn) {
+        conn.textContent = hasLiveGeminiCap()
+          ? AL("ذكاء كامل • تصوير الوجبات • صوت واقعي", "Full AI • Photo Scanning • Studio Voice")
+          : (aiCloudAvailable ? AL("محادثة Cloudflare حية • أضف GEMINI_API_KEY للصوت والصور", "Live Cloudflare AI • Add GEMINI_API_KEY for voice/vision") : AL("وضع محلي سريع متصل ببياناتك", "Fast local mode synced to your stats"));
+      }
+      _v16SyncA11yAndAI();
+    };
+
+    const _origGetAIChatV16 = getAIChatHistory;
+    getAIChatHistory = function() {
+      const h = _origGetAIChatV16();
+      if (Array.isArray(h) && h.length === 1 && h[0].role === "ai" && String(h[0].text || "").includes("هلا") && currentSiteLang === "en") {
+        const fn = (currentUser && !currentUser.isGuest) ? " " + currentUser.name.split(" ")[0] : "";
+        return [{
+          role: "ai",
+          text: `Hey${fn}! I'm your Liqaty AI Coach. I can estimate meal calories from photos, suggest recipes from your fridge, log water or meals right into your day, and reply out loud. Try saying "logged 2 cups of water" or tap the camera button!`
+        }];
+      }
+      return h;
+    };
+
+    const _origApplySiteLangV16 = applySiteLang;
+    applySiteLang = function(lang) {
+      _origApplySiteLangV16(lang);
+      _v16SyncA11yAndAI();
+      const apb = document.getElementById("admin-panel-body");
+      if (apb && document.getElementById("modal-backdrop")?.classList.contains("open") && document.querySelector(".modal.admin-wide")) {
+        openAdminPanelModal(adminActiveTab);
+      }
+    };
+
+    // #8: Widen modal on Admin Control Center & cleanly reset on close
+    const _origCloseModalV16 = closeModal;
+    closeModal = function() {
+      document.querySelector(".modal")?.classList.remove("admin-wide");
+      _origCloseModalV16();
+    };
+
+    // ============== UNIFIED v16.0 ADMIN STATE ==============
+    let _admState = {
+      userSearch: "", userFilter: "all", userPage: 1,
+      paySearch: "", payFilter: "all",
+      codeSearch: "", codeFilter: "all",
+      tixSearch: "", tixFilter: "all",
+      errFilter: "all",
+      cachedPayments: [], cachedTickets: [], cachedErrors: [], cachedAudit: [], waitingTickets: 0
+    };
+
+    function _renderAdminTabBar() {
+      const isOwn = isCurrentUserOwner();
+      const tabs = [
+        { id: "users", ar: "المستخدمين وPro", en: "Users & Pro", show: true },
+        { id: "payments", ar: "طلبات الدفع", en: "Payments", show: true },
+        { id: "codes", ar: "أكواد التفعيل", en: "Codes", show: true },
+        { id: "config", ar: "الإعلان والصيانة", en: "Site & Banner", show: isOwn },
+        { id: "tickets", ar: "الدعم", en: "Support", show: true, badge: _admState.waitingTickets },
+        { id: "errors", ar: "الأخطاء", en: "Errors", show: true }
+      ];
+      return tabs.filter(t => t.show).map(t => {
+        const badge = (t.badge && t.badge > 0) ? `<span class="admin-tab-badge">${t.badge}</span>` : "";
+        return `<button type="button" class="pill ${adminActiveTab === t.id ? "active" : ""}" id="admin-tab-${t.id}-btn" onclick="switchAdminTab('${t.id}',this)">${AL(t.ar, t.en)}${badge}</button>`;
+      }).join("");
+    }
+
+    function _refreshAdminTabBadges() {
+      const row = document.getElementById("v16-admin-tab-row");
+      if (row) row.innerHTML = _renderAdminTabBar();
+    }
+
+    // #5: Single clean openAdminPanelModal (NO competing wrappers, active tab strictly matches content!)
+    openAdminPanelModal = async function(preferredTab) {
+      if (!isCurrentUserAdmin()) {
+        showToast(AL("هذه اللوحة متاحة للأدمن والمالك فقط", "Admin / Owner access only"), true);
+        return;
+      }
+      const isOwn = isCurrentUserOwner();
+      if (preferredTab && (preferredTab !== "config" || isOwn)) {
+        adminActiveTab = preferredTab;
+      } else {
+        adminActiveTab = isOwn ? "users" : "tickets";
+      }
+      if (!isOwn && adminActiveTab === "config") adminActiveTab = "tickets";
+
+      const titleTxt = isOwn
+        ? AL("مركز تحكم المالك — Liqaty Control Center", "Owner Control Center — Liqaty")
+        : AL("لوحة تحكم الأدمن — Liqaty Admin", "Admin Control Center — Liqaty");
+      const subTxt = isOwn
+        ? AL("المستخدمين وPro • طلبات الدفع • أكواد التفعيل • الإعلان والصيانة • الدعم • الأخطاء", "Users & Pro • Payments • Codes • Site & Banner • Support • Errors")
+        : AL("المستخدمين وPro • طلبات الدفع (عرض) • الأكواد (عرض) • الدعم الحي • الأخطاء", "Users & Pro • Payments (read) • Codes (read) • Live Support • Errors");
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">${titleTxt}</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.79rem;">${subTxt}</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()" aria-label="${AL("إغلاق", "Close")}">✕</button>
+        </div>
+        <div class="admin-tab-row" id="v16-admin-tab-row">${_renderAdminTabBar()}</div>
+        <div id="admin-panel-body"><div class="muted" style="text-align:center;padding:26px;">${AL("جاري التحميل...", "Loading...")}</div></div>
+      `);
+      document.querySelector(".modal")?.classList.add("admin-wide");
+      await loadAdminTab();
+    };
+
+    switchAdminTab = function(tab, btn) {
+      if (tab === "config" && !isCurrentUserOwner()) return;
+      adminActiveTab = tab;
+      _refreshAdminTabBadges();
+      loadAdminTab();
+    };
+
+    async function loadAdminAuditBox(tok, targetId) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/audit`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json().catch(() => ({}));
+        const logs = Array.isArray(data.logs) ? data.logs.slice(0, 15) : [];
+        if (!logs.length) { box.innerHTML = `<div class="muted">${AL("لا توجد تغييرات مسجّلة في سجل التدقيق بعد.", "No audit log entries yet.")}</div>`; return; }
+        box.innerHTML = logs.map(l => `
+          <div class="audit-row">
+            <div><strong style="color:var(--gold);">${escapeHtml(l.action)}</strong> • <code>${escapeHtml(l.target || "")}</code> <span class="muted">${escapeHtml(l.detail || "")}</span></div>
+            <div class="muted" dir="ltr">${escapeHtml(l.role)} • ${fmtAdminDate(l.ts)}</div>
+          </div>`).join("");
+      } catch (_) {}
+    }
+
+    function exportPaymentsCsv() {
+      const rows = [["ID", "Email", "Method", "Plan", "Amount SAR", "Status", "Reference", "Created"]];
+      for (const p of (_admState.cachedPayments || [])) {
+        rows.push([p.id, p.email, p.method, p.planLabel || p.plan, p.amountSar, p.status, p.reference, p.createdAt]);
+      }
+      const csv = rows.map(r => r.map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "liqaty-payments.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    async function adminRevokeCode(code) {
+      if (!isCurrentUserOwner()) return;
+      if (!confirm(AL(`هل تريد إلغاء الكود غير المستخدم ${code}؟`, `Revoke unused code ${code}?`))) return;
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/revoke-code`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ code })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) { showToast(AL("تم إلغاء الكود ✓", "Code revoked ✓")); loadAdminTab(); }
+      else showToast(data.error || AL("تعذر إلغاء الكود", "Failed to revoke code"), true);
+    }
+
+    async function adminCloseTicket(id, status) {
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/reply-ticket`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ id, reply: "", status })
+      });
+      if (res.ok) { showToast(AL("تم تحديث حالة التذكرة", "Ticket status updated")); loadAdminTab(); }
+      else showToast(AL("تعذر التحديث", "Update failed"), true);
+    }
+
+    function _renderUsersListBody() {
+      const wrap = document.getElementById("adm-users-list");
+      const pager = document.getElementById("adm-users-pager");
+      if (!wrap) return;
+      const isOwn = isCurrentUserOwner();
+      const meEmail = String((currentUser && currentUser.email) || "").toLowerCase();
+      const q = (_admState.userSearch || "").trim().toLowerCase();
+      const f = _admState.userFilter;
+      let filtered = adminCachedUsers.filter(u => {
+        if (q && !((u.name || "") + " " + (u.email || "")).toLowerCase().includes(q)) return false;
+        if (f === "pro") return u.tier === "pro" || u.isOwner || u.isAdmin;
+        if (f === "free") return u.tier !== "pro" && !u.isOwner && !u.isAdmin;
+        if (f === "staff") return u.isOwner || u.isAdmin;
+        return true;
+      });
+      const pageSize = 10;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (_admState.userPage > totalPages) _admState.userPage = totalPages;
+      const slice = filtered.slice((_admState.userPage - 1) * pageSize, _admState.userPage * pageSize);
+
+      wrap.innerHTML = slice.map(u => {
+        const uEm = String(u.email || "").toLowerCase();
+        const isSelf = uEm === meEmail;
+        const isStaff = u.isOwner || u.isAdmin;
+        const roleBadge = u.isOwner
+          ? `<span class="admin-role-chip owner">${AL("المالك", "Owner")}</span>`
+          : (u.isAdmin ? `<span class="admin-role-chip">${AL("أدمن", "Admin")}</span>` : (u.tier === "pro" ? '<span class="pro-tag">PRO</span>' : `<span class="muted" style="font-size:0.7rem;">${AL("مجاني", "Free")}</span>`));
+        // #3: NEVER show revoke/delete on Owner, on self, or to non-owner Admin!
+        const actions = (isOwn && !u.isOwner && !isSelf) ? `
+          <div class="flex-gap">
+            <button type="button" class="btn ${u.tier === "pro" ? "btn-surface" : "btn-gold"} btn-sm" onclick="adminToggleTier('${escapeHtml(u.email)}','${u.tier === "pro" ? "free" : "pro"}')">${u.tier === "pro" ? AL("إلغاء Pro", "Revoke Pro") : AL("تفعيل Pro", "Grant Pro")}</button>
+            <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminDeleteUser('${escapeHtml(u.email)}')">${AL("حذف", "Delete")}</button>
+          </div>` : (isSelf ? `<span class="muted" style="font-size:0.72rem;">${AL("حسابك الحالي", "Current session")}</span>` : "");
+        return `
+          <div class="scan-item-row" style="flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${escapeHtml(u.name || "—")} ${roleBadge}</div>
+              <div class="muted" dir="ltr" style="font-size:0.75rem;text-align:start;">${escapeHtml(u.email)}</div>
+              <div class="muted tabular" style="font-size:0.7rem;margin-top:2px;">
+                ${AL("التسجيل", "Joined")}: ${fmtAdminDate(u.createdAt)} •
+                ${AL("آخر دخول", "Last login")}: ${fmtAdminDate(u.lastLoginAt)} •
+                ${AL("انتهاء Pro", "Pro exp")}: ${u.proExpiresAt ? fmtAdminDate(u.proExpiresAt) : (u.isOwner || u.isAdmin ? AL("دائم", "Never") : "—")} •
+                ${AL("أيام", "Days")}: ${u.mealDays || 0} • ${AL("وجبات", "Meals")}: ${u.totalMealsLogged || 0}
+              </div>
+            </div>
+            ${actions}
+          </div>`;
+      }).join("") || `<div class="muted" style="text-align:center;padding:18px;">${AL("لا توجد حسابات مطابقة.", "No matching users.")}</div>`;
+
+      if (pager) {
+        pager.innerHTML = totalPages > 1 ? `
+          <button type="button" class="btn btn-surface btn-sm" ${_admState.userPage <= 1 ? "disabled" : ""} onclick="_admState.userPage--;_renderUsersListBody()">${AL("السابق", "Prev")}</button>
+          <span class="muted tabular">${_admState.userPage} / ${totalPages} (${filtered.length})</span>
+          <button type="button" class="btn btn-surface btn-sm" ${_admState.userPage >= totalPages ? "disabled" : ""} onclick="_admState.userPage++;_renderUsersListBody()">${AL("التالي", "Next")}</button>
+        ` : `<span class="muted tabular">${filtered.length} ${AL("حساب", "users")}</span>`;
+      }
+    }
+
+    function _renderPaymentsListBody() {
+      const wrap = document.getElementById("adm-payments-list");
+      if (!wrap) return;
+      const isOwn = isCurrentUserOwner();
+      const q = (_admState.paySearch || "").trim().toLowerCase();
+      const f = _admState.payFilter;
+      const list = (_admState.cachedPayments || []).filter(p => {
+        if (f !== "all" && p.status !== f) return false;
+        if (q && !((p.email || "") + " " + (p.reference || "") + " " + (p.senderName || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      wrap.innerHTML = list.map(p => `
+        <div class="scan-item-row" style="flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-weight:800;font-size:0.84rem;">
+              ${escapeHtml(p.planLabel || p.plan)} — ${p.amountSar} ${AL("ر.س", "SAR")} (${p.method === "paypal" ? "PayPal" : AL("الراجحي", "Al Rajhi")})
+              <span class="pay-status-pill pay-status-${p.status}">${p.status === "approved" ? AL("مقبول ✓", "Approved") : p.status === "rejected" ? AL("مرفوض", "Rejected") : AL("معلق", "Pending")}</span>
+            </div>
+            <div class="muted" dir="ltr" style="font-size:0.74rem;text-align:start;">${escapeHtml(p.email)}</div>
+            <div class="muted" style="font-size:0.72rem;">${AL("المرجع", "Ref")}: <code>${escapeHtml(p.reference)}</code> ${p.senderName ? "• " + escapeHtml(p.senderName) : ""} • ${fmtAdminDate(p.createdAt)}</div>
+          </div>
+          ${p.status === "approved" ? `<a class="btn btn-primary btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent("تم تفعيل اشتراكك في Liqaty Pro")}">${AL("إرسال تأكيد", "Email Confirm")}</a>` : ""}
+          ${(p.status === "pending" && isOwn) ? `
+            <div class="flex-gap">
+              <button type="button" class="btn btn-gold btn-sm" onclick="adminHandlePayment('${escapeHtml(p.id)}','approve')">${AL("✓ تفعيل Pro", "✓ Approve")}</button>
+              <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminHandlePayment('${escapeHtml(p.id)}','reject')">${AL("رفض", "Reject")}</button>
+            </div>` : ""}
+        </div>`).join("") || `<div class="muted" style="text-align:center;padding:14px;">${AL("لا توجد طلبات دفع مطابقة.", "No matching payment requests.")}</div>`;
+    }
+
+    function _renderCodesListBody() {
+      const wrap = document.getElementById("adm-codes-list");
+      if (!wrap) return;
+      const isOwn = isCurrentUserOwner();
+      const q = (_admState.codeSearch || "").trim().toLowerCase();
+      const f = _admState.codeFilter;
+      const list = (adminCachedCodes || []).filter(c => {
+        if (f === "available" && c.used) return false;
+        if (f === "used" && !c.used) return false;
+        if (q && !((c.code || "") + " " + (c.note || "") + " " + (c.usedBy || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const planLabels = {
+        monthly: AL("شهر (30 يوم)", "1 Month (30d)"),
+        bimonthly: AL("شهرين (60 يوم)", "2 Months (60d)"),
+        quarterly: AL("3 شهور (90 يوم)", "3 Months (90d)"),
+        yearly: AL("سنة (365 يوم)", "1 Year (365d)"),
+        lifetime: AL("مدى الحياة", "Lifetime")
+      };
+      wrap.innerHTML = list.map(c => `
+        <div class="scan-item-row" style="flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <code dir="ltr" style="font-weight:900;font-size:0.9rem;color:${c.used ? "var(--muted)" : "var(--primary-bright)"};">${escapeHtml(c.code)}</code>
+              <span class="pay-status-pill ${c.used ? "pay-status-rejected" : "pay-status-approved"}">${c.used ? AL("مستخدم", "Used") : AL("متاح", "Available")}</span>
+              <span class="muted" style="font-size:0.72rem;">${planLabels[c.plan] || escapeHtml(c.plan || "lifetime")}</span>
+            </div>
+            <div class="muted" style="font-size:0.72rem;margin-top:2px;">
+              ${AL("أُنشئ", "Created")}: ${fmtAdminDate(c.createdAt)}
+              ${c.expiresAt ? ` • ${AL("ينتهي", "Expires")}: ${fmtAdminDate(c.expiresAt)}` : ""}
+              ${c.note ? ` • ${escapeHtml(c.note)}` : ""}
+              ${c.used && c.usedBy ? ` • ${AL("بواسطة", "By")}: ${escapeHtml(c.usedBy)}` : ""}
+            </div>
+          </div>
+          <div class="flex-gap">
+            ${c.used ? "" : `<button type="button" class="btn btn-surface btn-sm" onclick="navigator.clipboard.writeText('${escapeHtml(c.code)}');showToast('${AL("تم نسخ الكود ✓", "Code copied ✓")}')">${AL("نسخ", "Copy")}</button>`}
+            ${(!c.used && isOwn) ? `<button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminRevokeCode('${escapeHtml(c.code)}')">${AL("إلغاء", "Revoke")}</button>` : ""}
+          </div>
+        </div>`).join("") || `<div class="muted" style="text-align:center;padding:14px;">${AL("لا توجد أكواد مطابقة.", "No matching codes.")}</div>`;
+    }
+
+    function _renderTicketsListBody() {
+      const wrap = document.getElementById("adm-tickets-list");
+      if (!wrap) return;
+      const q = (_admState.tixSearch || "").trim().toLowerCase();
+      const f = _admState.tixFilter;
+      const list = (_admState.cachedTickets || []).filter(t => {
+        if (f === "waiting" && !(t.status === "open" || t.unreadAdmin)) return false;
+        if (f === "replied" && t.status !== "replied") return false;
+        if (f === "closed" && t.status !== "closed") return false;
+        if (q && !((t.name || "") + " " + (t.email || "") + " " + (t.id || "") + " " + (t.message || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      wrap.innerHTML = list.map(t => {
+        const lastMsg = (t.messages && t.messages.length) ? t.messages[t.messages.length - 1].text : t.message;
+        const statusTxt = t.status === "replied" ? AL("تم الرد", "Replied") : t.status === "closed" ? AL("مغلقة", "Closed") : AL("بانتظار الرد", "Waiting");
+        const statusCls = t.status === "replied" ? "pay-status-approved" : t.status === "closed" ? "pay-status-rejected" : "pay-status-pending";
+        return `
+          <div class="ticket-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:0.84rem;cursor:pointer;" onclick="openSupportChatView('${escapeHtml(t.id)}','${escapeHtml(t.email)}',true)">${t.unreadAdmin ? '<span class="sup-unread-dot"></span>' : ""}${escapeHtml(t.name)} • ${escapeHtml(t.category)} (<code>${escapeHtml(t.id)}</code>)</strong>
+              <div class="flex-gap">
+                <span class="pay-status-pill ${statusCls}">${statusTxt}</span>
+                ${t.status !== "closed" ? `<button type="button" class="btn btn-surface btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="adminCloseTicket('${escapeHtml(t.id)}','closed')">${AL("إغلاق", "Close")}</button>` : `<button type="button" class="btn btn-surface btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="adminCloseTicket('${escapeHtml(t.id)}','open')">${AL("إعادة فتح", "Reopen")}</button>`}
+              </div>
+            </div>
+            <div class="muted" dir="ltr" style="font-size:0.72rem;text-align:start;">${escapeHtml(t.email)}</div>
+            <div style="font-size:0.81rem;cursor:pointer;" onclick="openSupportChatView('${escapeHtml(t.id)}','${escapeHtml(t.email)}',true)">${escapeHtml(lastMsg || "")}</div>
+            <div style="font-size:0.74rem;color:var(--primary-bright);font-weight:800;cursor:pointer;" onclick="openSupportChatView('${escapeHtml(t.id)}','${escapeHtml(t.email)}',true)">${AL("افتح الدردشة والرد", "Open Live Chat")} (${formatArabicMsgCount((t.messages || []).length)})</div>
+          </div>`;
+      }).join("") || `<div class="muted" style="text-align:center;padding:18px;">${AL("لا توجد محادثات دعم مطابقة.", "No matching support tickets.")}</div>`;
+    }
+
+    function _renderErrorsListBody() {
+      const wrap = document.getElementById("adm-errors-list");
+      if (!wrap) return;
+      const f = _admState.errFilter;
+      const list = (_admState.cachedErrors || []).filter(e => f === "all" || (e.kind || "js_error") === f);
+      wrap.innerHTML = list.length === 0
+        ? `<div class="empty-state" style="padding:26px 12px;"><strong>${AL("لا توجد أخطاء مسجّلة", "No errors logged")}</strong>${AL("الموقع يعمل حالياً بدون أخطاء مسجّلة ضمن هذا الفلتر.", "No runtime or API errors match this filter.")}</div>`
+        : list.map(er => `
+            <div class="ticket-card" dir="ltr" style="text-align:left;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:0.8rem;color:${er.severity === "warn" ? "#fbbf24" : "#fb7185"};">[${escapeHtml(er.kind || "error")}${er.status ? " " + er.status : ""}] ${escapeHtml(er.view || "app")} • ${escapeHtml(er.lang || "ar")}</strong>
+                <span class="muted" style="font-size:0.7rem;">${fmtAdminDate(er.ts)}</span>
+              </div>
+              <div style="font-size:0.8rem;line-height:1.45;">${escapeHtml(er.message || "")}</div>
+              ${er.stack ? `<pre class="muted" style="margin:4px 0 0;font-size:0.68rem;white-space:pre-wrap;word-break:break-word;max-height:90px;overflow:auto;">${escapeHtml(er.stack)}</pre>` : ""}
+            </div>`).join("");
+    }
+
+    // Unified loadAdminTab() — replaces all stacked v9.4/v9.7/v9.9/v15.2 wrappers cleanly!
+    loadAdminTab = async function() {
+      stopSupportPolling();
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) { box.innerHTML = `<div class="card card-tight">${AL("سجّل الدخول بحساب الأدمن أولاً.", "Please sign in with an Admin account first.")}</div>`; return; }
+      const isOwn = isCurrentUserOwner();
+
+      if (adminActiveTab === "users") {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/overview`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { box.innerHTML = `<div class="card card-tight">${escapeHtml(data.error || AL("غير مصرح", "Unauthorized"))}</div>`; return; }
+        adminCachedUsers = Array.isArray(data.users) ? data.users : [];
+        _admState.waitingTickets = Number(data.waitingTickets) || 0;
+        _refreshAdminTabBadges();
+        const totalMeals = adminCachedUsers.reduce((s, u) => s + (u.totalMealsLogged || 0), 0);
+        const proCount = adminCachedUsers.filter(u => u.tier === "pro" || u.isOwner || u.isAdmin).length;
+        box.innerHTML = `
+          <div class="scan-macro-grid tabular" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px;">
+            <div class="scan-macro-box"><strong class="text-primary">${data.totalUsers || 0}</strong><span>${AL("حساب مسجّل", "Total Users")}</span></div>
+            <div class="scan-macro-box"><strong style="color:var(--gold);">${proCount}</strong><span>${AL("حساب Pro/إداري", "Pro & Staff")}</span></div>
+            <div class="scan-macro-box"><strong>${totalMeals}</strong><span>${AL("وجبة مسجلة", "Meals Logged")}</span></div>
+            <div class="scan-macro-box"><strong style="color:${data.geminiConfigured ? "var(--primary-bright)" : "var(--gold)"};">${data.geminiConfigured ? AL("مفعّل ✓", "Active ✓") : AL("غير مضاف", "Not set")}</strong><span>Gemini TTS</span></div>
+          </div>
+          <div class="admin-toolbar">
+            <input class="input" placeholder="${AL("بحث بالاسم أو الإيميل...", "Search name or email...")}" value="${escapeHtml(_admState.userSearch)}" oninput="_admState.userSearch=this.value;_admState.userPage=1;_renderUsersListBody()" style="flex:1;min-width:200px;" />
+            <div class="admin-filter-pills">
+              ${[["all","الكل","All"],["pro","Pro","Pro"],["free","مجاني","Free"],["staff","الملاك/الأدمن","Staff"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.userFilter===k?"active":""}" onclick="_admState.userFilter='${k}';_admState.userPage=1;this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderUsersListBody()">${AL(ar,en)}</button>`).join("")}
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="exportUsersCsv()">${AL("تصدير CSV", "Export CSV")}</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminTab()">${AL("تحديث", "Refresh")}</button>
+            </div>
+          </div>
+          <div id="adm-users-list" style="display:flex;flex-direction:column;gap:7px;max-height:380px;overflow:auto;"></div>
+          <div id="adm-users-pager" class="admin-pager"></div>`;
+        _renderUsersListBody();
+      } else if (adminActiveTab === "payments") {
+        await loadLiveSiteConfig().catch(() => {});
+        const payCfg = getConfiguredPay();
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/payments`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json().catch(() => ({}));
+        _admState.cachedPayments = Array.isArray(data.payments) ? data.payments : [];
+        const payFormHtml = isOwn ? `
+          <form onsubmit="saveOwnerPaymentSettings(event)" class="card card-tight mb-2">
+            <div class="admin-toolbar" style="margin-bottom:8px;">
+              <strong style="font-size:0.88rem;">${AL("حسابات استلام الدفع (للمالك فقط — مع تأكيد وسجل تدقيق)", "Payment Destination Accounts (Owner Only — Audited)")}</strong>
+              <button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${LIQATY_PAY_URL}','${AL("تم نسخ رابط الدفع ✓", "Payment link copied ✓")}')">${AL("نسخ رابط الدفع", "Copy Pay Link")}</button>
+            </div>
+            <div class="admin-grid-2" style="margin-bottom:8px;">
+              <div class="admin-field" style="grid-column:1/-1;">
+                <label for="cfg-pay-paypal">${AL("رابط PayPal.me", "PayPal.me Link")}</label>
+                <input class="input" id="cfg-pay-paypal" value="${escapeHtml(payCfg.paypalLink || "")}" placeholder="https://paypal.me/..." dir="ltr" />
+              </div>
+              <div class="admin-field">
+                <label for="cfg-pay-rname">${AL("اسم المستفيد (مصرف الراجحي)", "Beneficiary Name (Al Rajhi)")}</label>
+                <input class="input" id="cfg-pay-rname" value="${escapeHtml(payCfg.rajhiName || "")}" />
+              </div>
+              <div class="admin-field">
+                <label for="cfg-pay-riban">${AL("رقم الآيبان (IBAN)", "IBAN Number")}</label>
+                <input class="input" id="cfg-pay-riban" value="${escapeHtml(payCfg.rajhiIban || "")}" dir="ltr" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm btn-block">${AL("حفظ حسابات الدفع وتفعيلها", "Save & Apply Payment Settings")}</button>
+          </form>` : `
+          <div class="card card-tight mb-2" style="border-color:color-mix(in srgb,var(--sky) 35%,transparent);">
+            <strong style="font-size:0.84rem;">${AL("عرض فقط — حسابات استلام الدفع محمية للمالك فقط", "Read-Only — Payment destinations are locked to Owner")}</strong>
+            <div class="muted" style="font-size:0.78rem;margin-top:4px;" dir="ltr">PayPal: ${escapeHtml(payCfg.paypalLink || "—")} • IBAN: ${escapeHtml(payCfg.rajhiIban ? "***" + payCfg.rajhiIban.slice(-6) : "—")}</div>
+          </div>`;
+        box.innerHTML = `
+          ${payFormHtml}
+          <div class="admin-toolbar">
+            <input class="input" placeholder="${AL("بحث بالإيميل أو المرجع...", "Search email or reference...")}" value="${escapeHtml(_admState.paySearch)}" oninput="_admState.paySearch=this.value;_renderPaymentsListBody()" style="flex:1;min-width:190px;" />
+            <div class="admin-filter-pills">
+              ${[["all","الكل","All"],["pending","معلق","Pending"],["approved","مقبول","Approved"],["rejected","مرفوض","Rejected"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.payFilter===k?"active":""}" onclick="_admState.payFilter='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderPaymentsListBody()">${AL(ar,en)}</button>`).join("")}
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="exportPaymentsCsv()">${AL("تصدير CSV", "Export CSV")}</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">${AL("تحديث", "Refresh")}</button>
+            </div>
+          </div>
+          <div id="adm-payments-list" style="display:flex;flex-direction:column;gap:7px;max-height:260px;overflow:auto;"></div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:0.8rem;">${AL("سجل التدقيق المالي والأمني (Audit Log)", "Financial & Security Audit Log")}</strong>
+            <div class="audit-box" id="adm-audit-box">${AL("جاري التحميل...", "Loading...")}</div>
+          </div>`;
+        _renderPaymentsListBody();
+        loadAdminAuditBox(tok, "adm-audit-box");
+      } else if (adminActiveTab === "codes") {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/codes`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json().catch(() => ({}));
+        adminCachedCodes = Array.isArray(data.codes) ? data.codes : [];
+        const createForm = isOwn ? `
+          <div class="card card-tight mb-2">
+            <div class="admin-grid-2" style="margin-bottom:8px;">
+              <div class="admin-field">
+                <label for="new-code-note">${AL("ملاحظة (اختيارية)", "Note (optional)")}</label>
+                <input class="input" id="new-code-note" placeholder="${AL("مثال: حملة انستقرام", "e.g. Instagram promo")}" />
+              </div>
+              <div class="admin-field">
+                <label for="new-code-plan">${AL("مدة الباقة", "Plan Duration")}</label>
+                <select class="select" id="new-code-plan">
+                  <option value="monthly">${AL("شهر (30 يوم)", "1 Month (30d)")}</option>
+                  <option value="bimonthly">${AL("شهرين (60 يوم)", "2 Months (60d)")}</option>
+                  <option value="quarterly" selected>${AL("3 شهور (90 يوم)", "3 Months (90d)")}</option>
+                  <option value="yearly">${AL("سنة (365 يوم)", "1 Year (365d)")}</option>
+                  <option value="lifetime">${AL("مدى الحياة", "Lifetime")}</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="new-code-count">${AL("عدد الأكواد (توليد جماعي)", "Count (Bulk Generate)")}</label>
+                <select class="select" id="new-code-count">
+                  <option value="1" selected>1</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="new-code-exp">${AL("تاريخ انتهاء صلاحية الكود (اختياري)", "Code Expiry Date (optional)")}</label>
+                <input type="date" class="input" id="new-code-exp" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm btn-block" onclick="adminCreateProCode()">${AL("+ توليد أكواد Pro", "+ Generate Pro Codes")}</button>
+          </div>` : `<div class="card card-tight mb-2 muted" style="font-size:0.8rem;">${AL("عرض فقط — توليد وإلغاء الأكواد متاح للمالك فقط.", "Read-Only — Generating/revoking codes is Owner-only.")}</div>`;
+        box.innerHTML = `
+          ${createForm}
+          <div class="admin-toolbar">
+            <input class="input" placeholder="${AL("بحث في الأكواد أو الملاحظات...", "Search codes or notes...")}" value="${escapeHtml(_admState.codeSearch)}" oninput="_admState.codeSearch=this.value;_renderCodesListBody()" style="flex:1;min-width:190px;" />
+            <div class="admin-filter-pills">
+              ${[["all","الكل","All"],["available","متاح","Available"],["used","مستخدم","Used"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.codeFilter===k?"active":""}" onclick="_admState.codeFilter='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderCodesListBody()">${AL(ar,en)}</button>`).join("")}
+            </div>
+            <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">${AL("تحديث", "Refresh")}</button>
+          </div>
+          <div id="adm-codes-list" style="display:flex;flex-direction:column;gap:7px;max-height:330px;overflow:auto;"></div>`;
+        _renderCodesListBody();
+      } else if (adminActiveTab === "config") {
+        if (!isOwn) { box.innerHTML = `<div class="card card-tight">${AL("محمي للمالك فقط", "Owner-only")}</div>`; return; }
+        await loadLiveSiteConfig();
+        const ann = siteLiveConfig?.announcement || {};
+        const mnt = siteLiveConfig?.maintenance || {};
+        box.innerHTML = `
+          <form onsubmit="saveAdminSiteConfig(event)" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card card-tight">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px;cursor:pointer;">
+                <input type="checkbox" id="cfg-ann-on" ${ann.enabled ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--primary);" />
+                ${AL("تفعيل شريط الإعلان العام لكل الزوار", "Enable global announcement bar")}
+              </label>
+              <div class="admin-field" style="margin-bottom:8px;">
+                <label for="cfg-ann-text">${AL("نص الإعلان", "Announcement Text")}</label>
+                <input class="input" id="cfg-ann-text" value="${escapeHtml(ann.text || "")}" />
+              </div>
+              <div class="admin-grid-2">
+                <div class="admin-field"><label for="cfg-ann-link">${AL("رابط (اختياري)", "Optional Link")}</label><input class="input" id="cfg-ann-link" value="${escapeHtml(ann.link || "")}" dir="ltr" /></div>
+                <div class="admin-field"><label for="cfg-ann-style">${AL("اللون", "Style")}</label><select class="select" id="cfg-ann-style"><option value="emerald" ${ann.style==="emerald"?"selected":""}>${AL("أخضر","Emerald")}</option><option value="gold" ${ann.style==="gold"?"selected":""}>${AL("ذهبي","Gold")}</option><option value="sky" ${ann.style==="sky"?"selected":""}>${AL("أزرق","Sky")}</option></select></div>
+              </div>
+            </div>
+            <div class="card card-tight" style="border-color:rgba(244,63,94,0.35);">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px;cursor:pointer;">
+                <input type="checkbox" id="cfg-mnt-on" ${mnt.enabled ? "checked" : ""} style="width:18px;height:18px;accent-color:#f43f5e;" />
+                ${AL("تفعيل وضع الصيانة (يقفل الموقع للزوار)", "Enable Maintenance Mode")}
+              </label>
+              <div class="admin-field"><label for="cfg-mnt-msg">${AL("رسالة الصيانة", "Maintenance Message")}</label><input class="input" id="cfg-mnt-msg" value="${escapeHtml(mnt.message || "")}" /></div>
+            </div>
+            <div class="card card-tight">
+              <strong style="font-size:0.84rem;">${AL("ملاحظة صوت Gemini TTS الواقعي", "Gemini TTS Key Status")}</strong>
+              <p class="muted" style="font-size:0.78rem;margin:4px 0 0;">${AL("لإتاحة الصوت الواقعي وتصوير الوجبات لجميع المستخدمين: أضف السر GEMINI_API_KEY في لوحة Cloudflare → Workers → liqaty-api → Settings → Variables & Secrets (مجاني عبر aistudio.google.com/apikey بدون بطاقة).", "To enable studio voice & meal vision for all users: add GEMINI_API_KEY under Cloudflare → Workers → liqaty-api → Settings → Variables & Secrets.")}</p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">${AL("حفظ الإعدادات وتطبيقها فوراً", "Save & Apply Settings")}</button>
+          </form>`;
+      } else if (adminActiveTab === "tickets") {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/tickets`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json().catch(() => ({}));
+        _admState.cachedTickets = Array.isArray(data.tickets) ? data.tickets : [];
+        _admState.waitingTickets = Number(data.waitingCount ?? _admState.cachedTickets.filter(t => t.status === "open" || t.unreadAdmin).length);
+        _refreshAdminTabBadges();
+        box.innerHTML = `
+          <div class="admin-toolbar">
+            <input class="input" placeholder="${AL("بحث برقم التذكرة أو الإيميل...", "Search ticket ID or email...")}" value="${escapeHtml(_admState.tixSearch)}" oninput="_admState.tixSearch=this.value;_renderTicketsListBody()" style="flex:1;min-width:190px;" />
+            <div class="admin-filter-pills">
+              ${[["all","الكل","All"],["waiting","بانتظار الرد","Waiting"],["replied","تم الرد","Replied"],["closed","مغلقة","Closed"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.tixFilter===k?"active":""}" onclick="_admState.tixFilter='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderTicketsListBody()">${AL(ar,en)}</button>`).join("")}
+            </div>
+            <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">${AL("تحديث", "Refresh")}</button>
+          </div>
+          <div id="adm-tickets-list" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;"></div>`;
+        _renderTicketsListBody();
+      } else if (adminActiveTab === "errors") {
+        const res = await fetch(`${LIQATY_API_BASE}/api/admin/errors`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { box.innerHTML = `<div class="card card-tight">${escapeHtml(data.error || AL("غير مصرح", "Unauthorized"))}</div>`; return; }
+        _admState.cachedErrors = Array.isArray(data.errors) ? data.errors : [];
+        box.innerHTML = `
+          <div class="admin-toolbar">
+            <div class="admin-filter-pills">
+              ${[["all","الكل","All"],["js_error","JS","JS"],["promise","Promise","Promise"],["api_error","API 5xx","API 5xx"],["network","الشبكة","Network"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.errFilter===k?"active":""}" onclick="_admState.errFilter='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderErrorsListBody()">${AL(ar,en)}</button>`).join("")}
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">${AL("تحديث", "Refresh")}</button>
+              ${_admState.cachedErrors.length ? `<button type="button" class="btn btn-danger-ghost btn-sm" onclick="clearAdminErrors()">${AL("مسح السجل", "Clear Log")}</button>` : ""}
+            </div>
+          </div>
+          <div id="adm-errors-list" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;"></div>`;
+        _renderErrorsListBody();
+      }
+    };
+
+    // Override saveOwnerPaymentSettings with owner guard + confirmation prompt!
+    saveOwnerPaymentSettings = async function(e) {
+      e.preventDefault();
+      if (!isCurrentUserOwner()) return showToast(AL("تعديل حسابات الدفع متاح للمالك فقط", "Owner only"), true);
+      if (!confirm(AL("هل أنت متأكد من تحديث حسابات استلام الدفع المباشرة (PayPal / الراجحي)؟ سيتم تسجيل العملية في سجل التدقيق.", "Confirm updating live payment destination accounts? This change will be recorded in the audit log."))) return;
+      const tok = getCloudToken();
+      await loadLiveSiteConfig().catch(() => {});
+      const body = {
+        announcement: siteLiveConfig?.announcement || { enabled: false, text: "", link: "", style: "emerald" },
+        maintenance: siteLiveConfig?.maintenance || { enabled: false, message: "" },
+        payment: {
+          paypalLink: (document.getElementById("cfg-pay-paypal")?.value || "").trim(),
+          rajhiName: (document.getElementById("cfg-pay-rname")?.value || "").trim(),
+          rajhiIban: (document.getElementById("cfg-pay-riban")?.value || "").trim(),
+          stcPayNumber: "",
+          note: "بعد التحويل أدخل رقم العملية واضغط إرسال لتفعيل حسابك فور التأكيد."
+        }
+      };
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/config`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) { showToast(AL("تم حفظ وتفعيل حسابات الدفع ✓", "Payment settings saved & audited ✓")); await loadLiveSiteConfig(); loadAdminTab(); }
+      else showToast(AL("تعذر حفظ الإعدادات", "Failed to save"), true);
+    };
+
+    // Override adminCreateProCode for bulk generation + expiry date + plan duration!
+    adminCreateProCode = async function() {
+      if (!isCurrentUserOwner()) return;
+      const tok = getCloudToken();
+      const note = (document.getElementById("new-code-note")?.value || "").trim();
+      const plan = document.getElementById("new-code-plan")?.value || "quarterly";
+      const count = parseInt(document.getElementById("new-code-count")?.value || "1", 10) || 1;
+      const exp = (document.getElementById("new-code-exp")?.value || "").trim();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/create-code`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ note, plan, count, expiresAt: exp || null })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.code) {
+        const listText = (data.codes || [data.record]).map(x => x.code).join("\n");
+        try { await navigator.clipboard.writeText(listText); } catch (_) {}
+        showToast(AL(`تم توليد ${(data.codes || [1]).length} كود ونسخها ✓`, `Generated & copied ${(data.codes || [1]).length} code(s) ✓`));
+        loadAdminTab();
+      } else showToast(data.error || AL("تعذر توليد الأكواد", "Failed to generate"), true);
+    };
+
+    // Override clearAdminErrors with unified language
+    clearAdminErrors = async function() {
+      const tok = getCloudToken();
+      if (!tok) return;
+      if (!confirm(AL("هل تريد مسح سجل الأخطاء بالكامل بعد مراجعتها؟", "Clear the entire error log after review?"))) return;
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/errors`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${tok}` }
+      });
+      if (res.ok) { showToast(AL("تم مسح سجل الأخطاء", "Error log cleared")); loadAdminTab(); }
+      else showToast(AL("تعذر مسح السجل", "Failed to clear"), true);
+    };
+
+    // Run once on boot so labels & A11y match initial lang immediately
+    setTimeout(() => { try { _v16SyncA11yAndAI(); } catch (_) {} }, 120);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
