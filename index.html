@@ -2624,6 +2624,41 @@
     @media (max-width: 600px) {
       #support-fab { right: 12px !important; left: auto !important; bottom: 82px !important; }
     }
+
+    /* ================= v9.9: LIVE TWO-WAY SUPPORT CHAT ================= */
+    .sup-chat-wrap {
+      display: flex; flex-direction: column; gap: 10px;
+      background: rgba(0,0,0,0.22); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; max-height: 310px; overflow-y: auto;
+    }
+    .sup-msg {
+      max-width: 84%; padding: 9px 12px; border-radius: 14px;
+      font-size: 0.84rem; line-height: 1.6; display: flex; flex-direction: column; gap: 3px;
+    }
+    .sup-msg-user {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,46,28,0.8));
+      border: 1px solid rgba(52,211,153,0.42); color: #ecfdf5;
+      border-bottom-right-radius: 4px;
+    }
+    .sup-msg-admin {
+      align-self: flex-end;
+      background: color-mix(in srgb, var(--surface-solid) 92%, #111827);
+      border: 1px solid rgba(250,204,21,0.38); color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .sup-msg-meta { font-size: 0.66rem; color: var(--muted); display: flex; gap: 6px; justify-content: space-between; }
+    .sup-unread-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #facc15; box-shadow: 0 0 8px #facc15; margin-left: 5px;
+    }
+    .sup-live-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.35); color: #6ee7b7;
+    }
+    .sup-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; animation: pulseDot 1.6s infinite; }
+    @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
   </style>
 </head>
 <body>
@@ -11225,6 +11260,280 @@
       if (res.ok) { showToast("تم حفظ الرد وإرساله للعميل ✓"); loadAdminTab(); }
       else showToast("تعذر إرسال الرد", true);
     }
+
+  
+    /* ============================================================
+       v9.9: LIVE TWO-WAY SUPPORT CHAT (AUTO-REFRESHING THREADS)
+       ============================================================ */
+    let activeSupportThreadId = null;
+    let activeSupportThreadEmail = "";
+    let activeSupportPoll = null;
+    let activeSupportIsAdmin = false;
+
+    function stopSupportPolling() {
+      if (activeSupportPoll) { clearInterval(activeSupportPoll); activeSupportPoll = null; }
+    }
+
+    const _rawCloseModalV99 = closeModal;
+    closeModal = function() {
+      stopSupportPolling();
+      activeSupportThreadId = null;
+      _rawCloseModalV99();
+    };
+
+    function formatMsgTime(iso) {
+      if (!iso) return "";
+      try { return new Date(iso).toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" }); } catch (_) { return ""; }
+    }
+
+    function renderSupportBubbles(messages, isAdminView) {
+      if (!Array.isArray(messages) || !messages.length) {
+        return '<div class="muted" style="text-align:center;padding:16px;">لا توجد رسائل بعد.</div>';
+      }
+      return messages.map(m => {
+        const isMine = isAdminView ? m.sender === "admin" : m.sender === "user";
+        const cls = isMine ? "sup-msg-user" : "sup-msg-admin";
+        const label = m.sender === "admin" ? "دعم لياقتي" : escapeHtml(m.name || "العميل");
+        return `
+          <div class="sup-msg ${cls}">
+            <div class="sup-msg-meta"><strong style="color:inherit;">${label}</strong><span>${formatMsgTime(m.ts)}</span></div>
+            <div style="white-space:pre-wrap;word-break:break-word;">${escapeHtml(m.text || "")}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function rememberLastGuestTicket(id, email) {
+      try { localStorage.setItem("liqaty_last_ticket", JSON.stringify({ id, email })); } catch (_) {}
+    }
+    function readLastGuestTicket() {
+      try { return JSON.parse(localStorage.getItem("liqaty_last_ticket") || "null"); } catch (_) { return null; }
+    }
+
+    async function fetchSupportThread(id, email) {
+      const tok = getCloudToken();
+      const headers = {};
+      if (tok) headers["Authorization"] = `Bearer ${tok}`;
+      const q = new URLSearchParams({ id, email: email || "" });
+      const res = await fetch(`${LIQATY_API_BASE}/api/support/thread?${q.toString()}`, { headers });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.ticket || null;
+    }
+
+    async function openSupportChatView(id, email, isAdminView = false) {
+      stopSupportPolling();
+      activeSupportThreadId = id;
+      activeSupportThreadEmail = String(email || "").toLowerCase();
+      activeSupportIsAdmin = isAdminView;
+
+      const box = isAdminView ? document.getElementById("admin-panel-body") : document.getElementById("support-modal-body");
+      if (!box) return;
+      box.innerHTML = '<div class="muted" style="text-align:center;padding:18px;">جاري فتح الدردشة الحية...</div>';
+
+      const draw = async (scrollBottom = false) => {
+        if (activeSupportThreadId !== id) return;
+        const t = await fetchSupportThread(id, activeSupportThreadEmail);
+        if (!t) {
+          box.innerHTML = '<div class="card card-tight">تعذر فتح المحادثة — تأكد من رقم التذكرة والإيميل.</div>';
+          stopSupportPolling();
+          return;
+        }
+        const prevWrap = document.getElementById("sup-live-scroll");
+        const prevCount = prevWrap ? prevWrap.dataset.cnt : -1;
+        const newCount = (t.messages || []).length;
+        const statusTxt = t.status === "closed" ? "مغلقة" : t.status === "replied" ? "تم الرد" : "مفتوحة";
+        const statusCls = t.status === "closed" ? "pay-status-rejected" : t.status === "replied" ? "pay-status-approved" : "pay-status-pending";
+
+        if (prevWrap && String(prevCount) === String(newCount) && !scrollBottom) return;
+
+        const savedDraft = document.getElementById("sup-chat-input")?.value || "";
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-surface btn-sm" onclick="${isAdminView ? "stopSupportPolling();loadAdminTab()" : "stopSupportPolling();switchSupportTab('mine')"}">← رجوع</button>
+              <strong style="font-size:0.84rem;"><code>${escapeHtml(t.id)}</code> • ${escapeHtml(t.category || "دعم")}</strong>
+              <span class="sup-live-pill"><span class="sup-live-dot"></span>مباشر</span>
+            </div>
+            <span class="pay-status-pill ${statusCls}">${statusTxt}</span>
+          </div>
+          <div class="sup-chat-wrap" id="sup-live-scroll" data-cnt="${newCount}">
+            ${renderSupportBubbles(t.messages, isAdminView)}
+          </div>
+          <form onsubmit="sendSupportChatMsg(event)" class="flex-gap" style="margin-top:9px;">
+            <input class="input" id="sup-chat-input" placeholder="${isAdminView ? "اكتب ردك للعميل..." : "اكتب رسالتك للدعم الفني..."}" value="${escapeHtml(savedDraft)}" required autocomplete="off" style="flex:1;" />
+            <button type="submit" class="btn btn-primary btn-sm">إرسال</button>
+          </form>
+          ${isAdminView ? `
+            <div class="flex-gap" style="margin-top:8px;justify-content:space-between;flex-wrap:wrap;">
+              <a class="btn btn-surface btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(t.email)}?subject=${encodeURIComponent("رد دعم لياقتي — " + t.id)}">أرسل نسخة بالإيميل</a>
+              <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="adminCloseTicket('${escapeHtml(t.id)}')">إغلاق التذكرة</button>
+            </div>` : ""}
+        `;
+        const sc = document.getElementById("sup-live-scroll");
+        if (sc) sc.scrollTop = sc.scrollHeight;
+      };
+
+      await draw(true);
+      activeSupportPoll = setInterval(() => draw(false), 5000);
+    }
+
+    async function sendSupportChatMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById("sup-chat-input");
+      const text = (inp?.value || "").trim();
+      if (!text || !activeSupportThreadId) return;
+      inp.value = "";
+      const tok = getCloudToken();
+      const headers = { "Content-Type": "application/json" };
+      if (tok) headers["Authorization"] = `Bearer ${tok}`;
+      const endpoint = activeSupportIsAdmin ? "/api/admin/reply-ticket" : "/api/support/reply";
+      const payload = activeSupportIsAdmin
+        ? { id: activeSupportThreadId, reply: text, status: "replied" }
+        : { id: activeSupportThreadId, email: activeSupportThreadEmail, text };
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}${endpoint}`, { method: "POST", headers, body: JSON.stringify(payload) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return showToast(data.error || "تعذر إرسال الرسالة", true);
+        const sc = document.getElementById("sup-live-scroll");
+        if (sc && data.ticket) {
+          sc.dataset.cnt = String((data.ticket.messages || []).length);
+          sc.innerHTML = renderSupportBubbles(data.ticket.messages, activeSupportIsAdmin);
+          sc.scrollTop = sc.scrollHeight;
+        }
+      } catch (_) {
+        showToast("تعذر الاتصال بالخادم", true);
+      }
+    }
+
+    async function adminCloseTicket(id) {
+      const tok = getCloudToken();
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/reply-ticket`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ id, reply: "", status: "closed" })
+      });
+      if (res.ok) {
+        showToast("تم إغلاق التذكرة");
+        stopSupportPolling();
+        loadAdminTab();
+      }
+    }
+
+    // Automatically jump into live chat right after creating a new ticket!
+    submitSupportTicket = async function(e) {
+      e.preventDefault();
+      const name = (document.getElementById("sup-name")?.value || "").trim();
+      const email = (document.getElementById("sup-email")?.value || "").trim().toLowerCase();
+      const category = document.getElementById("sup-cat")?.value || "أخرى";
+      const message = (document.getElementById("sup-msg")?.value || "").trim();
+      const tok = getCloudToken();
+      const headers = { "Content-Type": "application/json" };
+      if (tok) headers["Authorization"] = `Bearer ${tok}`;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/support/ticket`, {
+          method: "POST", headers, body: JSON.stringify({ name, email, category, message })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.error || "تعذر إرسال التذكرة", true);
+        rememberLastGuestTicket(data.id, email);
+        showToast("تم فتح الدردشة الحية — رقم تذكرتك: " + data.id);
+        openSupportChatView(data.id, email, false);
+      } catch (_) {
+        showToast("تعذر الاتصال بالخادم", true);
+      }
+    };
+
+    // Upgrade "تذاكري وردود الدعم" to open clickable live chat threads + guest lookup
+    const _rawRenderSupportV99 = renderSupportTab;
+    renderSupportTab = async function(uName, uEmail) {
+      stopSupportPolling();
+      if (supportActiveTab !== "mine") return _rawRenderSupportV99(uName, uEmail);
+      const box = document.getElementById("support-modal-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      const lastGuest = readLastGuestTicket();
+
+      if (!tok) {
+        box.innerHTML = `
+          <div class="card card-tight mb-2">
+            <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">افتح محادثتك السابقة برقم التذكرة</strong>
+            <form onsubmit="openGuestTicketLookup(event)" style="display:flex;flex-direction:column;gap:8px;">
+              <input class="input" id="guest-sup-id" placeholder="رقم التذكرة (مثال: SUP-XXXXX-XXX)" value="${escapeHtml(lastGuest?.id || "")}" dir="ltr" required />
+              <input class="input" type="email" id="guest-sup-email" placeholder="إيميل التذكرة" value="${escapeHtml(lastGuest?.email || "")}" dir="ltr" style="text-align:right;" required />
+              <button type="submit" class="btn btn-primary btn-sm">فتح الدردشة الحية</button>
+            </form>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = '<div class="muted" style="text-align:center;padding:16px;">جاري تحميل محادثاتك...</div>';
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/support/my-tickets`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json();
+        const list = Array.isArray(data.tickets) ? data.tickets : [];
+        box.innerHTML = list.map(t => {
+          const lastMsg = (t.messages && t.messages.length) ? t.messages[t.messages.length - 1].text : t.message;
+          const statusTxt = t.status === "replied" ? "تم الرد" : t.status === "closed" ? "مغلقة" : "مفتوحة";
+          const statusCls = t.status === "replied" ? "pay-status-approved" : t.status === "closed" ? "pay-status-rejected" : "pay-status-pending";
+          return `
+            <div class="ticket-card" style="margin-bottom:8px;cursor:pointer;" onclick="openSupportChatView('${escapeHtml(t.id)}','${escapeHtml(t.email)}',false)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:0.84rem;">${t.unreadUser ? '<span class="sup-unread-dot"></span>' : ""}${escapeHtml(t.category)} • <code>${escapeHtml(t.id)}</code></strong>
+                <span class="pay-status-pill ${statusCls}">${statusTxt}</span>
+              </div>
+              <div class="muted" style="font-size:0.79rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(lastMsg || "")}</div>
+              <div style="font-size:0.72rem;color:var(--primary-bright);font-weight:800;">افتح الدردشة والرد المباشر ← (${(t.messages || []).length} رسائل)</div>
+            </div>`;
+        }).join("") || '<div class="muted" style="text-align:center;padding:16px;">ما عندك محادثات حالياً — افتح تذكرة جديدة من التبويب الأول.</div>';
+      } catch (_) {
+        box.innerHTML = '<div class="card card-tight">تعذر تحميل المحادثات الآن.</div>';
+      }
+    };
+
+    function openGuestTicketLookup(e) {
+      e.preventDefault();
+      const id = (document.getElementById("guest-sup-id")?.value || "").trim().toUpperCase();
+      const email = (document.getElementById("guest-sup-email")?.value || "").trim().toLowerCase();
+      if (!id || !email) return;
+      rememberLastGuestTicket(id, email);
+      openSupportChatView(id, email, false);
+    }
+
+    // Upgrade Owner "🎧 الدعم" tab to show unread badges + 1-click Live Chat thread opener!
+    const _rawLoadAdminV99 = loadAdminTab;
+    loadAdminTab = async function() {
+      stopSupportPolling();
+      if (adminActiveTab !== "tickets") return _rawLoadAdminV99();
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) { box.innerHTML = '<div class="card card-tight">سجّل الدخول بحساب المالك أولاً.</div>'; return; }
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/tickets`, { headers: { "Authorization": `Bearer ${tok}` } });
+      const data = await res.json().catch(() => ({}));
+      const list = Array.isArray(data.tickets) ? data.tickets : [];
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.86rem;">محادثات الدعم الفني (${list.length})</strong>
+          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">تحديث</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;">
+          ${list.map(t => {
+            const lastMsg = (t.messages && t.messages.length) ? t.messages[t.messages.length - 1].text : t.message;
+            const statusTxt = t.status === "replied" ? "تم الرد" : t.status === "closed" ? "مغلقة" : "بانتظارك";
+            const statusCls = t.status === "replied" ? "pay-status-approved" : t.status === "closed" ? "pay-status-rejected" : "pay-status-pending";
+            return `
+              <div class="ticket-card" style="cursor:pointer;" onclick="openSupportChatView('${escapeHtml(t.id)}','${escapeHtml(t.email)}',true)">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                  <strong style="font-size:0.84rem;">${t.unreadAdmin ? '<span class="sup-unread-dot"></span>' : ""}${escapeHtml(t.name)} • ${escapeHtml(t.category)} (<code>${escapeHtml(t.id)}</code>)</strong>
+                  <span class="pay-status-pill ${statusCls}">${statusTxt}</span>
+                </div>
+                <div class="muted" dir="ltr" style="font-size:0.72rem;text-align:right;">${escapeHtml(t.email)}</div>
+                <div style="font-size:0.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(lastMsg || "")}</div>
+                <div style="font-size:0.73rem;color:var(--primary-bright);font-weight:800;">افتح الدردشة والرد على العميل ← (${(t.messages || []).length} رسائل)</div>
+              </div>`;
+          }).join("") || '<div class="muted" style="text-align:center;padding:16px;">لا توجد محادثات دعم حالياً.</div>'}
+        </div>`;
+    };
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
