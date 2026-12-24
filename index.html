@@ -3674,6 +3674,39 @@
       margin-bottom: 10px;
     }
     .v23-setting-title { font-size: 0.84rem; font-weight: 800; margin: 0 0 8px; }
+    /* ================= v23.2: RESTORED GLOWING AI ICON + FIXED STATE ENGINE ================= */
+    #ai .v232-ai-orb {
+      width: 42px; height: 42px; border-radius: 14px; border: none; flex-shrink: 0;
+      display: grid; place-items: center; cursor: pointer; color: #04130d;
+      background: linear-gradient(135deg, #34d399, #0ea5e9);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.42);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    #ai .v232-ai-orb:hover { transform: scale(1.06); }
+    #ai .v232-ai-orb.listening {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.72);
+      animation: orbBeat 0.9s ease-in-out infinite;
+    }
+    #ai .v232-ai-orb.speaking {
+      background: linear-gradient(135deg, #fde047, #10b981);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.65);
+      animation: orbBeat 0.65s ease-in-out infinite;
+    }
+    /* Ensure .ai-fab stays crisp & fixed on desktop viewport (never pushed to bottom of page!) */
+    body.v232-in-app .ai-fab:not(.is-hidden) {
+      position: fixed !important;
+      left: 20px !important;
+      right: auto !important;
+      bottom: 20px !important;
+      width: 50px !important;
+      height: 50px !important;
+      z-index: 84 !important;
+      display: grid !important;
+    }
+    @media (max-width: 960px) {
+      body .ai-fab { display: none !important; }
+    }
 
   </style>
 </head>
@@ -5064,6 +5097,9 @@
       <div class="v23-shell">
         <div class="v23-topbar">
           <div class="v23-title-group">
+            <button type="button" class="v232-ai-orb" id="ai-orb-wrap" onclick="toggleVoiceInput()" title="اضغط للتحدث مع المدرب" aria-label="تحدّث مع المدرب الصوتي">
+              <svg class="icon icon-md" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </button>
             <h1 id="v21-ai-title">المدرب الذكي</h1>
             <button type="button" class="v23-voice-pill" id="v23-voice-pill" onclick="playLockedVoiceSample()" title="اضغط لسماع عينة الصوت">
               <span class="pulse-dot"></span>
@@ -8134,14 +8170,16 @@
       const orb = document.getElementById("ai-orb-wrap");
       const wave = document.getElementById("ai-voice-wave");
       const status = document.getElementById("ai-status-text");
-      if (!orb) return;
-      orb.classList.remove("listening", "speaking");
-      if (mode === "listening") orb.classList.add("listening");
-      if (mode === "speaking") orb.classList.add("speaking");
+      if (orb) {
+        orb.classList.remove("listening", "speaking");
+        if (mode === "listening") orb.classList.add("listening");
+        if (mode === "speaking") orb.classList.add("speaking");
+      }
       if (wave) wave.classList.toggle("active", mode === "listening" || mode === "speaking");
       if (status && label) status.textContent = label;
       const mic = document.getElementById("ai-mic-btn");
       if (mic) mic.classList.toggle("active", mode === "listening");
+      if (typeof _v23SyncTopPill === "function") _v23SyncTopPill(mode === "speaking");
     }
 
     function onGeminiVoiceChange(val) {
@@ -23789,6 +23827,30 @@ if (typeof window !== "undefined") {
     };
 
     setTimeout(() => { _v23SyncTopPill(false); }, 450);
+
+    /* ============================================================
+       v23.2: PIN AI FAB CLEANLY TO VIEWPORT BODY + SYNC STATUS
+       ============================================================ */
+    function v232PinAIFab() {
+      const fab = document.querySelector(".ai-fab");
+      if (fab && fab.parentElement !== document.body) {
+        document.body.appendChild(fab);
+      }
+      const inApp = Boolean(document.getElementById("app-view")?.classList.contains("active"));
+      document.body.classList.toggle("v232-in-app", inApp);
+      if (fab) fab.classList.toggle("is-hidden", !inApp || activeTab === "ai");
+    }
+    const _origSwitchV232 = switchTab;
+    switchTab = function(tabId) {
+      _origSwitchV232(tabId);
+      v232PinAIFab();
+    };
+    const _origShowViewV232 = showView;
+    showView = function(v) {
+      _origShowViewV232(v);
+      v232PinAIFab();
+    };
+    setTimeout(v232PinAIFab, 200);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
