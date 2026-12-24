@@ -2866,6 +2866,8 @@
     .card, .sig-card, .qt-card {
       box-shadow: 0 10px 28px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.04);
     }
+    html[dir="ltr"] .auth-tabs[data-mode="register"]::before, html[dir="ltr"] .auth-tab-indicator { transform: translateX(100%) !important; }
+    html[dir="ltr"] .auth-tabs[data-mode="login"]::before { transform: translateX(0%) !important; }
   </style>
 </head>
 <body>
@@ -13121,6 +13123,32 @@
       "تفعيل": "Redeem",
       "لديك كود تفعيل فوري؟": "Have an activation code?",
       "افتح جميع الـ 200 وجبة": "Unlock all 200 meals",
+      
+      "على قد المتبقي": "Fits Remaining",
+      "وش في ثلاجتك؟": "Fridge AI",
+      "كل الأهداف": "All Goals",
+      "اكتشف 200 وجبة صحية متوازنة (مع المقادير وطريقة التحضير وخطط يوم كامل).": "Discover 200 balanced healthy meals with recipes & full-day plans.",
+      "اختيار فوري من القائمة الحالية أو وجبة تناسب السعرات المتبقية في يومك.": "Instant pick from your current list or matching remaining calories.",
+      "تمارين الأجهزة والكابلات مع حفظ الأوزان، إضافة تمارينك، ومؤقت راحة مدمج.": "Track machines, cables, saved weights, custom moves & built-in rest timer.",
+      "اضبط بياناتك ليتم تحديث ميزان السعرات، البروتين، وهدف الماء تلقائياً في كامل التطبيق.": "Adjust your stats to automatically update calories, macros & water everywhere.",
+      "بياناتك الشخصية": "Your Stats",
+      "خطتك اليومية المعتمدة": "Your Daily Plan",
+      "معدل الأيض الأساسي (BMR)": "Basal Metabolic Rate (BMR)",
+      "معدل الحرق الكلي (TDEE)": "Total Daily Burn (TDEE)",
+      "هدف الماء المقترح": "Suggested Water Goal",
+      "مؤشر كتلة الجسم (BMI)": "Body Mass Index (BMI)",
+      "نحافة": "Underweight",
+      "مثالي": "Ideal",
+      "زيادة": "Overweight",
+      "سمنة": "Obese",
+      "(وزن مثالي)": "(Healthy)",
+      "(زيادة وزن)": "(Overweight)",
+      "(نحافة)": "(Underweight)",
+      "(سمنة)": "(Obese)",
+      "سجّل دخولك أو أنشئ حساباً جديداً لتنحفظ وجباتك وأوزانك وتمرينك ومحادثات مدربك الصوتي في مساحتك الخاصة.": "Sign in or create an account to sync meals, weight, workouts & AI chats across all devices.",
+      "تشفير سحابي PBKDF2 ومزامنة فورية لكل أجهزتك • مدعوم بوكيل Cloudflare": "PBKDF2 encrypted cloud sync • Powered by Cloudflare",
+      "متاح لك الآن": "Available now:",
+      "الوزن (كجم)": "Weight (kg)",
       "إغلاق": "Close"
     };
 
@@ -13138,6 +13166,9 @@
       "اشرح المشكلة أو سؤالك بوضوح...": "Describe your issue clearly...",
       "اكتب رسالتك للدعم الفني...": "Type your message to support...",
       "6 أحرف فأكثر": "6+ characters",
+      "ابحث باسم الوجبة أو مكوّن (مثال: دجاج، شوفان، سلمون)...": "Search meal or ingredient (e.g. chicken, oats, salmon)...",
+      "الوزن (كجم)": "Weight (kg)",
+      "ملاحظة أو عدّات (مثال: 10×40 كجم)": "Notes / reps (e.g. 40kg × 10)",
       "اكتب سؤالك أو قل: شربت كوبين ماء...": "Ask anything or say: logged 2 cups of water..."
     };
 
@@ -13179,6 +13210,21 @@
         const k = m[1].trim();
         if (AR_EN_EXACT[k]) return `${AR_EN_EXACT[k]} (${m[2]})`;
       }
+      
+      if ((m = t.match(/^من\s*(\d+)\s*جم$/))) return `/ ${m[1]} g`;
+      if ((m = t.match(/^(\d+)\s*تمرين مكتمل هذا الأسبوع$/))) return `${m[1]} workouts completed`;
+      if ((m = t.match(/^تمرين مكتمل هذا الأسبوع\s*(\d+)$/))) return `${m[1]} workouts completed`;
+      if ((m = t.match(/^أنجزت\s*(\d+)\s*من\s*(\d+)\s*تمارين\s*\((\d+)%\)$/))) return `${m[1]} of ${m[2]} exercises done (${m[3]}%)`;
+      if ((m = t.match(/^(\d+)\s*وجبة مجانية \(بيتا\)$/))) return `${m[1]} free meals (Beta)`;
+      if ((m = t.match(/^(\d+)\s*وجبة حصرية في$/))) return `${m[1]} exclusive meals in`;
+      if ((m = t.match(/^(\d+)\s*أكواب\s*\(([\d.]+)\s*لتر\)$/))) return `${m[1]} cups (${m[2]} L)`;
+      if ((m = t.match(/^أكواب\s*\(([\d.]+)\s*لتر\)\s*(\d+)$/))) return `${m[2]} cups (${m[1]} L)`;
+      if ((m = t.match(/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة):\s*(.+)$/))) {
+        const dEn = AR_EN_EXACT[m[1]] || m[1];
+        const tEn = AR_EN_EXACT[m[2].trim()] || m[2].trim();
+        return `${dEn}: ${tEn}`;
+      }
+      if (t.includes("افتح كامل مكتبة الـ 200 وجبة")) return "Unlock all 200 meals + AI photo scanner + voice coach via Al Rajhi, PayPal or activation code.";
       if (t.includes("العدّ التنازلي لرمضان 1448")) return "Ramadan 1448 AH Countdown";
       if (t.includes("كل المطاعم ظاهرة بالكامل")) return t.replace(/كل المطاعم ظاهرة بالكامل \((\d+) مطعم\) — اختر مطعمك أو فلتر حسب سعراتك المتبقية\./, "All $1 restaurants visible — filter by brand or remaining kcal.");
       if (t.includes("تم الدخول كضيف")) return "Signed in as Guest — create an account anytime";
