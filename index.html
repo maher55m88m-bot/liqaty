@@ -3510,7 +3510,6 @@
         </div>
         <div class="flex-gap" style="flex-wrap:wrap;">
           <button type="button" class="clean-pill-btn" onclick="openLiqatyPayModal()">الاشتراك والدفع</button>
-          <button type="button" class="clean-pill-btn" onclick="openInstallAppModal()">تثبيت التطبيق</button>
         </div>
       </div>
       <div class="bento-hero">
@@ -3638,9 +3637,7 @@
       
       <!-- v13.0: ALWAYS-VISIBLE CLEAR RAMADAN + WELLNESS + QUICK TOOLS -->
       <div class="v13-showcase-stack">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openInstallAppModal()">طريقة التثبيت</button>
-      </div>
-      <div id="fasting-live-banner" class="fast-banner">
+        <div id="fasting-live-banner" class="fast-banner">
         <div style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:800;">
           <svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span id="fasting-live-text">وضع الصيام نشط</span>
@@ -12763,6 +12760,22 @@
       "تثبيت فوري (Android / PC)": "Instant Install (Android / PC)",
       "شاهد عرض لياقتي الكامل بالصوت": "Watch Full Promo Video",
       "بدون متجر • مجاناً في 10 ثوانٍ": "No App Store • Free in 10 seconds",
+
+      "0 من 150 جم": "0 / 150 g",
+      "ما سجّلت أي وجبة اليوم بعد": "No meals logged today yet",
+      "اختر وجبة من مكتبة الوجبات أو طبّق خطة يوم كامل بضغطة واحدة.": "Pick from the meal library or apply a full-day plan in one click.",
+      "تصفح الوجبات": "Browse Meals",
+      "خطط جاهزة": "Ready Plans",
+      "أضف لليوم": "Add Today",
+      "المقادير": "Ingredients",
+      "سعرة": "kcal",
+      "كارب": "Carbs",
+      "دهون": "Fat",
+      "أكتاف + أذرع + أرجل": "Shoulders + Arms + Legs",
+      "صدر + تراي": "Chest + Triceps",
+      "ظهر + باي": "Back + Biceps",
+      "راحة واستشفاء": "Rest & Recovery",
+      "دقيقة": "Min",
       "ابدأ رحلتك مجاناً": "Start Free Now"
     };
 
@@ -12777,6 +12790,9 @@
       let m;
       if ((m = t.match(/^(\d+)\s+من\s+(\d+)$/))) return `${m[1]} of ${m[2]}`;
       if ((m = t.match(/^(\d+)\s+من\s+(\d+)\s+جم$/))) return `${m[1]} / ${m[2]} g`;
+      if ((m = t.match(/^من\s+(\d+)\s+جم$/))) return `/ ${m[1]} g`;
+      if ((m = t.match(/^(\d+)\s+دقائق تحضير$/))) return `${m[1]} min prep`;
+      if ((m = t.match(/^دقائق تحضير\s+(\d+)$/))) return `${m[1]} min prep`;
       if ((m = t.match(/^(\d+(?:\.\d+)?)\s+كجم$/))) return `${m[1]} kg`;
       if ((m = t.match(/^أنجزت\s+(\d+)\/(\d+)$/))) return `Done ${m[1]}/${m[2]}`;
       if ((m = t.match(/^سلسلة الالتزام:\s*(\d+)\s*أيام?$/))) return `Streak: ${m[1]} days`;
