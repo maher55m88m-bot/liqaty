@@ -12878,6 +12878,412 @@
     // Apply immediately on boot
     setTimeout(() => applySiteLang(currentSiteLang), 500);
 
+  
+    /* ============================================================
+       v14.0: FULL SITE ENGLISH ENGINE (MUTATION OBSERVER + ALL
+              TABS, MODALS, OPTIONS, PLACEHOLDERS & ZERO LEAKS)
+       ============================================================ */
+    const V14_EXACT_EXTRA = {
+      // Meals Tab
+      "مكتبة الوجبات والقوائم": "Meals & Plans Library",
+      "اكتشف 200 وجبة صحية متنوّعة مع السعرات والماكروز وطريقة التحضير وخطط يوم كامل.": "Explore 200 balanced healthy meals with calories, macros, recipes & full-day plans.",
+      "استعراض الوجبات": "Browse Meals",
+      "قوائم يوم كامل": "Full-Day Plans",
+      "وجبة خاصة": "Custom Meal",
+      "محتار وش تاكل الآن؟": "Not sure what to eat?",
+      "🍔 وش أطلب من المطاعم؟": "Saudi Restaurants",
+      "وش أطلب من المطاعم السعودية؟": "Saudi Restaurants Guide",
+      "🏷 ماسح الباركود": "Barcode Scanner",
+      "🛒 قائمة التسوق": "Grocery List",
+      "✨ اقترح 5 وجبات": "5 Smart Picks",
+      "اقتراح عشوائي": "Random Pick",
+      "الترتيب: الافتراضي": "Sort: Default",
+      "الأقل سعرات": "Lowest Calories",
+      "الأعلى سعرات": "Highest Calories",
+      "الأعلى بروتين": "Highest Protein",
+      "الأسرع تحضيراً": "Fastest Prep",
+      "الكل": "All",
+      "المفضلة": "Favorites",
+      "فطور": "Breakfast",
+      "غداء": "Lunch",
+      "عشاء": "Dinner",
+      "سناك": "Snack",
+      "سريع": "Quick",
+      "متوازن": "Balanced",
+      "تضخيم": "Bulk",
+      "تنشيف": "Cut",
+      "نباتي": "Vegan",
+      "منخفض السعرات": "Low Cal",
+      "عالي البروتين": "High Protein",
+      "قبل التمرين": "Pre-Workout",
+      "بعد التمرين": "Post-Workout",
+      "سعودي صحي": "Healthy Saudi",
+      "مجاني": "Free",
+      "خاصة": "Custom",
+      "التفاصيل": "Details",
+      "افتح مع Pro": "Unlock Pro",
+      "افتح الكل": "Unlock All",
+      "لا توجد وجبات مطابقة": "No matching meals",
+      "جرّب تغيير البحث أو إزالة أحد الفلاتر.": "Try another search or clear your filters.",
+      "تطبيق هذه الخطة لسجل اليوم": "Apply Plan to Today",
+
+      // Gym Tab
+      "جدولي في النادي": "My Gym Schedule",
+      "🔄 تغيير جدول التمارين": "Switch Workout Split",
+      "✏️ تعديل اليوم": "Edit Day",
+      "مؤقت الراحة بين الجولات": "Rest Timer Between Sets",
+      "45ث": "45s",
+      "60ث": "60s",
+      "90ث": "90s",
+      "دقيقتان": "2 min",
+      "3 دقائق": "3 min",
+      "ابدأ": "Start",
+      "إيقاف": "Pause",
+      "إعادة": "Reset",
+      "استعادة الافتراضي": "Restore Default",
+      "تصفير اليوم": "Reset Day",
+      "إضافة تمرين": "Add Exercise",
+      "السبت": "Saturday",
+      "الأحد": "Sunday",
+      "الاثنين": "Monday",
+      "الثلاثاء": "Tuesday",
+      "الأربعاء": "Wednesday",
+      "الخميس": "Thursday",
+      "الجمعة": "Friday",
+      "صدر + تراي": "Chest + Triceps",
+      "ظهر + باي": "Back + Biceps",
+      "أرجل": "Legs",
+      "أكتاف": "Shoulders",
+      "أكتاف + أذرع + أرجل": "Shoulders + Arms + Legs",
+      "يوم راحة": "Rest Day",
+      "راحة": "Rest",
+      "علوي": "Upper Body",
+      "سفلي": "Lower Body",
+      "كامل الجسم": "Full Body",
+
+      // Goals Calculator Tab
+      "حاسبة السعرات والأهداف": "Calories & Macro Calculator",
+      "احسب احتياجك بدقة واعتمد أهدافك اليومية بضغطة واحدة.": "Calculate your exact TDEE and apply daily macro goals in one click.",
+      "الجنس": "Gender",
+      "ذكر": "Male",
+      "أنثى": "Female",
+      "العمر (سنة)": "Age (years)",
+      "الوزن (كجم)": "Weight (kg)",
+      "الوزن الحالي (كجم)": "Current Weight (kg)",
+      "الوزن المستهدف (كجم)": "Target Weight (kg)",
+      "الطول (سم)": "Height (cm)",
+      "مستوى النشاط الأسبوعي": "Weekly Activity Level",
+      "مستوى نشاطك اليومي": "Daily Activity Level",
+      "خامل (مكتبي / بدون رياضة)": "Sedentary (Desk / No Exercise)",
+      "خامل (قليل الحركة)": "Sedentary (Low Movement)",
+      "نشاط خفيف (1–3 أيام بالأسبوع)": "Light (1–3 days/week)",
+      "خفيف (تمرين 1–3 أيام)": "Light (1–3 workouts)",
+      "نشاط متوسط (3–5 أيام بالأسبوع)": "Moderate (3–5 days/week)",
+      "متوسط (تمرين 3–5 أيام)": "Moderate (3–5 workouts)",
+      "نشاط عالي (6–7 أيام بالأسبوع)": "Active (6–7 days/week)",
+      "نشيط (تمرين 6–7 أيام)": "Active (6–7 workouts)",
+      "رياضي محترف (تمرينين يومياً)": "Athlete (2x/day training)",
+      "رياضي عالي النشاط": "High-Activity Athlete",
+      "هدفك": "Your Goal",
+      "هدفك الأساسي": "Primary Goal",
+      "تنشيف سريع (-600)": "Fast Cut (-600)",
+      "تنشيف متوازن (-400)": "Balanced Cut (-400)",
+      "تنشيف / خسارة دهون": "Cut / Fat Loss",
+      "ثبات الوزن (0)": "Maintain Weight (0)",
+      "ثبات ولياقة": "Maintain & Fitness",
+      "تضخيم نظيف (+300)": "Lean Bulk (+300)",
+      "تضخيم (+500)": "Bulk (+500)",
+      "تضخيم وبناء عضل": "Bulk & Build Muscle",
+      "توزيع الماكروز": "Macro Split",
+      "عالي البروتين": "High Protein",
+      "منخفض الكارب": "Low Carb",
+      "احسب واعتمد كأهدافي اليومية": "Calculate & Apply Daily Goals",
+      "احتياجك اليومي المستهدف": "Your Daily Target",
+      "سعرة حرارية / يوم": "kcal / day",
+      "دهون": "Fat",
+      "معدل الأيض": "BMR",
+      "ماء يومياً": "Water / day",
+      "سعرة يومياً": "kcal / day",
+
+      // Tracker Tab
+      "المتابعة اليومية والتقدم": "Daily Tracker & Progress",
+      "🏃 خطواتي والكارديو": "Steps & Cardio",
+      "+ كوب": "+ Cup",
+      "- كوب": "- Cup",
+      "إضافة": "Add",
+      "البداية": "Start",
+      "الحالي": "Current",
+      "التغير": "Change",
+      "تسجيل الوزن": "Log Weight",
+      "تصدير نسخة احتياطية": "Export Backup",
+      "استيراد نسخة احتياطية": "Import Backup",
+      "مسح جميع البيانات": "Reset All Data",
+
+      // AI Coach Tab
+      "مدرب لياقتي الصوتي AI": "Liqaty AI Voice Coach",
+      "المدرب الصوتي AI ضمن باقة Liqaty Pro": "AI Voice Coach is part of Liqaty Pro",
+      "تحدث مع مدربك بالصوت البشري الواقعي، صوّر أي وجبة لحساب سعراتها، احصل على وصفات من ثلاجتك وتقريرك الأسبوعي الذكي.": "Talk to your coach with realistic human voice, scan meal photos for calories, get fridge recipes & weekly AI reports.",
+      "اشترك في Liqaty Pro الآن": "Subscribe to Liqaty Pro",
+      "مدى": "Mada",
+      "كود تفعيل": "Activation Code",
+      "تبدأ الباقات من 19 ر.س/شهر • 49 ر.س/سنة • 99 ر.س مدى الحياة": "Plans from 19 SAR/mo • 49 SAR/3mo • 99 SAR/yr",
+      "⚙ الإعدادات": "Settings",
+      "محادثة جديدة": "New Chat",
+      "اضغط على الدائرة وتكلّم": "Tap the orb & speak",
+      "🔊 صوت Gemini 3.8 الواقعي": "Gemini 3.8 Studio Voice",
+      "🔊 النطق التلقائي: مفعّل": "Auto-speak: On",
+      "🔇 النطق التلقائي: متوقف": "Auto-speak: Off",
+      "⏹ إيقاف الصوت": "Stop Audio",
+      "📸 صوّر وجبتك": "Scan Meal",
+      "🧊 الثلاجة": "Fridge AI",
+      "جاهز للاستماع": "Ready to listen",
+      "إرسال": "Send",
+
+      // Auth View (3-Step Body-First Wizard!)
+      "تخطّي والدخول كضيف": "Continue as Guest",
+      "حسابك الشخصي المتكامل": "Your Complete Fitness Account",
+      "خطوة صغيرة اليوم…": "One small step today…",
+      "نتيجة كبيرة غداً": "Big results tomorrow",
+      "200 وجبة صحية + 6 خطط يوم كامل": "200 healthy meals + 6 full-day plans",
+      "مدرب AI يتكلم ويسمع صوتك بالعربي": "Interactive voice AI coach",
+      "عزل كامل لبيانات كل مستخدم في الجهاز": "Cloud-synced encrypted personal data",
+      "تسجيل الدخول": "Sign In",
+      "الاسم الكامل": "Full Name",
+      "البريد الإلكتروني": "Email Address",
+      "كلمة المرور": "Password",
+      "تذكّرني على هذا الجهاز": "Remember me on this device",
+      "دخول إلى حسابي": "Sign In",
+      "أنشئ حساباً الآن": "Create Account",
+      "العودة للرئيسية": "Back to Home",
+      "1. جسمك وهدفك": "1. Your Body",
+      "2. بيانات الحساب": "2. Account",
+      "3. التأكيد والباقة": "3. Confirm",
+      "خلنا نفصّل لك خطتك خلال 20 ثانية": "Personalize your plan in 20 seconds",
+      "أدخل بيانات جسمك لنحسب لك السعرات والبروتين والماء تلقائياً": "Enter your stats to calculate exact calories, protein & water",
+      "التالي: إنشاء حسابك ←": "Next: Create Account →",
+      "التالي: تأكيد خطتك ←": "Next: Confirm Plan →",
+      "رجوع": "Back",
+      "اختر لون ملفك الشخصي": "Choose your avatar color",
+      "✓ خطتك جاهزة — أكّد بياناتك": "✓ Your plan is ready — confirm details",
+      "اختر كيف تبدأ في لياقتي": "Choose how to start Liqaty",
+      "اشترك Pro (وصول كامل) • Apple Pay": "Go Pro (Full Access) • Apple Pay",
+      "تخطي واستخدام النسخة المجانية (بيتا)": "Skip & use Free Beta",
+      "← تعديل الوزن أو الطول أو العمر": "← Edit weight, height or age",
+      "عندك حساب؟": "Already have an account?",
+      "سجّل دخولك": "Sign in",
+
+      // Landing / Home
+      "بدون متجر • مجاناً في 10 ثوانٍ": "No App Store • Free in 10s",
+      "ثبّته كأيقونة تطبيق رسمية على الشاشة الرئيسية لآيفون أو أندرويد أو الكمبيوتر ويفتح لك فوراً بملء الشاشة.": "Install as a native-feel app icon on iPhone, Android or desktop — full screen in seconds.",
+      "مقطع تعريفي بصوت استوديو واضح يشرح لك مميزات الموقع، الوجبات، المدرب الصوتي، وتغيير جدول التمارين.": "Watch the full walkthrough of meals, AI voice coach, gym schedules & more.",
+
+      // Modals: Pay, Support, Ramadan, Feasts, Sleep, Alarms
+      "Liqaty Pay — الدفع المباشر والاشتراك": "Liqaty Pay — Direct Checkout",
+      "الراجحي": "Al Rajhi Bank",
+      "شهر واحد": "1 Month",
+      "شهرين": "2 Months",
+      "3 شهور — الأفضل": "3 Months — Best",
+      "سنة كاملة": "1 Year",
+      "30 يوم": "30 days",
+      "60 يوم": "60 days",
+      "90 يوم • الأفضل": "90 days • Best",
+      "365 يوم • وفر 57%": "365 days • Save 57%",
+      "نسخ IBAN": "Copy IBAN",
+      "نسخ": "Copy",
+      "اسم المستفيد": "Beneficiary",
+      "رقم الحساب": "Account No.",
+      "سويفت SWIFT": "SWIFT Code",
+      "امسح الباركود بتطبيق الراجحي": "Scan with Al Rajhi App",
+      "امسح للدفع • Liqaty": "Scan to Pay • Liqaty",
+      "نسخ الرابط": "Copy Link",
+      "عندي كود تفعيل": "Have a Code?",
+      "الدعم الفني — لياقتي": "Live Support — Liqaty",
+      "أرسل مشكلتك أو سؤالك وتابع رد فريق الإدارة مباشرة هنا.": "Send your question and chat live with our support team.",
+      "تذكرة جديدة": "New Ticket",
+      "تذاكري وردود الدعم": "My Tickets",
+      "مشكلة تقنية": "Technical Issue",
+      "اشتراك أو دفع": "Subscription / Billing",
+      "اقتراح تطوير": "Feature Suggestion",
+      "مشكلة في حسابي": "Account Issue",
+      "أخرى": "Other",
+      "إرسال تذكرة الدعم ✓": "Submit Support Ticket",
+      "أو راسلنا مباشرة بالإيميل:": "Or email us directly:",
+      "حالة وجدول رمضان 1448 هـ": "Ramadan 1448 AH Plan",
+      "تفعيل وجبات رمضان ليومي": "Apply Ramadan Meals Today",
+      "تشغيل مؤقّت الصيام": "Start Fasting Timer",
+      "حالة الاشتراك:": "Plan Status:",
+      "حالة اشتراكك:": "Subscription Status:",
+      "بيتا مجاني": "Free Beta",
+      "نسخة بيتا": "Beta",
+      "نشط ✓": "Active",
+      "شهري": "Monthly",
+      "مدى الحياة": "Lifetime",
+      "تفعيل": "Redeem",
+      "لديك كود تفعيل فوري؟": "Have an activation code?",
+      "افتح جميع الـ 200 وجبة": "Unlock all 200 meals",
+      "إغلاق": "Close"
+    };
+
+    Object.assign(AR_EN_EXACT, V14_EXACT_EXTRA);
+
+    const V14_PLACEHOLDERS = {
+      "ابحث عن وجبة أو مكوّن...": "Search meals or ingredients...",
+      "ابحث عن مطعم أو طلب...": "Search restaurants or items...",
+      "اكتب اسمك هنا": "Enter your name",
+      "اسمك": "Your name",
+      "بريدك الإلكتروني": "Your email",
+      "إيميل حسابك في لياقتي": "Your Liqaty email",
+      "اسم المحوّل (اختياري)": "Sender name (optional)",
+      "رقم العملية / المرجع أو إيميل PayPal المحوّل منه": "Transfer reference or PayPal email",
+      "اشرح المشكلة أو سؤالك بوضوح...": "Describe your issue clearly...",
+      "اكتب رسالتك للدعم الفني...": "Type your message to support...",
+      "6 أحرف فأكثر": "6+ characters",
+      "اكتب سؤالك أو قل: شربت كوبين ماء...": "Ask anything or say: logged 2 cups of water..."
+    };
+
+    const _origPhMem = new WeakMap();
+    const _origTitleMem = new WeakMap();
+    let _isApplyingI18n = false;
+    let _i18nObserver = null;
+    let _i18nDebounce = null;
+
+    function v14TranslateStr(raw) {
+      const t = raw.trim();
+      if (!t) return raw;
+      if (AR_EN_EXACT[t]) return raw.replace(t, AR_EN_EXACT[t]);
+
+      let m;
+      if ((m = t.match(/^(\d+)\s+من\s+(\d+)$/))) return `${m[1]} of ${m[2]}`;
+      if ((m = t.match(/^(\d+)\s+من\s+(\d+)\s+جم$/))) return `${m[1]} / ${m[2]} g`;
+      if ((m = t.match(/^من\s+(\d+(?:\.\d+)?)\s+جم$/))) return `/ ${m[1]} g`;
+      if ((m = t.match(/^(\d+(?:\.\d+)?)\s+من\s+(\d+(?:\.\d+)?)\s+لتر$/))) return `${m[1]} / ${m[2]} L`;
+      if ((m = t.match(/^(\d+(?:\.\d+)?)\s+كجم$/))) return `${m[1]} kg`;
+      if ((m = t.match(/^(\d+)\s+د$/))) return `${m[1]} min`;
+      if ((m = t.match(/^(\d+)\s+س$/))) return `${m[1]} hr`;
+      if ((m = t.match(/^(\d+)\s+أكواب$/))) return `${m[1]} cups`;
+      if ((m = t.match(/^(\d+)\s+دقائق تحضير$/))) return `${m[1]} min prep`;
+      if ((m = t.match(/^(\d+)\s+تمرين هذا الأسبوع$/))) return `${m[1]} workouts this week`;
+      if ((m = t.match(/^أنجزت\s+(\d+)\/(\d+)$/))) return `Done ${m[1]}/${m[2]}`;
+      if ((m = t.match(/^سلسلة الالتزام:\s*(\d+)\s*أيام?$/))) return `Streak: ${m[1]} days`;
+      if ((m = t.match(/^المنبّه:\s*(\d+)\s*نشط$/))) return `Alarms: ${m[1]} active`;
+      if ((m = t.match(/^المتبقي لك اليوم:\s*([\d,]+)\s*سعرة$/))) return `Remaining today: ${m[1]} kcal`;
+      if ((m = t.match(/^([\d,]+)\s+سعرة\s*•\s*(\d+)g\s+بروتين$/))) return `${m[1]} kcal • ${m[2]}g protein`;
+      if ((m = t.match(/^(\d+)\s+سعرة$/))) return `${m[1]} kcal`;
+      if ((m = t.match(/^الخطوات\s*\(([\d,]+)\)$/))) return `Steps (${m[1]})`;
+      if ((m = t.match(/^أرسلت\s*(\d+)\s*ر\.س\s*—\s*أرسل طلب التفعيل\s*✓$/))) return `Sent ${m[1]} SAR — Submit Verification`;
+      if ((m = t.match(/^رمضان مبارك — اليوم\s*(\d+)\s*من رمضان 1448 هـ$/))) return `Ramadan Mubarak — Day ${m[1]}`;
+      if ((m = t.match(/^وضع الصيام نشط:\s*مضى\s*(\d+)س\s*(\d+)د\s*•\s*متبقي لهدف 16 ساعة:\s*(\d+)س\s*(\d+)د$/))) {
+        return `Fasting: ${m[1]}h ${m[2]}m elapsed • ${m[3]}h ${m[4]}m left (16h)`;
+      }
+      if ((m = t.match(/^([\u0600-\u06FF\s]+?)\s*\((\d+)\)$/))) {
+        const k = m[1].trim();
+        if (AR_EN_EXACT[k]) return `${AR_EN_EXACT[k]} (${m[2]})`;
+      }
+      if (t.includes("العدّ التنازلي لرمضان 1448")) return "Ramadan 1448 AH Countdown";
+      if (t.includes("كل المطاعم ظاهرة بالكامل")) return t.replace(/كل المطاعم ظاهرة بالكامل \((\d+) مطعم\) — اختر مطعمك أو فلتر حسب سعراتك المتبقية\./, "All $1 restaurants visible — filter by brand or remaining kcal.");
+      if (t.includes("تم الدخول كضيف")) return "Signed in as Guest — create an account anytime";
+      if (t.startsWith("مرحباً ")) return t.replace("مرحباً ", "Welcome ");
+      if (t === "مرحباً بك") return "Welcome";
+      if (t.includes("استوديو الصحة والنوم")) return "Wellness, Sleep & Smart Life Studio";
+      return raw;
+    }
+
+    function runV14DomTranslate(lang) {
+      if (_isApplyingI18n) return;
+      _isApplyingI18n = true;
+      try {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "TEXTAREA") return NodeFilter.FILTER_REJECT;
+            return (node.nodeValue && node.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const list = [];
+        while (walker.nextNode()) list.push(walker.currentNode);
+        for (const n of list) {
+          if (lang === "en") {
+            const cur = n.nodeValue;
+            if (!_arTextMemory.has(n) && /[\u0600-\u06FF]/.test(cur)) {
+              _arTextMemory.set(n, cur);
+            }
+            const src = _arTextMemory.get(n);
+            if (src) {
+              const out = v14TranslateStr(src);
+              if (out !== cur) n.nodeValue = out;
+            }
+          } else if (_arTextMemory.has(n)) {
+            const orig = _arTextMemory.get(n);
+            if (n.nodeValue !== orig) n.nodeValue = orig;
+          }
+        }
+
+        // Translate placeholders & title attributes cleanly
+        document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+          if (!_origPhMem.has(el)) _origPhMem.set(el, el.getAttribute("placeholder") || "");
+          const orig = _origPhMem.get(el);
+          el.setAttribute("placeholder", lang === "en" ? (V14_PLACEHOLDERS[orig] || orig) : orig);
+        });
+        document.querySelectorAll("[title]").forEach(el => {
+          if (!_origTitleMem.has(el)) _origTitleMem.set(el, el.getAttribute("title") || "");
+          const orig = _origTitleMem.get(el);
+          if (lang === "en" && AR_EN_EXACT[orig]) el.setAttribute("title", AR_EN_EXACT[orig]);
+          else if (lang !== "en") el.setAttribute("title", orig);
+        });
+
+        // Header date
+        const dateEl = document.getElementById("header-date");
+        if (dateEl) {
+          dateEl.textContent = new Date().toLocaleDateString(lang === "en" ? "en-US" : "ar-SA", { weekday: "short", month: "short", day: "numeric" });
+        }
+      } finally {
+        _isApplyingI18n = false;
+      }
+    }
+
+    function ensureI18nObserver() {
+      if (_i18nObserver || typeof MutationObserver === "undefined") return;
+      _i18nObserver = new MutationObserver(() => {
+        if (currentSiteLang !== "en" || _isApplyingI18n) return;
+        clearTimeout(_i18nDebounce);
+        _i18nDebounce = setTimeout(() => {
+          if (currentSiteLang === "en") runV14DomTranslate("en");
+        }, 45);
+      });
+      _i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+
+    // Replace applyFullBilingualDOM with our rock-solid v14 engine + auto MutationObserver!
+    applyFullBilingualDOM = function(lang) {
+      ensureI18nObserver();
+      runV14DomTranslate(lang);
+    };
+
+    // Ensure macro target spans format cleanly in EN too
+    const _rawSetMacroBarV14 = setMacroBar;
+    setMacroBar = function(idPrefix, eaten, target) {
+      _rawSetMacroBarV14(idPrefix, eaten, target);
+      if (currentSiteLang === "en") {
+        const el = document.getElementById(idPrefix + "-text") || document.getElementById(idPrefix + "-txt");
+        if (el) el.textContent = `${Math.round(eaten)} / ${Math.round(target)} g`;
+      }
+    };
+
+    // Ensure every modal & tab trigger re-applies cleanly
+    const _rawOpenModalV14 = openModal;
+    openModal = function(content) {
+      _rawOpenModalV14(content);
+      if (currentSiteLang === "en") setTimeout(() => runV14DomTranslate("en"), 25);
+    };
+
+    // Re-apply immediately when already saved as EN
+    setTimeout(() => {
+      ensureI18nObserver();
+      if (currentSiteLang === "en") runV14DomTranslate("en");
+    }, 650);
+
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
   <div id="cmdk-backdrop" onclick="if(event.target===this)closeCmdK()">
