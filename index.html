@@ -2680,6 +2680,77 @@
       padding: 8px 12px; border-radius: 12px; margin-bottom: 10px;
       background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.3); font-size: 0.8rem;
     }
+
+    /* ================= v11.0: SIGNATURE WELLNESS STUDIO ================= */
+    .sig-section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 8px 0 10px; flex-wrap: wrap;
+    }
+    .sig-section-head h3 {
+      margin: 0; font-size: 0.94rem; font-weight: 900; color: var(--text);
+      display: flex; align-items: center; gap: 7px;
+    }
+    .sig-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px; margin-bottom: 16px;
+    }
+    .sig-card {
+      padding: 13px 12px; border-radius: 16px; cursor: pointer; text-align: right;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 9%, var(--surface-solid)), var(--surface-solid));
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+      color: var(--text); font-family: inherit;
+      display: flex; align-items: center; gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .sig-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .sig-card.sig-gold {
+      background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 11%, var(--surface-solid)), var(--surface-solid));
+      border-color: color-mix(in srgb, var(--gold) 36%, var(--border));
+    }
+    .sig-ico {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; color: var(--primary-bright);
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .sig-card.sig-gold .sig-ico {
+      color: var(--gold);
+      background: color-mix(in srgb, var(--gold) 16%, transparent);
+      border-color: color-mix(in srgb, var(--gold) 36%, transparent);
+    }
+    .sig-title { font-weight: 900; font-size: 0.84rem; display: block; line-height: 1.25; }
+    .sig-sub { font-size: 0.69rem; color: var(--muted); display: block; margin-top: 2px; }
+    .live-clock-face {
+      font-size: 2.3rem; font-weight: 900; letter-spacing: 0.04em; text-align: center;
+      color: var(--primary-bright); padding: 14px; border-radius: 18px;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(52,211,153,0.32); margin-bottom: 12px;
+    }
+    .alarm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .sleep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+    .sleep-tile {
+      padding: 12px 8px; border-radius: 14px; text-align: center;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.35);
+    }
+    .sleep-tile strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--primary-bright); }
+    .fast-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 11px 15px; border-radius: 16px; margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(234,179,8,0.14), rgba(16,185,129,0.08));
+      border: 1px solid rgba(250,204,21,0.42);
+    }
+    .leader-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 13px; background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .leader-rank {
+      width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center;
+      font-weight: 900; font-size: 0.8rem; background: rgba(16,185,129,0.18); color: var(--primary-bright);
+    }
+    .leader-row.top1 .leader-rank { background: linear-gradient(135deg, #facc15, #d97706); color: #0b0f14; }
+    @media (max-width: 520px) { .sig-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sleep-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -3235,6 +3306,10 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           المتابعة
         </button>
+        <button class="nav-btn" data-tab="wellness" onclick="switchTab('wellness')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          الصحة والنوم
+        </button>
       </nav>
 
       <div class="header-actions">
@@ -3322,6 +3397,45 @@
         <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span>التسوق <span class="pro-tag">PRO</span></span></button>
         <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span id="qt-steps-lbl">الخطوات</span> <span class="pro-tag">PRO</span></button>
         <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span>انسخ أمس <span class="pro-tag">PRO</span></span></button>
+      </div>
+
+      <div id="fasting-live-banner" class="fast-banner">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:800;">
+          <svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="fasting-live-text">وضع الصيام نشط</span>
+        </div>
+        <button type="button" class="btn btn-surface btn-sm" onclick="toggleFastingMode()">إنهاء الصيام</button>
+      </div>
+
+      <div class="sig-section-head">
+        <h3><svg class="lx-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>أدوات لياقتي الحصرية — صحة ونوم وعزايم</span></h3>
+        <span class="beta-pill" id="alarm-active-pill">المنبّه: 0 نشط</span>
+      </div>
+      <div class="sig-strip" aria-label="أدوات لياقتي المميزة">
+        <button type="button" class="sig-card sig-gold" onclick="openFeastModal()">
+          <span class="sig-ico"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7Z"/><path d="M4 13h16"/><path d="M6 17h12a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4Z"/></svg></span>
+          <span><span class="sig-title">دليل العزايم</span><span class="sig-sub">كبسة، مندي، جريش + تعويض</span></span>
+        </button>
+        <button type="button" class="sig-card" onclick="openSleepCaffeineModal()">
+          <span class="sig-ico"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span><span class="sig-title">النوم والكافيين</span><span class="sig-sub">دورات النوم ورادار القهوة</span></span>
+        </button>
+        <button type="button" class="sig-card" onclick="openSmartAlarmModal()">
+          <span class="sig-ico"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg></span>
+          <span><span class="sig-title">ساعة التنبيه</span><span class="sig-sub">ماء، قهوة، نوم وتمرين</span></span>
+        </button>
+        <button type="button" class="sig-card" onclick="openSmartSwapModal()">
+          <span class="sig-ico"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+          <span><span class="sig-title">مبدّل الوجبات</span><span class="sig-sub">نفس الطعم بسعرات أقل</span></span>
+        </button>
+        <button type="button" class="sig-card sig-gold" onclick="openChallengesModal()">
+          <span class="sig-ico"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+          <span><span class="sig-title">تحدّيات الأصدقاء</span><span class="sig-sub">لوحة صدارة حية</span></span>
+        </button>
+        <button type="button" class="sig-card" onclick="toggleFastingMode()">
+          <span class="sig-ico"><svg class="lx-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span><span class="sig-title">وضع الصيام / رمضان</span><span class="sig-sub">مؤقّت صيام وإفطار مباشر</span></span>
+        </button>
       </div>
 
       <div class="bento-hero">
@@ -4040,6 +4154,68 @@
     
       </div>
     </section>
+  
+    <!-- ==================== DEDICATED WELLNESS, SLEEP, ALARM & CHALLENGES TAB ==================== -->
+    <section id="wellness" class="section">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">استوديو الصحة والنوم والحياة الذكية</h1>
+          <p class="page-sub">قسم متكامل ومخصّص يجمع دليل العزايم السعودية، النوم ورادار الكافيين، ساعة التنبيه الذكية، مبدّل الوجبات، الصيام، وتحدّيات الأصدقاء.</p>
+        </div>
+      </div>
+
+      <div class="live-clock-face tabular" id="wellness-big-clock">--:--:--</div>
+
+      <div class="card card-tight mb-2" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-color:rgba(52,211,153,0.35);">
+        <div>
+          <strong style="font-size:0.9rem;">ساعة التنبيه والمهام الصحية اليومية</strong>
+          <div class="muted" style="font-size:0.78rem;">فعّل منبّهاتك للماء وآخر قهوة والتمرين والنوم — بنغمة هادئة مدمجة بدون ملفات خارجية.</div>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openSmartAlarmModal()">إعداد المنبّهات</button>
+          <button type="button" class="btn btn-surface btn-sm" onclick="playWarmAlarmChime()">تجربة النغمة</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,0.38);">
+          <strong style="font-size:1rem;color:var(--gold);">دليل العزايم والولائم السعودية</strong>
+          <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">احسب صحنك بالملاعق أو الحبات (كبسة لحم/دجاج، مندي، بخاري، جريش، قرصان، هريس، سمبوسة، لقيمات، تمر، كنافة) مع خطة مشي وتعويض ذكية.</p>
+          <button type="button" class="btn btn-gold btn-sm" style="margin-top:auto;" onclick="openFeastModal()">افتح دليل العزايم</button>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:1rem;color:var(--primary-bright);">النوم الذكي ورادار الكافيين</strong>
+          <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">حاسبة دورات النوم (90 دقيقة) عشان تصحى بنشاط + تسجيل القهوة وحساب متبقي الكافيين وقت نومك وآخر موعد آمن للقهوة.</p>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="openSleepCaffeineModal()">افتح النوم والكافيين</button>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:1rem;color:var(--primary-bright);">مبدّل الوجبات الذكي بنفس الطعم</strong>
+          <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">مشتهي شاورما، بروستد، برجر، باستا أو كراميل لاتيه؟ اضغط وخذ بديلها بنفس الجو بتوفير 250–670 سعرة وبروتين أعلى.</p>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="openSmartSwapModal()">افتح مبدّل الوجبات</button>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;border-color:rgba(250,204,21,0.38);">
+          <strong style="font-size:1rem;color:var(--gold);">تحدّيات الأصدقاء ولوحة الصدارة</strong>
+          <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">نافس أصدقاءك في تحدّي الماء اليومي، الخطوات، أو سلسلة الالتزام — لوحة صدارة حية ومباشرة عبر Cloudflare.</p>
+          <button type="button" class="btn btn-gold btn-sm" style="margin-top:auto;" onclick="openChallengesModal('water')">افتح لوحة الصدارة</button>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:1rem;color:var(--primary-bright);">وضع الصيام / رمضان (16/8)</strong>
+          <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">مؤقّت صيام حي يحسب ساعاتك المتبقية تلقائياً ويعرض شريطاً واضحاً أعلى يومك حتى موعد الإفطار.</p>
+          <button type="button" class="btn btn-surface btn-sm" style="margin-top:auto;" onclick="toggleFastingMode()">تشغيل / إنهاء الصيام</button>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:1rem;color:var(--primary-bright);">إرشادات الصحة والترطيب اليومي</strong>
+          <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">35 مل ماء لكل كجم من وزنك • 7–8 ساعات نوم • 8,000+ خطوة يومياً • 1.8–2.2 جم بروتين/كجم لبناء وحفظ العضل.</p>
+          <button type="button" class="btn btn-surface btn-sm" style="margin-top:auto;" onclick="switchTab('tracker')">افتح صفحة المتابعة</button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Floating AI Quick Launch (Desktop) -->
@@ -4072,6 +4248,10 @@
     <button class="mob-btn" data-tab="tracker" onclick="switchTab('tracker')">
       <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
       المتابعة
+    </button>
+    <button class="mob-btn" data-tab="wellness" onclick="switchTab('wellness')">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>الصحة</span>
     </button>
   </nav>
 
@@ -11581,6 +11761,442 @@
     // Keep Pro gate attached after v10.0 restaurant modal upgrade
     const _rawOpenRestV10 = openRestaurantsModal;
     openRestaurantsModal = function() { return requirePro("دليل المطاعم السعودية", _rawOpenRestV10); };
+  
+    /* ============================================================
+       v11.0: SIGNATURE WELLNESS STUDIO
+       1) Saudi Feast & Majlis Calculator + Recovery Plan
+       2) Smart Meal Swapper (Same Vibe, Fewer Calories)
+       3) Sleep Cycle Calculator & Caffeine Half-Life Radar
+       4) Live Smart Health Alarm Clock (Web Audio Chime!)
+       5) Fasting / Ramadan Live Timer Mode
+       6) Community Challenges & Live KV Leaderboard
+       ============================================================ */
+    const SAUDI_FEASTS = [
+      { id: "kabsa_m", name: "كبسة لحم (بالملعقة)", unit: "ملعقة كبيرة", cal: 68, prot: 4, carbs: 7.5, fat: 2.6, def: 10 },
+      { id: "kabsa_c", name: "كبسة دجاج (بالملعقة)", unit: "ملعقة كبيرة", cal: 56, prot: 4.2, carbs: 7.2, fat: 1.4, def: 10 },
+      { id: "mandi",   name: "مندي دجاج (بالملعقة)", unit: "ملعقة كبيرة", cal: 60, prot: 4.0, carbs: 7.0, fat: 1.9, def: 10 },
+      { id: "bukhari", name: "رز بخاري (بالملعقة)", unit: "ملعقة كبيرة", cal: 62, prot: 2.0, carbs: 8.5, fat: 2.2, def: 8 },
+      { id: "jareesh", name: "جريش (بالملعقة)", unit: "ملعقة كبيرة", cal: 46, prot: 2.2, carbs: 6.2, fat: 1.4, def: 8 },
+      { id: "qursan",  name: "قرصان بالخضار", unit: "ملعقة كبيرة", cal: 38, prot: 1.9, carbs: 5.5, fat: 1.0, def: 8 },
+      { id: "harees",  name: "هريس باللحم", unit: "ملعقة كبيرة", cal: 52, prot: 3.1, carbs: 6.0, fat: 1.7, def: 8 },
+      { id: "sambusa", name: "سمبوسة مقلية", unit: "حبة", cal: 135, prot: 4.5, carbs: 14, fat: 7, def: 3 },
+      { id: "samb_air",name: "سمبوسة بالقلاية الهوائية", unit: "حبة", cal: 78, prot: 4.5, carbs: 12, fat: 1.6, def: 3 },
+      { id: "luqaimat",name: "لقيمات بالدبس", unit: "حبة", cal: 55, prot: 0.7, carbs: 9.5, fat: 1.7, def: 5 },
+      { id: "dates",   name: "تمر مع قهوة سعودية", unit: "حبة تمر", cal: 24, prot: 0.2, carbs: 6.2, fat: 0.1, def: 5 },
+      { id: "kunafa",  name: "كنافة بالقشطة", unit: "قطعة صغيرة", cal: 290, prot: 5, carbs: 36, fat: 14, def: 1 }
+    ];
+    let feastSelectedId = "kabsa_m";
+    let feastQty = 10;
+
+    function openFeastModal() {
+      renderFeastModal();
+    }
+    function renderFeastModal() {
+      const f = SAUDI_FEASTS.find(x => x.id === feastSelectedId) || SAUDI_FEASTS[0];
+      const cal = Math.round(f.cal * feastQty);
+      const prot = Math.round(f.prot * feastQty);
+      const carbs = Math.round(f.carbs * feastQty);
+      const fat = Math.round(f.fat * feastQty);
+      const remAfter = Math.round(state.profile.targetCal - getTodayTotals().cal - cal);
+      const walkMin = Math.max(10, Math.round(cal / 4.8));
+      const recoveryTip = remAfter >= 0
+        ? `ممتاز — لا يزال متبقياً لك ${fmtNum(remAfter)} سعرة اليوم، ركّز على بروتين خفيف وسلطة بالوجبة الجاية.`
+        : `تجاوزت هدفك بـ ${fmtNum(Math.abs(remAfter))} سعرة: لا تحرم نفسك! امشِ ${Math.min(75, Math.round(Math.abs(remAfter) / 4.8))} دقيقة خفيف وخفّف النشويات في وجبتك القادمة واشرب ماء زيادة.`;
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7Z"/><path d="M4 13h16"/><path d="M6 17h12a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4Z"/></svg><span>دليل العزايم والولائم السعودية</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">احسب صحنك بالملاعق أو الحبات وخذ خطة تعويض ذكية بدون ما تحرم نفسك.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <select class="select mb-2" onchange="feastSelectedId=this.value;feastQty=SAUDI_FEASTS.find(x=>x.id===this.value).def;renderFeastModal()">
+          ${SAUDI_FEASTS.map(x => `<option value="${x.id}" ${x.id === feastSelectedId ? "selected" : ""}>${escapeHtml(x.name)} (${x.cal} سعرة / ${x.unit})</option>`).join("")}
+        </select>
+        <div class="card card-tight mb-2">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.86rem;">الكمية: <span class="text-primary tabular">${feastQty} ${f.unit}</span></strong>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="feastQty=Math.max(1,feastQty-1);renderFeastModal()">−</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="feastQty=Math.min(40,feastQty+1);renderFeastModal()">+</button>
+            </div>
+          </div>
+          <input type="range" min="1" max="30" value="${Math.min(30, feastQty)}" style="width:100%;accent-color:var(--primary);" oninput="feastQty=Number(this.value);renderFeastModal()" />
+        </div>
+        <div class="scan-macro-grid tabular" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px;">
+          <div class="scan-macro-box"><strong class="text-primary">${cal}</strong><span>سعرة</span></div>
+          <div class="scan-macro-box"><strong>${prot}g</strong><span>بروتين</span></div>
+          <div class="scan-macro-box"><strong>${carbs}g</strong><span>كارب</span></div>
+          <div class="scan-macro-box"><strong>${fat}g</strong><span>دهون</span></div>
+        </div>
+        <div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.38);font-size:0.82rem;line-height:1.65;">
+          <strong>خطة التعويض الذكية (مشي ≈ ${walkMin} دقيقة):</strong><br/>
+          <span class="muted">${recoveryTip}</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="logFeastItem()">+ سجّل هذا الصحن في يومي (${cal} سعرة)</button>
+      `);
+    }
+    function logFeastItem() {
+      const f = SAUDI_FEASTS.find(x => x.id === feastSelectedId) || SAUDI_FEASTS[0];
+      getDayLog().meals.push({
+        id: "feast_" + Date.now(), name: `${f.name.replace(/\(.*\)/, "").trim()} (${feastQty} ${f.unit})`,
+        type: "غداء", cal: Math.round(f.cal * feastQty), prot: Math.round(f.prot * feastQty),
+        carbs: Math.round(f.carbs * feastQty), fat: Math.round(f.fat * feastQty)
+      });
+      saveState(); if (activeTab === "dashboard") renderDashboard();
+      closeModal(); showToast("تم تسجيل وجبة العزيمة وحساب خطة التوازن");
+    }
+
+    // --- 2) SMART MEAL SWAPPER ---
+    const SMART_SWAPS = [
+      { crave: "شاورما عربي دبل بالمايونيز", oldCal: 780, oldProt: 32, altName: "شاورما صاج دجاج بدون مايونيز + ثوم خفيف", newCal: 370, newProt: 34, fat: 10, carbs: 36, note: "توفر 410 سعرة مع بروتين أعلى ونفس النكهة!" },
+      { crave: "بروستد 4 قطع مع بطاطس وثوم", oldCal: 1080, oldProt: 42, altName: "4 قطع فيليه مشوي (البيك) + كول سلو صغيرة", newCal: 410, newProt: 36, fat: 14, carbs: 32, note: "توفر 670 سعرة دفعة واحدة!" },
+      { crave: "برجر دبل بالجبن والصوص", oldCal: 820, oldProt: 36, altName: "برجر دجاج مشوي بخبز بر بدون صوص ثقيل", newCal: 390, newProt: 31, fat: 12, carbs: 38, note: "توفر 430 سعرة ودهون أقل بكثير." },
+      { crave: "باستا ألفريدو بالكريمة", oldCal: 890, oldProt: 26, altName: "مكرونة قمح كامل بصوص طماطم ودجاج مشوي", newCal: 460, newProt: 40, fat: 11, carbs: 50, note: "توفر 430 سعرة وترفع البروتين +14g." },
+      { crave: "آيس كراميل لاتيه كبير", oldCal: 360, oldProt: 7, altName: "آيس لاتيه حليب خالي الدسم + فانيلا بدون سكر", newCal: 110, newProt: 9, fat: 2, carbs: 14, note: "توفر 250 سعرة سكر سائل يومياً!" },
+      { crave: "قطعة كيك شوكولاتة أو دونات", oldCal: 440, oldProt: 5, altName: "زبادي يوناني + كاكاو خام + 3 تمرات", newCal: 195, newProt: 17, fat: 4, carbs: 24, note: "يشبع الحلى ويعطيك بروتين 3× أكثر." },
+      { crave: "كبسة رز كبير جداً مع جلد الدجاج", oldCal: 950, oldProt: 38, altName: "10 ملاعق كبسة + صدر دجاج منزوع الجلد وسلطة", newCal: 520, newProt: 44, fat: 11, carbs: 58, note: "توفر 430 سعرة وتظل شبعاناً بالكامل." },
+      { crave: "3 شرائح بيتزا بيبروني", oldCal: 870, oldProt: 34, altName: "تورتيلا بيتزا رقيقة بالجبن اللايت والدجاج", newCal: 360, newProt: 32, fat: 11, carbs: 33, note: "نفس طعم البيتزا بتوفير 510 سعرة!" }
+    ];
+    function openSmartSwapModal() {
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>مبدّل الوجبات الذكي</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">مشتهي أكلة ثقيلة؟ اخترها ونعطيك بديلها بنفس الجو وسعرات أقل بكثير.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;max-height:430px;overflow:auto;">
+          ${SMART_SWAPS.map((s, i) => `
+            <div class="card card-tight" style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span class="muted" style="font-size:0.78rem;text-decoration:line-through;">${escapeHtml(s.crave)} (${s.oldCal} سعرة)</span>
+                <span class="score-badge">وفّر ${s.oldCal - s.newCal} سعرة</span>
+              </div>
+              <div style="font-weight:900;font-size:0.9rem;color:var(--primary-bright);">البديل: ${escapeHtml(s.altName)}</div>
+              <div class="muted" style="font-size:0.76rem;">${s.newCal} سعرة • ${s.newProt}g بروتين — ${escapeHtml(s.note)}</div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="logSmartSwap(${i})">+ أضف البديل لليوم</button>
+            </div>`).join("")}
+        </div>
+      `);
+    }
+    function logSmartSwap(idx) {
+      const s = SMART_SWAPS[idx]; if (!s) return;
+      getDayLog().meals.push({ id: "swap_" + Date.now(), name: s.altName, type: "عشاء", cal: s.newCal, prot: s.newProt, carbs: s.carbs, fat: s.fat });
+      saveState(); if (activeTab === "dashboard") renderDashboard();
+      closeModal(); showToast(`كفو! وفّرت ${s.oldCal - s.newCal} سعرة وسجّلنا البديل الصحي`);
+    }
+
+    // --- 3) SLEEP CYCLE CALCULATOR & CAFFEINE HALF-LIFE RADAR ---
+    const CAFFEINE_DRINKS = [
+      { id: "arabic", label: "قهوة سعودية (فنجالين)", mg: 65 },
+      { id: "esp",    label: "إسبريسو / لاتيه (شوت)", mg: 75 },
+      { id: "amer",   label: "أمريكانو / V60", mg: 140 },
+      { id: "tea",    label: "شاي أحمر / أخضر", mg: 45 },
+      { id: "energy", label: "مشروب طاقة / بري ورك آوت", mg: 200 }
+    ];
+    function getCaffeineLog() {
+      const log = getDayLog();
+      if (!Array.isArray(log.caffeine)) log.caffeine = [];
+      return log.caffeine;
+    }
+    function calcSleepWakeTimes(wakeHHMM) {
+      const [hh, mm] = String(wakeHHMM || "06:30").split(":").map(Number);
+      const wakeMin = (hh || 6) * 60 + (mm || 30);
+      return [6, 5, 4].map(cycles => {
+        let start = wakeMin - (cycles * 90 + 15);
+        while (start < 0) start += 1440;
+        const h = Math.floor(start / 60), m = start % 60;
+        const ampm = h >= 12 ? "م" : "ص";
+        const h12 = h % 12 || 12;
+        return { cycles, hours: (cycles * 1.5).toFixed(1).replace(".0", ""), label: `${h12}:${String(m).padStart(2, "0")} ${ampm}` };
+      });
+    }
+    function openSleepCaffeineModal() {
+      const log = getDayLog();
+      const wake = localStorage.getItem("liqaty_wake_time") || "06:30";
+      const sleepOpts = calcSleepWakeTimes(wake);
+      const caf = getCaffeineLog();
+      const [wh, wm] = wake.split(":").map(Number);
+      const targetBedMin = (((wh || 6) * 60 + (wm || 30)) - 480 + 1440) % 1440;
+      const bedHourNow = new Date();
+      bedHourNow.setHours(Math.floor(targetBedMin / 60), targetBedMin % 60, 0, 0);
+      if (bedHourNow.getTime() < Date.now()) bedHourNow.setDate(bedHourNow.getDate() + 1);
+      const remMg = caf.reduce((sum, item) => {
+        const hrs = Math.max(0, (bedHourNow.getTime() - item.ts) / 3600000);
+        return sum + item.mg * Math.pow(0.5, hrs / 6);
+      }, 0);
+      const cutoffMin = (targetBedMin - 480 + 1440) % 1440;
+      const ch = Math.floor(cutoffMin / 60), cm = cutoffMin % 60;
+      const cutoffStr = `${ch % 12 || 12}:${String(cm).padStart(2, "0")} ${ch >= 12 ? "م" : "ص"}`;
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>النوم الذكي ورادار الكافيين</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">دورات نوم 90 دقيقة عشان تصحى بنشاط + حساب متبقي الكافيين وقت نومك.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="card card-tight mb-2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:0.86rem;">متى تبي تصحى؟</strong>
+            <input type="time" class="input" style="max-width:130px;padding:6px 10px;" value="${wake}" onchange="localStorage.setItem('liqaty_wake_time',this.value);openSleepCaffeineModal()" />
+          </div>
+          <div class="sleep-grid tabular">
+            ${sleepOpts.map((o, i) => `<div class="sleep-tile" style="${i === 1 ? "border-color:var(--gold);background:rgba(234,179,8,0.12);" : ""}"><strong>${o.label}</strong><span class="muted" style="font-size:0.7rem;">${o.hours} ساعات (${o.cycles} دورات)</span></div>`).join("")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
+            <span class="muted" style="font-size:0.76rem;">نومك المسجّل الليلة: <strong>${log.sleepHours || 0} ساعات</strong></span>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-surface btn-sm" onclick="logSleepHours(6)">6 س</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="logSleepHours(7.5)">7.5 س</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="logSleepHours(8)">8 س</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-tight mb-2" style="border-color:${remMg > 60 ? "rgba(244,63,94,0.45)" : "rgba(52,211,153,0.38)"};">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <strong style="font-size:0.86rem;display:flex;align-items:center;gap:6px;"><svg class="lx-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg><span>رادار الكافيين اليوم</span></strong>
+            <span class="pay-status-pill ${remMg > 60 ? "pay-status-rejected" : "pay-status-approved"}">المتبقي وقت النوم: ${Math.round(remMg)} ملغ</span>
+          </div>
+          <div class="muted" style="font-size:0.76rem;margin-bottom:8px;">آخر موعد مثالي للقهوة: <strong class="text-primary">${cutoffStr}</strong> (نصف عمر الكافيين ~6 ساعات).</div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            ${CAFFEINE_DRINKS.map(d => `<button type="button" class="btn btn-surface btn-sm" onclick="addCaffeineDrink('${d.id}')">+ ${d.label}</button>`).join("")}
+          </div>
+          ${caf.length ? `<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;"><span class="muted">اليوم: ${caf.length} مشروب (${caf.reduce((s,c)=>s+c.mg,0)} ملغ)</span><button type="button" style="background:none;border:none;color:#fb7185;cursor:pointer;font-weight:700;" onclick="getDayLog().caffeine=[];saveState();openSleepCaffeineModal()">مسح</button></div>` : ""}
+        </div>
+      `);
+    }
+    function logSleepHours(h) {
+      getDayLog().sleepHours = h;
+      saveState();
+      showToast(`تم تسجيل ${h} ساعات نوم — نوم هنيء!`);
+      openSleepCaffeineModal();
+    }
+    function addCaffeineDrink(id) {
+      const d = CAFFEINE_DRINKS.find(x => x.id === id); if (!d) return;
+      getCaffeineLog().push({ id: d.id, label: d.label, mg: d.mg, ts: Date.now() });
+      saveState(); showToast(`سجّلنا ${d.label} (${d.mg} ملغ كافيين)`);
+      openSleepCaffeineModal();
+    }
+
+    // --- 4) SMART HEALTH ALARM CLOCK (Web Audio Warm Chime!) ---
+    let smartClockTimer = null;
+    function loadAlarms() {
+      try {
+        const raw = localStorage.getItem("liqaty_smart_alarms");
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return [
+        { id: "al_water", label: "تذكير شرب الماء", time: "13:00", enabled: false },
+        { id: "al_caf",   label: "آخر كوب قهوة اليوم", time: "15:00", enabled: false },
+        { id: "al_gym",   label: "موعد التمرين", time: "18:00", enabled: false },
+        { id: "al_sleep", label: "وقت النوم الذهبي", time: "23:00", enabled: false }
+      ];
+    }
+    function saveAlarms(arr) {
+      try { localStorage.setItem("liqaty_smart_alarms", JSON.stringify(arr)); } catch (_) {}
+      updateAlarmPill();
+    }
+    function updateAlarmPill() {
+      const el = document.getElementById("alarm-active-pill");
+      if (!el) return;
+      const on = loadAlarms().filter(a => a.enabled).length;
+      el.textContent = `المنبّه: ${on} نشط`;
+    }
+    function playWarmAlarmChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.18 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.18 + 0.55);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.18);
+          osc.stop(ctx.currentTime + i * 0.18 + 0.6);
+        });
+      } catch (_) {}
+    }
+    function openSmartAlarmModal() {
+      if (smartClockTimer) { clearInterval(smartClockTimer); smartClockTimer = null; }
+      const alarms = loadAlarms();
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg><span>ساعة التنبيه الصحية الذكية</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">نغمة هادئة للماء والقهوة والتمرين والنوم (تعمل والموقع مفتوح).</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="live-clock-face tabular" id="smart-live-clock">--:--:--</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          ${alarms.map((a, idx) => `
+            <div class="alarm-row">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="checkbox" ${a.enabled ? "checked" : ""} onchange="toggleSmartAlarm(${idx},this.checked)" style="width:18px;height:18px;accent-color:var(--primary);" />
+                <div>
+                  <div style="font-weight:800;font-size:0.86rem;">${escapeHtml(a.label)}</div>
+                  <div class="muted" style="font-size:0.72rem;">يتكرر يومياً</div>
+                </div>
+              </div>
+              <input type="time" class="input" style="max-width:118px;padding:6px 8px;font-size:0.82rem;" value="${a.time}" onchange="updateAlarmTime(${idx},this.value)" />
+            </div>`).join("")}
+        </div>
+        <form onsubmit="addCustomSmartAlarm(event)" class="flex-gap mb-2" style="flex-wrap:wrap;">
+          <input class="input" id="new-al-label" placeholder="اسم التنبيه (مثال: أخذ الكرياتين)" required style="flex:1;min-width:160px;" />
+          <input class="input" type="time" id="new-al-time" value="09:00" style="max-width:118px;" />
+          <button type="submit" class="btn btn-primary btn-sm">+ إضافة</button>
+        </form>
+        <div class="flex-gap" style="justify-content:space-between;flex-wrap:wrap;">
+          <button type="button" class="btn btn-surface btn-sm" onclick="playWarmAlarmChime();showToast('هذا صوت نغمة التنبيه الهادئة')">تجربة النغمة</button>
+          <span class="muted" style="font-size:0.72rem;">ملاحظة: للتنبيه والشاشة مقفلة تماماً استخدم منبّه الجوال الرسمي بجانب الموقع.</span>
+        </div>
+      `);
+      const tick = () => {
+        const el = document.getElementById("smart-live-clock");
+        if (!el) { if (smartClockTimer) { clearInterval(smartClockTimer); smartClockTimer = null; } return; }
+        el.textContent = new Date().toLocaleTimeString("en-GB");
+      };
+      tick();
+      smartClockTimer = setInterval(tick, 1000);
+    }
+    function toggleSmartAlarm(idx, on) {
+      const a = loadAlarms(); if (!a[idx]) return;
+      a[idx].enabled = Boolean(on);
+      saveAlarms(a);
+      if (on && "Notification" in window && Notification.permission === "default") {
+        try { Notification.requestPermission(); } catch (_) {}
+      }
+      showToast(on ? `تم تفعيل منبّه «${a[idx].label}» الساعة ${a[idx].time}` : "تم إيقاف المنبّه");
+    }
+    function updateAlarmTime(idx, t) {
+      const a = loadAlarms(); if (!a[idx]) return;
+      a[idx].time = t; saveAlarms(a); showToast("تم تحديث وقت المنبّه");
+    }
+    function addCustomSmartAlarm(e) {
+      e.preventDefault();
+      const label = (document.getElementById("new-al-label")?.value || "").trim();
+      const time = document.getElementById("new-al-time")?.value || "09:00";
+      if (!label) return;
+      const a = loadAlarms();
+      a.push({ id: "al_" + Date.now(), label, time, enabled: true });
+      saveAlarms(a); openSmartAlarmModal(); showToast("تمت إضافة المنبّه الجديد");
+    }
+    // Background minute checker for active smart alarms
+    let _lastAlarmMinuteFired = "";
+    setInterval(() => {
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      if (hhmm === _lastAlarmMinuteFired) return;
+      const due = loadAlarms().filter(a => a.enabled && a.time === hhmm);
+      if (!due.length) return;
+      _lastAlarmMinuteFired = hhmm;
+      playWarmAlarmChime();
+      for (const d of due) {
+        showToast(`منبّه لياقتي (${hhmm}): ${d.label}`);
+        try { if ("Notification" in window && Notification.permission === "granted") new Notification("لياقـتي", { body: d.label }); } catch (_) {}
+      }
+    }, 15000);
+
+    // --- 5) FASTING / RAMADAN LIVE TIMER ---
+    function toggleFastingMode() {
+      const cur = localStorage.getItem("liqaty_fast_start");
+      if (cur) {
+        const hrs = ((Date.now() - Number(cur)) / 3600000).toFixed(1);
+        localStorage.removeItem("liqaty_fast_start");
+        showToast(`تم إنهاء الصيام — مدة صيامك: ${hrs} ساعة!`);
+      } else {
+        localStorage.setItem("liqaty_fast_start", String(Date.now()));
+        showToast("تم تشغيل مؤقّت الصيام / رمضان — بالتوفيق!");
+      }
+      renderFastingBanner();
+    }
+    function renderFastingBanner() {
+      const b = document.getElementById("fasting-live-banner");
+      const txt = document.getElementById("fasting-live-text");
+      if (!b || !txt) return;
+      const cur = localStorage.getItem("liqaty_fast_start");
+      if (!cur) { b.style.display = "none"; return; }
+      const mins = Math.max(0, Math.floor((Date.now() - Number(cur)) / 60000));
+      const h = Math.floor(mins / 60), m = mins % 60;
+      const rem16 = Math.max(0, 960 - mins);
+      txt.textContent = `وضع الصيام نشط: مضى ${h}س ${m}د • متبقي لهدف 16 ساعة: ${Math.floor(rem16/60)}س ${rem16%60}د`;
+      b.style.display = "flex";
+    }
+    setInterval(renderFastingBanner, 30000);
+
+    // --- 6) COMMUNITY CHALLENGES & LIVE CLOUDFLARE LEADERBOARD ---
+    let activeChallengeType = "water";
+    async function openChallengesModal(type = "water") {
+      activeChallengeType = type;
+      const labels = { water: "تحدّي الماء (أكواب اليوم)", steps: "تحدّي الخطوات اليومية", streak: "تحدّي سلسلة الالتزام (أيام)" };
+      const myScore = type === "water" ? (getDayLog().water || 0) : type === "steps" ? (getDayLog().steps || 0) : calcStreak();
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;"><svg class="lx-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>تحدّيات الأصدقاء ولوحة الصدارة</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">ارفع إنجازك اليوم ونافس المستخدمين مباشرة.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="admin-tab-row">
+          <button type="button" class="pill ${type === "water" ? "active" : ""}" onclick="openChallengesModal('water')">الماء</button>
+          <button type="button" class="pill ${type === "steps" ? "active" : ""}" onclick="openChallengesModal('steps')">الخطوات</button>
+          <button type="button" class="pill ${type === "streak" ? "active" : ""}" onclick="openChallengesModal('streak')">الالتزام</button>
+        </div>
+        <div class="card card-tight mb-2" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.78rem;" class="muted">${labels[type]}</div>
+            <strong class="text-primary tabular" style="font-size:1.15rem;">رصيدك الآن: ${fmtNum(myScore)}</strong>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="submitChallengeScore('${type}',${myScore})">سجّل نتيجتي بالصدارة</button>
+        </div>
+        <div id="challenge-board-box" style="display:flex;flex-direction:column;gap:7px;max-height:280px;overflow:auto;">
+          <div class="muted" style="text-align:center;padding:16px;">جاري تحميل لوحة الصدارة...</div>
+        </div>
+      `);
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/challenges/leaderboard?type=${type}`);
+        const data = await res.json();
+        const box = document.getElementById("challenge-board-box");
+        if (!box) return;
+        const rows = Array.isArray(data.leaders) ? data.leaders : [];
+        box.innerHTML = rows.map((r, i) => `
+          <div class="leader-row ${i === 0 ? "top1" : ""}">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <span class="leader-rank">${i + 1}</span>
+              <strong style="font-size:0.86rem;">${escapeHtml(r.name)}</strong>
+            </div>
+            <strong class="tabular text-primary">${fmtNum(r.score)}</strong>
+          </div>`).join("") || '<div class="muted" style="text-align:center;padding:16px;">كن أول متصدر في هذا التحدّي اليوم!</div>';
+      } catch (_) {}
+    }
+    async function submitChallengeScore(type, score) {
+      const tok = getCloudToken();
+      if (!tok) { closeModal(); openAuthView("login"); return showToast("سجّل الدخول بحسابك للمشاركة في الصدارة", true); }
+      const res = await fetch(`${LIQATY_API_BASE}/api/challenges/checkin`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ type, score })
+      });
+      if (res.ok) { showToast("تم تحديث ترتيبك في لوحة الصدارة"); openChallengesModal(type); }
+      else showToast("تعذر تسجيل النتيجة", true);
+    }
+
+    setTimeout(() => { updateAlarmPill(); renderFastingBanner(); }, 450);
+
+  
+    setInterval(() => { const wc = document.getElementById("wellness-big-clock"); if (wc) wc.textContent = new Date().toLocaleTimeString("en-GB"); }, 1000);
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
 </body>
