@@ -2493,7 +2493,7 @@
     @media (max-width: 820px) { .auth-showcase { display: none !important; } .auth-frame { grid-template-columns: minmax(0, 1fr) !important; } .auth-shell { padding-top: 12px !important; } }
 
     /* ================= v9.4: LIQATY PAY CHECKOUT, QR CODE & OWNER PAYMENTS TAB ================= */
-    .pay-method-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .pay-method-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
     .pay-m-btn {
       padding: 10px 8px; border-radius: 14px; font-family: inherit; font-weight: 800; font-size: 0.8rem;
       background: var(--surface-soft); border: 1.5px solid var(--border); color: var(--text);
@@ -2519,6 +2519,7 @@
     .pay-status-approved { background: rgba(16,185,129,0.22); color: #6ee7b7; }
     .pay-status-rejected { background: rgba(244,63,94,0.2); color: #fda4af; }
     @media (max-width: 560px) { .pay-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* v9.5: RAJHI QR & NO STC PAY */
   </style>
 </head>
 <body>
@@ -9912,7 +9913,6 @@
           <span class="pay-brand" style="display:inline-flex;align-items:center;gap:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg> Pay</span>
           <span class="pay-brand">مدى Mada</span>
           <span class="pay-brand">Visa / MasterCard</span>
-          <span class="pay-brand">STC Pay (كود)</span>
         </div>
         <div id="apple-pay-status-box" class="card card-tight mb-2" style="display:none;margin-top:8px;font-size:0.78rem;line-height:1.65;border-color:rgba(250,204,21,0.45);background:rgba(234,179,8,0.08);"></div>
 
@@ -10588,6 +10588,12 @@
                ${cfg.rajhiIban ? `<div class="pay-info-line"><span dir="ltr" style="font-weight:800;font-size:0.82rem;">${escapeHtml(cfg.rajhiIban)}</span><button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${escapeHtml(cfg.rajhiIban)}','تم نسخ الآيبان ✓')">نسخ IBAN</button></div>` : ""}
                ${cfg.rajhiAccount ? `<div class="pay-info-line"><span class="muted" style="font-size:0.74rem;">رقم الحساب</span><div class="flex-gap"><span dir="ltr" style="font-weight:800;font-size:0.8rem;">${escapeHtml(cfg.rajhiAccount)}</span><button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${escapeHtml(cfg.rajhiAccount)}','تم نسخ رقم الحساب ✓')">نسخ</button></div></div>` : ""}
                ${cfg.rajhiSwift ? `<div class="pay-info-line"><span class="muted" style="font-size:0.74rem;">سويفت SWIFT</span><strong dir="ltr" style="font-size:0.8rem;">${escapeHtml(cfg.rajhiSwift)}</strong></div>` : ""}
+               <div style="text-align:center;margin-top:10px;">
+                 <div class="pay-qr-box" style="padding:8px;">
+                   <img src="./rajhi-qr.png" alt="باركود مصرف الراجحي" style="width:168px;height:168px;display:block;border-radius:8px;" />
+                   <span style="font-size:0.68rem;font-weight:900;">امسح الباركود بتطبيق الراجحي</span>
+                 </div>
+               </div>
              </div>`
           : `<div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);font-size:0.8rem;line-height:1.7;">
                ⏳ بيانات حساب <strong>الراجحي</strong> لم تُضَف بعد — أضف اسم المستفيد والآيبان من <strong>👑 لوحة المالك ← 💳 طلبات الدفع</strong> ليظهر هنا مع زر النسخ!
@@ -10607,7 +10613,7 @@
         <div class="modal-head">
           <div>
             <h2 style="margin:0;font-size:1.25rem;">💳 Liqaty Pay — الدفع المباشر والاشتراك</h2>
-            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">اختر المدة (شهر / شهرين / 3 شهور / سنة) وادفع بـ PayPal أو الراجحي أو STC Pay.</p>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">اختر المدة (شهر / شهرين / 3 شهور / سنة) وادفع بـ مصرف الراجحي أو PayPal.</p>
           </div>
           <button class="icon-btn" onclick="closeModal()">✕</button>
         </div>
@@ -10624,7 +10630,6 @@
         <div class="pay-method-tabs">
           <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')">🏦 الراجحي ✓</button>
           <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')">💙 PayPal ✓</button>
-          <button type="button" class="pay-m-btn ${paySelectedMethod === "stcpay" ? "active" : ""}" onclick="selectPayMethod('stcpay')">💜 STC Pay</button>
         </div>
 
         ${methodBody}
@@ -10694,7 +10699,7 @@
           btn.type = "button";
           btn.className = "btn btn-primary btn-block";
           btn.style.marginTop = "8px";
-          btn.textContent = "💳 ادفع بـ PayPal / الراجحي / STC Pay (مع باركود)";
+          btn.textContent = "💳 ادفع بـ الراجحي / PayPal (مع باركود)";
           btn.onclick = () => openLiqatyPayModal(selectedProPlan || "quarterly");
           ap.parentNode.insertBefore(btn, ap.nextSibling);
         }
@@ -10746,7 +10751,7 @@
           </div>
           <div class="form-grid" style="margin-bottom:7px;">
             <input class="input" id="cfg-pay-paypal" placeholder="رابط PayPal.me (مثال: https://paypal.me/اسمك)" value="${escapeHtml(payCfg.paypalLink || "")}" dir="ltr" />
-            <input class="input" id="cfg-pay-stc" placeholder="رقم STC Pay (مثال: 05XXXXXXXX)" value="${escapeHtml(payCfg.stcPayNumber || "")}" dir="ltr" />
+            <input class="input" id="cfg-pay-stc" type="hidden" value="" />
           </div>
           <div class="form-grid" style="margin-bottom:7px;">
             <input class="input" id="cfg-pay-rname" placeholder="اسم المستفيد (مصرف الراجحي)" value="${escapeHtml(payCfg.rajhiName || "")}" />
@@ -10763,10 +10768,11 @@
           ${list.map(p => `
             <div class="scan-item-row" style="flex-wrap:wrap;gap:8px;">
               <div>
-                <div style="font-weight:800;font-size:0.84rem;">${escapeHtml(p.planLabel || p.plan)} — ${p.amountSar} ر.س (${p.method === "paypal" ? "PayPal" : p.method === "rajhi" ? "الراجحي" : "STC Pay"}) <span class="pay-status-pill pay-status-${p.status}">${p.status === "approved" ? "مفعّل ✓" : p.status === "rejected" ? "مرفوض" : "بانتظار التأكيد"}</span></div>
+                <div style="font-weight:800;font-size:0.84rem;">${escapeHtml(p.planLabel || p.plan)} — ${p.amountSar} ر.س (${p.method === "paypal" ? "PayPal" : "الراجحي"}) <span class="pay-status-pill pay-status-${p.status}">${p.status === "approved" ? "مفعّل ✓" : p.status === "rejected" ? "مرفوض" : "بانتظار التأكيد"}</span></div>
                 <div class="muted" dir="ltr" style="font-size:0.74rem;text-align:right;">${escapeHtml(p.email)}</div>
                 <div class="muted" style="font-size:0.72rem;">المرجع: <code>${escapeHtml(p.reference)}</code> ${p.senderName ? "• " + escapeHtml(p.senderName) : ""}</div>
               </div>
+              ${p.status === "approved" ? `<a class="btn btn-primary btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent("تم تفعيل اشتراكك في Liqaty Pro!")}&body=${encodeURIComponent("مرحباً!\nتم تأكيد حوالتك وتفعيل باقة Liqaty Pro (" + (p.planLabel || p.plan) + ") مباشرة على حسابك: " + p.email + "\nادخل الآن على https://liqaty.pages.dev واستمتع بجميع الميزات!")}">📧 أرسل تأكيد</a>` : ""}
               ${p.status === "pending" ? `
                 <div class="flex-gap">
                   <button type="button" class="btn btn-gold btn-sm" onclick="adminHandlePayment('${escapeHtml(p.id)}','approve')">✓ تفعيل Pro</button>
@@ -10796,7 +10802,7 @@
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
         body: JSON.stringify(body)
       });
-      if (res.ok) { showToast("تم حفظ وتفعيل حسابات PayPal / الراجحي / STC Pay ✓"); await loadLiveSiteConfig(); }
+      if (res.ok) { showToast("تم حفظ وتفعيل حسابات الراجحي / PayPal ✓"); await loadLiveSiteConfig(); }
       else showToast("تعذر حفظ الإعدادات", true);
     }
 
