@@ -2751,6 +2751,21 @@
     }
     .leader-row.top1 .leader-rank { background: linear-gradient(135deg, #facc15, #d97706); color: #0b0f14; }
     @media (max-width: 520px) { .sig-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sleep-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ================= v11.1: NAVBAR COLLISION FIX (ZERO OVERLAP ALL WIDTHS) ================= */
+    .header-inner { max-width: 1360px !important; gap: 12px !important; }
+    .brand { flex-shrink: 0 !important; white-space: nowrap !important; }
+    .brand-text { white-space: nowrap !important; }
+    .desktop-nav { gap: 3px !important; flex-wrap: nowrap !important; min-width: 0; }
+    .nav-btn { padding: 7px 11px !important; font-size: 0.79rem !important; gap: 5px !important; white-space: nowrap !important; flex-shrink: 0 !important; }
+    .nav-btn .pro-tag { font-size: 0.58rem !important; padding: 1px 5px !important; margin-right: 2px !important; }
+    @media (max-width: 1180px) {
+      .brand-sub, .date-badge { display: none !important; }
+      .nav-btn { padding: 6px 9px !important; font-size: 0.76rem !important; }
+    }
+    @media (max-width: 900px) {
+      .desktop-nav { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -3288,7 +3303,7 @@
         </button>
         <button class="nav-btn" data-tab="meals" onclick="switchTab('meals')">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M18 21V3c-2.5 2-4 5.2-4 9h4"/></svg>
-          الوجبات والقوائم
+          الوجبات
         </button>
         <button class="nav-btn" data-tab="gym" onclick="switchTab('gym')">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
@@ -3308,7 +3323,7 @@
         </button>
         <button class="nav-btn" data-tab="wellness" onclick="switchTab('wellness')">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          الصحة والنوم
+          الصحة
         </button>
       </nav>
 
