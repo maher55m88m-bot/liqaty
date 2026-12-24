@@ -3707,6 +3707,137 @@
     @media (max-width: 960px) {
       body .ai-fab { display: none !important; }
     }
+    /* ================= v24.0: MOBILE-FIRST CLARITY, ORDER FIX & INSTANT MEALS ================= */
+    /* FIX BROKEN FLEX ORDER ON #dashboard (v20 left .v13-showcase-stack & .grid-2 at order: 0!) */
+    #dashboard.section.active {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px !important;
+    }
+    #dashboard > .page-head { order: 1 !important; margin-bottom: 0 !important; }
+    #dashboard > .clean-action-bar { order: 2 !important; margin-bottom: 0 !important; }
+    #dashboard > #v20-custom-strip { order: 3 !important; margin-bottom: 0 !important; }
+    #dashboard > .bento-hero { order: 4 !important; margin-bottom: 0 !important; }
+    #dashboard > .grid-2 { order: 5 !important; margin-bottom: 0 !important; }
+    #dashboard > #v24-tools-toggle-wrap { order: 6 !important; }
+    #dashboard > #v19-dash-showcase { order: 7 !important; margin-top: 0 !important; }
+    #dashboard > #v24-ramadan-slot { order: 8 !important; }
+    #dashboard > .daily-quote-bar { order: 9 !important; margin-bottom: 0 !important; }
+    /* Remove the chaotic duplicate 14-tile wall from Today (all tools live in Wellness, More & Expandable 20-tool drawer!) */
+    #dashboard > .v13-showcase-stack { display: none !important; }
+
+    /* Collapse the massive 1,808px 20-tool wall cleanly behind a single sleek button until tapped! */
+    #v19-dash-showcase.v24-collapsed { display: none !important; }
+    .v24-tools-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-radius: 18px;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--surface-solid) 92%, var(--primary) 8%), var(--surface-solid));
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+      color: var(--text); font-size: 0.9rem; font-weight: 800;
+      cursor: pointer; transition: border-color 0.15s ease;
+    }
+    .v24-tools-btn:hover { border-color: var(--primary); }
+
+    /* Smooth 60fps meal cards (skips offscreen painting on iPhone & Android!) */
+    #meals-grid .meal-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 220px;
+    }
+    .v24-load-more-wrap {
+      grid-column: 1 / -1;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 14px 0 6px;
+    }
+
+    /* Clean mobile-first adjustments (360px–960px) */
+    @media (max-width: 960px) {
+      /* ZERO floating support bubble over mobile app cards/pills (always 1 tap inside More & Footer!) */
+      body:not(.v17-public-view) #support-fab { display: none !important; }
+
+      /* Move mobile toast cleanly ABOVE 5-col bottom nav so it NEVER covers the Liqaty logo! */
+      .toast-stack, .toast-wrap, #toast-wrap, #toast {
+        top: auto !important;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        z-index: 120 !important;
+      }
+
+      /* Calm, spacious Dashboard header: keep only 2 crisp primary buttons side-by-side */
+      #dashboard > .page-head { gap: 10px !important; }
+      #dashboard > .page-head .page-title { font-size: 1.38rem !important; margin: 0 !important; }
+      #dashboard > .page-head .page-sub { font-size: 0.8rem !important; margin-top: 2px !important; }
+      #dashboard > .page-head .flex-gap {
+        width: 100%; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important;
+      }
+      #dashboard > .page-head .flex-gap button {
+        width: 100%; justify-content: center;
+      }
+      #dashboard > .page-head .flex-gap button[onclick*="openInstallAppModal"],
+      #dashboard > .page-head .flex-gap button[onclick*="openBadgesModal"],
+      #dashboard > .page-head .flex-gap button[onclick*="switchTab('meals')"] {
+        display: none !important;
+      }
+
+      /* Single sleek scrollable pill strip on Today */
+      #dashboard > .clean-action-bar {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        gap: 7px !important;
+        padding: 4px 0 !important;
+        background: transparent !important;
+        border: none !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #dashboard > .clean-action-bar::-webkit-scrollbar { display: none; }
+      #dashboard > .clean-action-bar .flex-gap { flex-wrap: nowrap !important; gap: 7px !important; }
+      #dashboard > .clean-action-bar .clean-pill-btn { white-space: nowrap !important; flex-shrink: 0 !important; padding: 7px 12px !important; font-size: 0.78rem !important; }
+      #dashboard > .daily-quote-bar { display: none !important; }
+
+      /* Compact Meals header & 1-row quick tools strip so actual meals appear RIGHT on Screen 1! */
+      #meals > .page-head { gap: 10px !important; margin-bottom: 10px !important; }
+      #meals > .page-head .page-title { font-size: 1.32rem !important; }
+      #meals > .page-head .page-sub { font-size: 0.78rem !important; }
+      #meals > .page-head .flex-gap { width: 100%; justify-content: space-between; }
+      #meals .roulette-banner {
+        padding: 10px 12px !important;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+        border-radius: 16px !important;
+      }
+      #meals .roulette-banner > div:first-child { display: none !important; }
+      #meals .roulette-banner > .flex-gap {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        width: 100% !important;
+        gap: 7px !important;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      #meals .roulette-banner > .flex-gap::-webkit-scrollbar { display: none; }
+      #meals .roulette-banner > .flex-gap .btn { white-space: nowrap !important; flex-shrink: 0 !important; padding: 7px 11px !important; font-size: 0.76rem !important; }
+
+      /* Smooth horizontal pill rails on Meals (zero clipping!) */
+      #meals .pill-rail {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      #meals .pill-rail::-webkit-scrollbar { display: none; }
+      #meals .pill-rail .pill { white-space: nowrap !important; flex-shrink: 0 !important; }
+
+      /* Clean compact Calorie Ring spacing on phone */
+      #dashboard .bento-hero { gap: 12px !important; }
+      #dashboard .hero-cal-card { padding: 16px !important; }
+      #dashboard .grid-2 { gap: 12px !important; }
+      .meals-pro-banner { padding: 11px 12px !important; font-size: 0.8rem !important; gap: 8px !important; }
+    }
 
   </style>
 </head>
@@ -4721,7 +4852,7 @@
           <div class="toolbar">
             <div class="search-wrap">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-              <input class="input" id="meal-search" type="search" placeholder="ابحث باسم الوجبة أو مكوّن (مثل: دجاج، شوفان، سلمون)..." oninput="renderMeals()" />
+              <input class="input" id="meal-search" type="search" placeholder="ابحث باسم الوجبة أو مكوّن (مثل: دجاج، شوفان، سلمون)..." oninput="v24DebouncedMeals()" />
             </div>
             <select class="select" id="meal-sort" style="width:auto;min-width:170px;" onchange="renderMeals()">
               <option value="default">الترتيب: الافتراضي</option>
@@ -23851,6 +23982,230 @@ if (typeof window !== "undefined") {
       v232PinAIFab();
     };
     setTimeout(v232PinAIFab, 200);
+    /* ============================================================
+       v24.0: MOBILE-FIRST CLARITY, INSTANT MEALS (24-CARD PAGE)
+              & DASHBOARD ORDER/COLLAPSE CONTROLLER
+       ============================================================ */
+    const V24_MEALS_STEP = 24;
+    let v24MealsLimit = V24_MEALS_STEP;
+    let _v24SearchTimer = null;
+    let _v24ToolsOpen = false;
+    let _v24LastControlsKey = "";
+
+    function v24DebouncedMeals() {
+      clearTimeout(_v24SearchTimer);
+      _v24SearchTimer = setTimeout(() => {
+        v24MealsLimit = V24_MEALS_STEP;
+        renderMeals();
+      }, 110);
+    }
+
+    function v24LoadMoreMeals() {
+      v24MealsLimit += V24_MEALS_STEP;
+      renderMeals();
+    }
+
+    function v24ToggleDashTools() {
+      _v24ToolsOpen = !_v24ToolsOpen;
+      const box = document.getElementById("v19-dash-showcase");
+      const btn = document.getElementById("v24-tools-toggle-btn");
+      if (box) box.classList.toggle("v24-collapsed", !_v24ToolsOpen);
+      if (btn) {
+        btn.innerHTML = `<span>${AL("الأدوات الذكية (20 أداة)", "Smart Tools (20 Tools)")}</span><span>${_v24ToolsOpen ? "▴" : "▾"}</span>`;
+      }
+    }
+
+    function v24SetupDashboardClean() {
+      const dash = document.getElementById("dashboard");
+      const showcase = document.getElementById("v19-dash-showcase");
+      if (dash && showcase && !document.getElementById("v24-tools-toggle-wrap")) {
+        const wrap = document.createElement("div");
+        wrap.id = "v24-tools-toggle-wrap";
+        wrap.innerHTML = `<button type="button" class="v24-tools-btn" id="v24-tools-toggle-btn" onclick="v24ToggleDashTools()"><span>${AL("الأدوات الذكية (20 أداة)", "Smart Tools (20 Tools)")}</span><span>▾</span></button>`;
+        dash.appendChild(wrap);
+        showcase.classList.add("v24-collapsed");
+      }
+      // Re-mount clean Ramadan banner cleanly at bottom of #dashboard (outside hidden .v13-showcase-stack!)
+      const ram = document.getElementById("ramadan-dash-banner");
+      if (dash && ram && !document.getElementById("v24-ramadan-slot")) {
+        const slot = document.createElement("div");
+        slot.id = "v24-ramadan-slot";
+        slot.appendChild(ram);
+        const fastBan = document.getElementById("fasting-live-banner");
+        if (fastBan) slot.prepend(fastBan);
+        dash.appendChild(slot);
+      }
+      // Update button text for language & link #v18-hub-btn to open drawer cleanly!
+      document.querySelectorAll('#dashboard .clean-pill-btn[onclick*="openCmdK"]').forEach(b => {
+        b.textContent = AL("بحث سريع", "Search");
+      });
+      const hb = document.getElementById("v18-hub-btn");
+      if (hb) {
+        hb.onclick = () => {
+          if (!_v24ToolsOpen) v24ToggleDashTools();
+          setTimeout(() => document.getElementById("v24-tools-toggle-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        };
+      }
+      const btn = document.getElementById("v24-tools-toggle-btn");
+      if (btn) btn.innerHTML = `<span>${AL("الأدوات الذكية (20 أداة)", "Smart Tools (20 Tools)")}</span><span>${_v24ToolsOpen ? "▴" : "▾"}</span>`;
+    }
+
+    // Override setMealCat & setMealTag to reset page cleanly!
+    const _origSetCatV24 = setMealCat;
+    setMealCat = function(cat) { v24MealsLimit = V24_MEALS_STEP; _v24LastControlsKey = ""; _origSetCatV24(cat); };
+    const _origSetTagV24 = setMealTag;
+    setMealTag = function(tag) { v24MealsLimit = V24_MEALS_STEP; _v24LastControlsKey = ""; _origSetTagV24(tag); };
+
+    // Fast cached renderMealControls (skips unnecessary rebuilds when opening Meals!)
+    const _origControlsV24 = renderMealControls;
+    renderMealControls = function() {
+      const key = `${currentSiteLang}|${mealFilterCat}|${mealFilterTag}|${state.customMeals.length}|${state.favorites.length}`;
+      if (key === _v24LastControlsKey && document.querySelector("#meals-category-tabs .pill")) return;
+      _v24LastControlsKey = key;
+      _origControlsV24();
+    };
+
+    // ULTRA-FAST PAGINATED renderMeals (renders ONLY 24 cards instead of 200 -> 9× fewer DOM nodes!)
+    renderMeals = function() {
+      const grid = document.getElementById("meals-grid");
+      if (!grid) return;
+      const list = getFilteredMeals();
+
+      // Update Pro counter banner cleanly
+      const browse = document.getElementById("meals-browse-view");
+      let ban = document.getElementById("meals-pro-counter-banner");
+      if (typeof isProUser === "function" && !isProUser() && browse && typeof PRO_LOCKED_MEAL_IDS !== "undefined") {
+        const freeCount = DEFAULT_MEALS.length - PRO_LOCKED_MEAL_IDS.size;
+        const proCount = PRO_LOCKED_MEAL_IDS.size;
+        if (!ban) {
+          ban = document.createElement("div");
+          ban.id = "meals-pro-counter-banner";
+          ban.className = "meals-pro-banner";
+          grid.parentNode.insertBefore(ban, grid);
+        }
+        ban.innerHTML = `
+          <div>
+            <div style="font-weight:900;font-size:0.86rem;">${AL(`متاح لك <span class="text-primary">${freeCount} وجبة مجانية</span> • <span style="color:var(--gold);">${proCount} وجبة Pro</span>`, `<span class="text-primary">${freeCount} Free meals</span> • <span style="color:var(--gold);">${proCount} Pro meals</span>`)}</div>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openProUpgradeModal('${AL("فتح جميع الوجبات الـ 200", "Unlock all 200 meals")}')">${AL("افتح الكل", "Unlock All")}</button>
+        `;
+      } else if (ban) {
+        ban.remove();
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><strong>${AL("لا توجد وجبات مطابقة", "No matching meals")}</strong>${AL("جرّب تغيير البحث أو إزالة أحد الفلاتر.", "Try a different search or filter.")}</div>`;
+        return;
+      }
+
+      const slice = list.slice(0, v24MealsLimit);
+      const isEn = currentSiteLang === "en";
+      const cardsHtml = slice.map(m => {
+        const locked = (typeof isMealLockedForUser === "function") ? isMealLockedForUser(m) : false;
+        const isFav = state.favorites.includes(m.id);
+        const accent = locked ? "#eab308" : (CAT_COLORS[m.type] || "#10b981");
+        const name = (isEn && typeof V15_MEAL_ID_NAMES !== "undefined" && V15_MEAL_ID_NAMES[m.id]) ? V15_MEAL_ID_NAMES[m.id] : m.name;
+        const catTxt = isEn ? ({ "فطور": "Breakfast", "غداء": "Lunch", "عشاء": "Dinner", "سناك": "Snack" }[m.type] || m.type) : m.type;
+        const tagsHtml = (m.tags || []).slice(0, 2).map(t => {
+          let cls = "tag";
+          if (t === "سريع" || t === "منخفض السعرات") cls = "tag tag-sky";
+          else if (t === "تضخيم" || t === "قبل التمرين") cls = "tag tag-gold";
+          else if (t === "نباتي") cls = "tag tag-violet";
+          return `<span class="${cls}">${escapeHtml(t)}</span>`;
+        }).join("");
+
+        return `
+          <article class="meal-card ${locked ? "pro-locked" : ""}" style="--meal-accent:${accent};">
+            <div class="meal-card-top">
+              <div class="flex-gap" style="gap:6px;flex-wrap:wrap;">
+                <span class="meal-cat-badge">${escapeHtml(catTxt)}</span>
+                <span class="muted tabular" style="font-size:0.74rem;">${m.time || 10} ${isEn ? "m" : "د"}</span>
+                ${locked ? '<span class="meal-pro-lock-chip">PRO</span>' : `<span class="beta-pill">${AL("مجاني", "Free")}</span>`}
+              </div>
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="${locked ? "openProUpgradeModal('وجبات Liqaty Pro')" : `toggleFavorite('${escapeHtml(m.id)}')`}" aria-label="${AL("المفضلة", "Favorite")}">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              </button>
+            </div>
+            <div class="meal-title">${escapeHtml(name)}</div>
+            <div class="meal-tags">${tagsHtml}</div>
+            <div class="meal-macros-strip tabular">
+              <div><div class="mm-val text-primary">${m.cal}</div><div class="mm-lbl">${AL("سعرة", "kcal")}</div></div>
+              <div><div class="mm-val">${m.prot}g</div><div class="mm-lbl">${AL("بروتين", "Prot")}</div></div>
+              <div><div class="mm-val">${m.carbs}g</div><div class="mm-lbl">${AL("كارب", "Carb")}</div></div>
+              <div><div class="mm-val">${m.fat}g</div><div class="mm-lbl">${AL("دهون", "Fat")}</div></div>
+            </div>
+            <div class="meal-actions">
+              ${locked
+                ? `<button class="btn btn-gold btn-sm" style="flex:1;" onclick="openProUpgradeModal('${escapeHtml(name)}')">${AL("افتح مع Pro", "Unlock Pro")}</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="logMealById('${escapeHtml(m.id)}', 1)">${AL("+ أضف لليوم", "+ Add")}</button>
+                   <button class="btn btn-surface btn-sm" onclick="openMealDetail('${escapeHtml(m.id)}')">${AL("التفاصيل", "Details")}</button>`}
+            </div>
+          </article>`;
+      }).join("");
+
+      const rem = list.length - slice.length;
+      const moreHtml = rem > 0
+        ? `<div class="v24-load-more-wrap">
+             <button type="button" class="btn btn-surface" style="min-width:220px;" onclick="v24LoadMoreMeals()">${AL(`عرض ${Math.min(V24_MEALS_STEP, rem)} وجبة إضافية (${rem} متبقية)`, `Load ${Math.min(V24_MEALS_STEP, rem)} more (${rem} left)`)}</button>
+             <span class="muted" style="font-size:0.72rem;">${AL(`يُعرض ${slice.length} من ${list.length} لسرعة التصفح على الجوال`, `Showing ${slice.length} of ${list.length} for fast mobile speed`)}</span>
+           </div>`
+        : "";
+      grid.innerHTML = cardsHtml + moreHtml;
+      if (isEn && typeof translateScope === "function") {
+        grid.querySelectorAll(".tag").forEach(el => translateScope(el, "en"));
+      }
+    };
+
+    // Instant mobile-first tab switching: skip lazy renderPlans() & use instant scrollTo(0,0)!
+    const _origSwitchV24 = switchTab;
+    switchTab = function(tabId) {
+      if (activeTab === "ai" && tabId !== "ai") stopSpeaking();
+      activeTab = tabId;
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === tabId));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".mob-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      window.scrollTo(0, 0);
+      closeNavMoreMenu();
+      v201SyncNavActive(tabId);
+      document.body.classList.toggle("v21-on-ai", tabId === "ai");
+      v232PinAIFab();
+
+      if (tabId === "dashboard") { renderDashboard(); v24SetupDashboardClean(); }
+      else if (tabId === "meals") {
+        renderMealControls();
+        if (activeMealView === "plans") renderPlans();
+        else renderMeals();
+      } else if (tabId === "gym") { renderGymDays(); renderGymExercises(); }
+      else if (tabId === "calc") renderCalc();
+      else if (tabId === "ai") renderAIChat();
+      else if (tabId === "tracker") renderTracker();
+    };
+
+    // Ensure v20ApplyStudio never breaks v24 clean order!
+    const _origApplyStudioV24 = v20ApplyStudio;
+    v20ApplyStudio = function() {
+      _origApplyStudioV24();
+      const dash = document.getElementById("dashboard");
+      if (!dash) return;
+      const g2 = dash.querySelector(":scope > .grid-2");
+      if (g2) g2.style.order = "5";
+      const tw = document.getElementById("v24-tools-toggle-wrap");
+      if (tw) tw.style.order = "6";
+      const sh = document.getElementById("v19-dash-showcase");
+      if (sh) sh.style.order = "7";
+      const rs = document.getElementById("v24-ramadan-slot");
+      if (rs) rs.style.order = "8";
+    };
+
+    const _origLangV24 = applySiteLang;
+    applySiteLang = function(lang) {
+      _v24LastControlsKey = "";
+      _origLangV24(lang);
+      v24SetupDashboardClean();
+      if (activeTab === "meals") { renderMealControls(); renderMeals(); }
+    };
+
+    setTimeout(() => { v24SetupDashboardClean(); }, 250);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
