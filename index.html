@@ -2659,6 +2659,9 @@
     }
     .sup-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; animation: pulseDot 1.6s infinite; }
     @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    /* v9.9.1: CLICKABLE BRAND LOGO */
+    .brand[onclick] { cursor: pointer; transition: opacity 0.16s ease, transform 0.16s ease; }
+    .brand[onclick]:hover { opacity: 0.9; transform: translateY(-1px); }
   </style>
 </head>
 <body>
@@ -2683,7 +2686,7 @@
   <div id="landing-view" class="app-view">
     <header class="land-nav">
       <div class="land-nav-inner">
-        <div class="brand">
+        <div class="brand" onclick="showView('landing');window.scrollTo({top:0,behavior:'smooth'})" role="button" tabindex="0" title="القائمة الرئيسية" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('landing');window.scrollTo({top:0,behavior:'smooth'});}">
           <div class="brand-mark" aria-hidden="true">
             <svg class="icon icon-lg" viewBox="0 0 24 24" stroke-width="2.4"><path d="M4 13.5l4.2 4.2L20 6"/></svg>
           </div>
@@ -2987,7 +2990,7 @@
       <div class="auth-frame">
         <div class="auth-showcase">
           <div>
-            <div class="brand" style="margin-bottom:24px;">
+            <div class="brand" style="margin-bottom:24px;" onclick="showView('landing');window.scrollTo({top:0,behavior:'smooth'})" role="button" tabindex="0" title="القائمة الرئيسية" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('landing');window.scrollTo({top:0,behavior:'smooth'});}">
               <div class="brand-mark"><svg class="icon icon-lg" viewBox="0 0 24 24" stroke-width="2.4"><path d="M4 13.5l4.2 4.2L20 6"/></svg></div>
               <div class="brand-text">
                 <span class="brand-name">لياقـتي</span>
@@ -3177,7 +3180,7 @@
   <div id="app-view" class="app-view">
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
+      <div class="brand" onclick="showView('landing');window.scrollTo({top:0,behavior:'smooth'})" role="button" tabindex="0" title="القائمة الرئيسية" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('landing');window.scrollTo({top:0,behavior:'smooth'});}">
         <div class="brand-mark" aria-hidden="true">
           <svg class="icon icon-lg" viewBox="0 0 24 24" stroke-width="2.4">
             <path d="M4 13.5l4.2 4.2L20 6"/>
