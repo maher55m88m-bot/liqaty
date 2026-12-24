@@ -2589,13 +2589,48 @@
       background: rgba(16,185,129,0.12); border: 1px solid rgba(52,211,153,0.35);
     }
     @media (max-width: 600px) { #support-fab { bottom: 76px; left: 12px; height: 40px; padding: 0 11px; font-size: 0.78rem; } }
+
+    /* ================= v9.8: LUXURY MONOCHROME SVG ICONS & RIGHT SUPPORT FAB ================= */
+    .lx-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    #support-fab {
+      left: auto !important;
+      right: 18px !important;
+      bottom: 84px !important;
+      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,46,28,0.92)) !important;
+      color: #6ee7b7 !important;
+      border: 1.5px solid rgba(52,211,153,0.55) !important;
+      backdrop-filter: blur(12px) !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.42), 0 0 0 1px rgba(52,211,153,0.12) !important;
+    }
+    #support-fab:hover {
+      background: linear-gradient(135deg, rgba(16,185,129,0.34), rgba(6,78,59,0.96)) !important;
+      color: #a7f3d0 !important;
+    }
+    .qt-card .qt-ico {
+      width: 36px; height: 36px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      color: var(--primary-bright);
+    }
+    .qt-card.qt-gold .qt-ico {
+      background: color-mix(in srgb, var(--gold) 15%, transparent);
+      border-color: color-mix(in srgb, var(--gold) 36%, transparent);
+      color: var(--gold);
+    }
+    .install-os-btn, .pay-m-btn, .admin-tab-row .pill, .footer-links button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    @media (max-width: 600px) {
+      #support-fab { right: 12px !important; left: auto !important; bottom: 82px !important; }
+    }
   </style>
 </head>
 <body>
   <div id="global-ann-bar" role="banner"></div>
   <div id="maintenance-overlay">
     <div style="max-width:440px;">
-      <div style="font-size:3rem;margin-bottom:10px;">🛠️</div>
+      <div style="font-size:3rem;margin-bottom:10px;"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
       <h1 style="margin:0 0 10px;font-size:1.7rem;">لياقـتي تحت التحديث الآن</h1>
       <p id="maintenance-msg" style="color:#cbd5e1;font-size:0.95rem;line-height:1.7;">نجري تحسينات وتحديثات لحمايتك وتطوير تجربتك — نرجع لك خلال دقائق!</p>
       <button type="button" class="btn btn-surface btn-sm" style="margin-top:16px;" onclick="document.getElementById('maintenance-overlay').style.display='none';openAuthView('login')">دخول المالك</button>
@@ -2836,28 +2871,28 @@
       <section class="land-section" id="land-install">
         <div class="land-sec-head">
           <div class="hero-eyebrow" style="margin-bottom:10px;">بدون متجر • مجاناً في 10 ثوانٍ</div>
-          <h2 class="land-sec-title">📲 كيف تحمّل تطبيق لياقتي على جوالك؟</h2>
+          <h2 class="land-sec-title"><svg class="lx-ico text-primary" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> كيف تحمّل تطبيق لياقتي على جوالك؟</h2>
           <p class="land-lead" style="margin:6px auto 0;max-width:620px;">ثبّته كأيقونة تطبيق رسمية على الشاشة الرئيسية لآيفون أو أندرويد أو الكمبيوتر ويفتح لك فوراً بملء الشاشة.</p>
         </div>
 
         <div class="install-home-grid">
           <div class="card">
             <div class="install-os-tabs">
-              <button type="button" class="install-os-btn active" data-ios="iphone" onclick="switchHomeInstallOs('iphone', this)">📱 iPhone (Safari)</button>
-              <button type="button" class="install-os-btn" data-ios="android" onclick="switchHomeInstallOs('android', this)">🤖 Android (Chrome)</button>
-              <button type="button" class="install-os-btn" data-ios="pc" onclick="switchHomeInstallOs('pc', this)">💻 الكمبيوتر</button>
+              <button type="button" class="install-os-btn active" data-ios="iphone" onclick="switchHomeInstallOs('iphone', this)"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> iPhone (Safari)</button>
+              <button type="button" class="install-os-btn" data-ios="android" onclick="switchHomeInstallOs('android', this)"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Android (Chrome)</button>
+              <button type="button" class="install-os-btn" data-ios="pc" onclick="switchHomeInstallOs('pc', this)"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> الكمبيوتر</button>
             </div>
             <div class="install-step-list" id="home-install-steps"></div>
             <div class="flex-gap" style="margin-top:14px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" id="home-install-voice-btn" onclick="playInstallWalkthrough()">▶ شغّل الشرح الصوتي والخطوات</button>
-              <button type="button" class="btn btn-surface btn-sm" onclick="triggerNativeInstall()">⬇ تثبيت فوري (Android / PC)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="home-install-voice-btn" onclick="playInstallWalkthrough()"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> شغّل الشرح الصوتي والخطوات</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="triggerNativeInstall()"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> تثبيت فوري (Android / PC)</button>
             </div>
           </div>
 
           <div class="install-video-card">
             <video controls preload="metadata" playsinline src="./promo.mp4"></video>
             <div style="padding:12px 14px;">
-              <strong style="font-size:0.9rem;display:block;margin-bottom:3px;">🎬 شاهد عرض لياقتي الكامل بالصوت</strong>
+              <strong style="font-size:0.9rem;display:block;margin-bottom:3px;"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> شاهد عرض لياقتي الكامل بالصوت</strong>
               <div class="muted" style="font-size:0.78rem;line-height:1.55;">مقطع تعريفي بصوت استوديو واضح يشرح لك مميزات الموقع، الوجبات، المدرب الصوتي، وتغيير جدول التمارين.</div>
             </div>
           </div>
@@ -2984,7 +3019,7 @@
             <!-- Step 1: IMMEDIATE Body & Fitness Questionnaire (Weight, Height, Age, Target, Goal, Activity) -->
             <div class="reg-step-pane active" id="rstep-1">
               <div style="text-align:center;margin-bottom:10px;">
-                <div style="font-size:0.9rem;font-weight:900;color:var(--primary-bright);">خلنا نفصّل لك خطتك خلال 20 ثانية ✨</div>
+                <div style="font-size:0.9rem;font-weight:900;color:var(--primary-bright);">خلنا نفصّل لك خطتك خلال 20 ثانية</div>
                 <div class="muted" style="font-size:0.75rem;margin-top:2px;">أدخل بيانات جسمك لنحسب لك السعرات والبروتين والماء تلقائياً</div>
               </div>
               <div class="form-grid">
@@ -3170,7 +3205,7 @@
               المدرب الصوتي AI
             </button>
             <button type="button" class="acc-item" style="color:var(--gold);font-weight:800;" onclick="closeAccountMenu();openProUpgradeModal('باقة Liqaty Pro')">
-              ⭐ باقة Liqaty Pro / كود تفعيل
+              <svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> باقة Liqaty Pro / كود تفعيل
             </button>
             <button type="button" class="acc-item" id="admin-menu-btn" style="display:none;color:var(--gold);font-weight:800;" onclick="closeAccountMenu();openAdminPanelModal()">
               👑 لوحة المالك (Admin)
@@ -3219,18 +3254,18 @@
 
       <!-- v7.0 Smart Tools Launchpad -->
       <div class="dash-install-pill" id="dash-install-strip">
-        <div style="font-size:0.84rem;font-weight:800;">📲 ثبّت <strong>لياقـتي</strong> كتطبيق على جوالك في 10 ثوانٍ (iPhone / Android)</div>
+        <div style="font-size:0.84rem;font-weight:800;"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> ثبّت <strong>لياقـتي</strong> كتطبيق على جوالك في 10 ثوانٍ (iPhone / Android)</div>
         <button type="button" class="btn btn-primary btn-sm" onclick="openInstallAppModal()">طريقة التثبيت</button>
       </div>
       <div class="quick-tools-strip" aria-label="أدوات لياقتي الذكية">
-        <button type="button" class="qt-card qt-gold" onclick="openMealScannerModal()"><span class="qt-ico">📸</span><span>صوّر وجبتك <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openRestaurantsModal()"><span class="qt-ico">🍔</span><span>المطاعم <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openBarcodeScannerModal()"><span class="qt-ico">🏷️</span><span>الباركود <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openFridgeModal()"><span class="qt-ico">🧊</span><span>الثلاجة <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openWeeklyPlannerModal()"><span class="qt-ico">📅</span><span>خطة الأسبوع <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico">🛒</span><span>التسوق <span class="pro-tag">PRO</span></span></button>
-        <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico">🏃</span><span id="qt-steps-lbl">الخطوات</span> <span class="pro-tag">PRO</span></button>
-        <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico">📋</span><span>انسخ أمس <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card qt-gold" onclick="openMealScannerModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span>صوّر وجبتك <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openRestaurantsModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>المطاعم <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openBarcodeScannerModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg></span><span>الباركود <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openFridgeModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="8" y1="6" x2="8" y2="7"/><line x1="8" y1="14" x2="8" y2="17"/></svg></span><span>الثلاجة <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openWeeklyPlannerModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>خطة الأسبوع <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openGroceryListModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span>التسوق <span class="pro-tag">PRO</span></span></button>
+        <button type="button" class="qt-card" onclick="openStepsCardioModal()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span id="qt-steps-lbl">الخطوات</span> <span class="pro-tag">PRO</span></button>
+        <button type="button" class="qt-card" onclick="copyYesterdayMeals()"><span class="qt-ico"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span>انسخ أمس <span class="pro-tag">PRO</span></span></button>
       </div>
 
       <div class="bento-hero">
@@ -3837,7 +3872,7 @@
         </div>
       </div>
       <div id="ai-pro-gate" class="ai-pro-gate">
-        <div style="font-size:3rem;margin-bottom:10px;">🤖🔒</div>
+        <div style="font-size:3rem;margin-bottom:10px;"><svg class="lx-ico" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
         <h2 style="margin:0 0 8px;font-size:1.45rem;">المدرب الصوتي AI ضمن باقة Liqaty Pro</h2>
         <p class="muted" style="max-width:460px;margin:0 auto 14px;font-size:0.9rem;line-height:1.75;">
           تحدث مع مدربك بالصوت البشري الواقعي، صوّر أي وجبة لحساب سعراتها، احصل على وصفات من ثلاجتك وتقريرك الأسبوعي الذكي.
@@ -3987,12 +4022,12 @@
   <footer class="site-footer" aria-label="روابط الموقع الرسمية">
     <div>© 2026 <strong>لياقـتي (Liqaty)</strong> — جميع الحقوق محفوظة • محمي بـ Cloudflare Edge</div>
     <div class="footer-links">
-      <button type="button" onclick="openLiqatyPayModal()">💳 الدفع والاشتراك</button>
-      <button type="button" onclick="openProUpgradeModal('باقة Liqaty Pro')">⭐ باقة Pro</button>
+      <button type="button" onclick="openLiqatyPayModal()"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> الدفع والاشتراك</button>
+      <button type="button" onclick="openProUpgradeModal('باقة Liqaty Pro')"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> باقة Pro</button>
       <button type="button" onclick="openLegalModal('privacy')">سياسة الخصوصية</button>
       <button type="button" onclick="openLegalModal('terms')">شروط الاستخدام</button>
       <button type="button" onclick="openLegalModal('medical')">إخلاء المسؤولية الطبية</button>
-      <button type="button" onclick="openSupportModal()">🎧 الدعم الفني</button>
+      <button type="button" onclick="openSupportModal()"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> الدعم الفني</button>
       <a href="mailto:contact.liqaty@gmail.com" style="color:var(--primary-bright);font-weight:700;text-decoration:none;font-size:0.8rem;" dir="ltr">contact.liqaty@gmail.com</a>
     </div>
   </footer>
@@ -8385,7 +8420,7 @@
             <strong style="font-size:0.9rem;">قائمة الحسابات المسجلة</strong>
             <div class="flex-gap">
               <button type="button" class="btn btn-surface btn-sm" onclick="openAISettingsModal()">⚙ إعدادات AI</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminOverview()">🔄 تحديث</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminOverview()">تحديث</button>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto;">
@@ -9223,7 +9258,7 @@
             <button type="button" class="btn btn-surface btn-sm" style="margin-top:6px;" onclick="openPaymentNotice('الباقة الشهرية — 19 ريال')">اشترك الآن</button>
           </div>
           <div class="price-card featured">
-            <div style="font-weight:800;color:var(--gold);">سنوي 🔥</div>
+            <div style="font-weight:800;color:var(--gold);">سنوي — الأفضل</div>
             <div class="price-amt">49 <span style="font-size:0.82rem;color:var(--muted);">ر.س</span></div>
             <div class="muted" style="font-size:0.74rem;">وفر أكثر من 75%</div>
             <button type="button" class="btn btn-gold btn-sm" style="margin-top:6px;" onclick="openPaymentNotice('الباقة السنوية — 49 ريال')">الأفضل قيمة</button>
@@ -9354,15 +9389,15 @@
       openModal(`
         <div class="modal-head">
           <div>
-            <h2 style="margin:0;font-size:1.25rem;">👑 مركز تحكم المالك — Liqaty Admin</h2>
+            <h2 style="margin:0;font-size:1.25rem;"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> مركز تحكم المالك — Liqaty Admin</h2>
             <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">المستخدمين وPro • أكواد التفعيل • الإعلان العام والصيانة</p>
           </div>
           <button class="icon-btn" onclick="closeModal()">✕</button>
         </div>
         <div class="admin-tab-row">
-          <button type="button" class="pill active" onclick="switchAdminTab('users',this)">👥 المستخدمين وPro</button>
-          <button type="button" class="pill" onclick="switchAdminTab('codes',this)">🎟️ أكواد التفعيل</button>
-          <button type="button" class="pill" onclick="switchAdminTab('config',this)">📢 الإعلان والصيانة</button>
+          <button type="button" class="pill active" onclick="switchAdminTab('users',this)"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> المستخدمين وPro</button>
+          <button type="button" class="pill" onclick="switchAdminTab('codes',this)"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg> أكواد التفعيل</button>
+          <button type="button" class="pill" onclick="switchAdminTab('config',this)"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> الإعلان والصيانة</button>
         </div>
         <div id="admin-panel-body"><div class="muted" style="text-align:center;padding:20px;">جاري التحميل...</div></div>
       `);
@@ -9404,7 +9439,7 @@
             <strong style="font-size:0.88rem;">إدارة الحسابات</strong>
             <div class="flex-gap">
               <button type="button" class="btn btn-surface btn-sm" onclick="exportUsersCsv()">⬇ تصدير CSV</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminTab()">🔄 تحديث</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadAdminTab()">تحديث</button>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto;">
@@ -9800,10 +9835,10 @@
         }
         ban.innerHTML = `
           <div>
-            <div style="font-weight:900;font-size:0.9rem;">🍽️ متاح لك الآن <span class="text-primary">${freeCount} وجبة مجانية (بيتا)</span> • <span style="color:var(--gold);">${proCount} وجبة حصرية في Pro</span></div>
+            <div style="font-weight:900;font-size:0.9rem;">متاح لك الآن <span class="text-primary">${freeCount} وجبة مجانية (بيتا)</span> • <span style="color:var(--gold);">${proCount} وجبة حصرية في Pro</span></div>
             <div class="muted" style="font-size:0.76rem;margin-top:2px;">افتح كامل مكتبة الـ 200 وجبة + التصوير بالذكاء + المدرب الصوتي عبر Apple Pay أو كود التفعيل.</div>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" onclick="openProUpgradeModal('فتح جميع الوجبات الـ 200')">⭐ افتح الكل</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openProUpgradeModal('فتح جميع الوجبات الـ 200')"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> افتح الكل</button>
         `;
       } else if (ban) {
         ban.remove();
@@ -9833,7 +9868,7 @@
                 <span class="meal-cat-badge">${escapeHtml(m.type)}</span>
                 <span class="muted tabular" style="font-size:0.74rem;">${m.time || 10} د</span>
                 ${m.isCustom ? '<span class="tag tag-gold">خاصة</span>' : ''}
-                ${locked ? '<span class="meal-pro-lock-chip">🔒 PRO</span>' : '<span class="beta-pill">مجاني</span>'}
+                ${locked ? '<span class="meal-pro-lock-chip"><svg class="lx-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> PRO</span>' : '<span class="beta-pill">مجاني</span>'}
               </div>
               <button class="fav-btn ${isFav ? 'active' : ''}" onclick="${locked ? "openProUpgradeModal('وجبات Liqaty Pro')" : `toggleFavorite('${escapeHtml(m.id)}')`}" title="المفضلة" aria-label="حفظ في المفضلة">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
@@ -9850,7 +9885,7 @@
             </div>
             <div class="meal-actions">
               ${locked
-                ? `<button class="btn btn-gold btn-sm" style="flex:1;" onclick="openProUpgradeModal('وجبة: ${escapeHtml(m.name)}')">🔒 افتح مع Pro</button>`
+                ? `<button class="btn btn-gold btn-sm" style="flex:1;" onclick="openProUpgradeModal('وجبة: ${escapeHtml(m.name)}')"><svg class="lx-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> افتح مع Pro</button>`
                 : `<button class="btn btn-primary btn-sm" onclick="logMealById('${escapeHtml(m.id)}', 1)">+ أضف لليوم</button>
                    <button class="btn btn-surface btn-sm" onclick="openMealDetail('${escapeHtml(m.id)}')">التفاصيل</button>`}
             </div>
@@ -9921,7 +9956,7 @@
     // --- Upgraded Subscriptions & Apple Pay Checkout Modal ---
     const PLAN_META_V9 = {
       monthly:  { id: "monthly",  label: "شهري",       price: 19, sub: "يتجدد شهرياً / 30 يوم" },
-      yearly:   { id: "yearly",   label: "سنوي 🔥",    price: 49, sub: "وفر 78% — 365 يوم" },
+      yearly:   { id: "yearly",   label: "سنوي — الأفضل",    price: 49, sub: "وفر 78% — 365 يوم" },
       lifetime: { id: "lifetime", label: "مدى الحياة", price: 99, sub: "دفعة واحدة فقط للأبد" }
     };
 
@@ -9980,7 +10015,7 @@
       openModal(`
         <div class="modal-head">
           <div>
-            <h2 style="margin:0;font-size:1.25rem;">⭐ اشتراكات Liqaty Pro</h2>
+            <h2 style="margin:0;font-size:1.25rem;"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> اشتراكات Liqaty Pro</h2>
             <p class="muted" style="margin:4px 0 0;font-size:0.82rem;">${alreadyPro ? "حسابك مفعّل بالكامل ✓" : `ميزة «${escapeHtml(featureName)}» ضمن باقة Pro الرمزية.`}</p>
           </div>
           <button class="icon-btn" onclick="closeModal()">✕</button>
@@ -9999,7 +10034,7 @@
             <div class="muted" style="font-size:0.72rem;">30 يوم</div>
           </div>
           <div class="price-card featured ${selectedProPlan === "yearly" ? "selected" : ""}" data-plan="yearly" onclick="selectProPlan('yearly')">
-            <div style="font-weight:800;color:var(--gold);">سنوي 🔥</div>
+            <div style="font-weight:800;color:var(--gold);">سنوي — الأفضل</div>
             <div class="price-amt">49 <span style="font-size:0.8rem;color:var(--muted);">ر.س</span></div>
             <div class="muted" style="font-size:0.72rem;">وفر 78% • سنة كاملة</div>
           </div>
@@ -10029,7 +10064,7 @@
         </div>`}
 
         <form onsubmit="redeemProCode(event)" class="card card-tight">
-          <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">🎟️ لديك كود تفعيل فوري؟</strong>
+          <strong style="font-size:0.86rem;display:block;margin-bottom:6px;"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg> لديك كود تفعيل فوري؟</strong>
           <div class="flex-gap">
             <input class="input" id="pro-code-input" placeholder="LIQ-XXXX-XXXX-XXXX" dir="ltr" style="text-transform:uppercase;font-weight:700;" />
             <button type="submit" class="btn btn-primary btn-sm">تفعيل</button>
@@ -10624,7 +10659,7 @@
     const PAY_PLANS_V94 = [
       { id: "monthly",   label: "شهر واحد",  sar: 19, sub: "30 يوم" },
       { id: "bimonthly", label: "شهرين",     sar: 35, sub: "60 يوم" },
-      { id: "quarterly", label: "3 شهور 🔥", sar: 49, sub: "90 يوم • الأفضل" },
+      { id: "quarterly", label: "3 شهور — الأفضل", sar: 49, sub: "90 يوم • الأفضل" },
       { id: "yearly",    label: "سنة كاملة", sar: 99, sub: "365 يوم • وفر 57%" }
     ];
     let paySelectedPlan = "quarterly";
@@ -10717,7 +10752,7 @@
       openModal(`
         <div class="modal-head">
           <div>
-            <h2 style="margin:0;font-size:1.25rem;">💳 Liqaty Pay — الدفع المباشر والاشتراك</h2>
+            <h2 style="margin:0;font-size:1.25rem;"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Liqaty Pay — الدفع المباشر والاشتراك</h2>
             <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">اختر المدة (شهر / شهرين / 3 شهور / سنة) وادفع بـ مصرف الراجحي أو PayPal.</p>
           </div>
           <button class="icon-btn" onclick="closeModal()">✕</button>
@@ -10733,8 +10768,8 @@
         </div>
 
         <div class="pay-method-tabs">
-          <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')">🏦 الراجحي ✓</button>
-          <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')">💙 PayPal ✓</button>
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> الراجحي</button>
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> PayPal</button>
         </div>
 
         ${methodBody}
@@ -10752,11 +10787,11 @@
 
         <div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div style="flex:1;min-width:170px;">
-            <strong style="font-size:0.85rem;display:block;margin-bottom:4px;">📱 رابط وباركود صفحة الدفع المباشر</strong>
+            <strong style="font-size:0.85rem;display:block;margin-bottom:4px;"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> رابط وباركود صفحة الدفع المباشر</strong>
             <div class="muted" style="font-size:0.73rem;margin-bottom:8px;">شارك هذا الرابط أو صوّر الباركود ليدخل العميل مباشرة لصفحة الاشتراك:</div>
             <div class="flex-gap" style="flex-wrap:wrap;">
-              <button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${LIQATY_PAY_URL}','تم نسخ رابط الدفع المباشر ✓')">🔗 نسخ الرابط</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="openProUpgradeModal('كود تفعيل Pro')">🎟️ عندي كود تفعيل</button>
+              <button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${LIQATY_PAY_URL}','تم نسخ رابط الدفع المباشر ✓')"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> نسخ الرابط</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openProUpgradeModal('كود تفعيل Pro')"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg> عندي كود تفعيل</button>
             </div>
           </div>
           <div class="pay-qr-box">
@@ -10804,7 +10839,7 @@
           btn.type = "button";
           btn.className = "btn btn-primary btn-block";
           btn.style.marginTop = "8px";
-          btn.textContent = "💳 ادفع بـ الراجحي / PayPal (مع باركود)";
+          btn.textContent = "الدفع عبر الراجحي أو PayPal (مع باركود)";
           btn.onclick = () => openLiqatyPayModal(selectedProPlan || "quarterly");
           ap.parentNode.insertBefore(btn, ap.nextSibling);
         }
@@ -10821,7 +10856,7 @@
         b.id = "admin-tab-payments-btn";
         b.type = "button";
         b.className = "pill";
-        b.textContent = "💳 طلبات الدفع";
+        b.innerHTML = '<svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> طلبات الدفع';
         b.onclick = function() { switchAdminTab("payments", this); };
         row.insertBefore(b, row.children[1] || null);
       }
@@ -10851,7 +10886,7 @@
       box.innerHTML = `
         <form onsubmit="saveOwnerPaymentSettings(event)" class="card card-tight mb-2">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-            <strong style="font-size:0.86rem;">⚙️ حسابات استلام الدفع (تظهر في صفحة Liqaty Pay)</strong>
+            <strong style="font-size:0.86rem;"><svg class="lx-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> حسابات استلام الدفع (تظهر في صفحة Liqaty Pay)</strong>
             <button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${LIQATY_PAY_URL}','تم نسخ رابط الدفع ✓')">🔗 نسخ رابط الدفع</button>
           </div>
           <div class="form-grid" style="margin-bottom:7px;">
@@ -10862,12 +10897,12 @@
             <input class="input" id="cfg-pay-rname" placeholder="اسم المستفيد (مصرف الراجحي)" value="${escapeHtml(payCfg.rajhiName || "")}" />
             <input class="input" id="cfg-pay-riban" placeholder="رقم الآيبان (SA...)" value="${escapeHtml(payCfg.rajhiIban || "")}" dir="ltr" />
           </div>
-          <button type="submit" class="btn btn-primary btn-sm btn-block">💾 حفظ حسابات الدفع وتفعيلها فوراً</button>
+          <button type="submit" class="btn btn-primary btn-sm btn-block">حفظ حسابات الدفع وتفعيلها فوراً</button>
         </form>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <strong style="font-size:0.86rem;">📥 طلبات التحويل الواردة (${list.length})</strong>
-          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">🔄 تحديث</button>
+          <strong style="font-size:0.86rem;"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> طلبات التحويل الواردة (${list.length})</strong>
+          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">تحديث</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:7px;max-height:240px;overflow:auto;">
           ${list.map(p => `
@@ -10877,7 +10912,7 @@
                 <div class="muted" dir="ltr" style="font-size:0.74rem;text-align:right;">${escapeHtml(p.email)}</div>
                 <div class="muted" style="font-size:0.72rem;">المرجع: <code>${escapeHtml(p.reference)}</code> ${p.senderName ? "• " + escapeHtml(p.senderName) : ""}</div>
               </div>
-              ${p.status === "approved" ? `<a class="btn btn-primary btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent("تم تفعيل اشتراكك في Liqaty Pro!")}&body=${encodeURIComponent("مرحباً!\nتم تأكيد حوالتك وتفعيل باقة Liqaty Pro (" + (p.planLabel || p.plan) + ") مباشرة على حسابك: " + p.email + "\nادخل الآن على https://liqaty.pages.dev واستمتع بجميع الميزات!")}">📧 أرسل تأكيد</a>` : ""}
+              ${p.status === "approved" ? `<a class="btn btn-primary btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent("تم تفعيل اشتراكك في Liqaty Pro!")}&body=${encodeURIComponent("مرحباً!\nتم تأكيد حوالتك وتفعيل باقة Liqaty Pro (" + (p.planLabel || p.plan) + ") مباشرة على حسابك: " + p.email + "\nادخل الآن على https://liqaty.pages.dev واستمتع بجميع الميزات!")}"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg> أرسل تأكيد</a>` : ""}
               ${p.status === "pending" ? `
                 <div class="flex-gap">
                   <button type="button" class="btn btn-gold btn-sm" onclick="adminHandlePayment('${escapeHtml(p.id)}','approve')">✓ تفعيل Pro</button>
@@ -11025,14 +11060,14 @@
       openModal(`
         <div class="modal-head">
           <div>
-            <h2 style="margin:0;font-size:1.25rem;">🎧 الدعم الفني — لياقتي</h2>
+            <h2 style="margin:0;font-size:1.25rem;"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> الدعم الفني — لياقتي</h2>
             <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">أرسل مشكلتك أو سؤالك وتابع رد فريق الإدارة مباشرة هنا.</p>
           </div>
           <button class="icon-btn" onclick="closeModal()">✕</button>
         </div>
         <div class="admin-tab-row">
-          <button type="button" class="pill ${supportActiveTab === "new" ? "active" : ""}" onclick="switchSupportTab('new',this)">➕ تذكرة جديدة</button>
-          <button type="button" class="pill ${supportActiveTab === "mine" ? "active" : ""}" onclick="switchSupportTab('mine',this)">📨 تذاكري وردود الدعم</button>
+          <button type="button" class="pill ${supportActiveTab === "new" ? "active" : ""}" onclick="switchSupportTab('new',this)"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> تذكرة جديدة</button>
+          <button type="button" class="pill ${supportActiveTab === "mine" ? "active" : ""}" onclick="switchSupportTab('mine',this)"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> تذاكري وردود الدعم</button>
         </div>
         <div id="support-modal-body"></div>
         <div class="card card-tight" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -11065,11 +11100,11 @@
               <input class="input" type="email" id="sup-email" placeholder="بريدك الإلكتروني" value="${escapeHtml(uEmail)}" dir="ltr" style="text-align:right;" required />
             </div>
             <select class="select" id="sup-cat">
-              <option value="مشكلة تقنية">🔧 مشكلة تقنية</option>
-              <option value="اشتراك أو دفع">💳 اشتراك أو دفع</option>
-              <option value="اقتراح تطوير">💡 اقتراح تطوير</option>
-              <option value="حسابي">👤 مشكلة في حسابي</option>
-              <option value="أخرى">📝 أخرى</option>
+              <option value="مشكلة تقنية">مشكلة تقنية</option>
+              <option value="اشتراك أو دفع">اشتراك أو دفع</option>
+              <option value="اقتراح تطوير">اقتراح تطوير</option>
+              <option value="حسابي">مشكلة في حسابي</option>
+              <option value="أخرى">أخرى</option>
             </select>
             <textarea class="input" id="sup-msg" rows="4" placeholder="اشرح المشكلة أو سؤالك بوضوح..." required minlength="5" style="resize:vertical;"></textarea>
             <button type="submit" class="btn btn-primary btn-block">إرسال تذكرة الدعم ✓</button>
@@ -11138,7 +11173,7 @@
         b.id = "admin-tab-tickets-btn";
         b.type = "button";
         b.className = "pill";
-        b.textContent = "🎧 الدعم";
+        b.innerHTML = '<svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> الدعم';
         b.onclick = function() { switchAdminTab("tickets", this); };
         row.appendChild(b);
       }
@@ -11156,8 +11191,8 @@
       const list = Array.isArray(data.tickets) ? data.tickets : [];
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:0.86rem;">🎧 تذاكر الدعم الفني (${list.length})</strong>
-          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">🔄 تحديث</button>
+          <strong style="font-size:0.86rem;"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> تذاكر الدعم الفني (${list.length})</strong>
+          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">تحديث</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;">
           ${list.map(t => `
@@ -11172,7 +11207,7 @@
               <div class="flex-gap" style="flex-wrap:wrap;">
                 <input class="input" id="trep-${escapeHtml(t.id)}" placeholder="اكتب ردك للعميل..." value="${escapeHtml(t.reply || "")}" style="flex:1;min-width:170px;" />
                 <button type="button" class="btn btn-primary btn-sm" onclick="adminReplyTicket('${escapeHtml(t.id)}')">إرسال الرد</button>
-                <a class="btn btn-surface btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(t.email)}?subject=${encodeURIComponent("رد دعم لياقتي — " + t.id)}">📧 إيميل</a>
+                <a class="btn btn-surface btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(t.email)}?subject=${encodeURIComponent("رد دعم لياقتي — " + t.id)}"><svg class="lx-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg> إيميل</a>
               </div>
             </div>`).join("") || '<div class="muted" style="text-align:center;padding:16px;">لا توجد تذاكر دعم حالياً ✓</div>'}
         </div>`;
@@ -11192,6 +11227,6 @@
     }
 
   </script>
-  <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني">🎧 <span>الدعم</span></button>
+  <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
 </body>
 </html>
