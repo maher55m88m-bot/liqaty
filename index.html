@@ -10535,11 +10535,14 @@
       return (siteLiveConfig && siteLiveConfig.payment) || {};
     }
 
+    function sarToUsd(sar) {
+      return (Math.round((Number(sar) / 3.75) * 2) / 2).toFixed(2).replace(/\.00$/, "");
+    }
     function formatPayPalDirectUrl(base, sar) {
       const clean = String(base || "").trim();
       if (!clean) return "";
       if (/paypal\.me\/[^/]+\/?$/i.test(clean)) {
-        return clean.replace(/\/+$/, "") + "/" + sar + "SAR";
+        return clean.replace(/\/+$/, "") + "/" + sarToUsd(sar) + "USD";
       }
       return clean;
     }
@@ -10571,7 +10574,7 @@
         methodBody = ppUrl
           ? `<div class="card card-tight mb-2" style="border-color:rgba(56,189,248,0.45);">
                <div style="font-weight:900;margin-bottom:6px;color:#7dd3fc;">💙 الدفع عبر PayPal — ${plan.sar} ر.س (${plan.label})</div>
-               <a href="${escapeHtml(ppUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-decoration:none;margin-bottom:8px;">افتح PayPal وادفع ${plan.sar} ر.س ←</a>
+               <a href="${escapeHtml(ppUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-decoration:none;margin-bottom:8px;">افتح PayPal وادفع ${sarToUsd(plan.sar)} USD (≈ ${plan.sar} ر.س) ←</a>
                <div class="muted" style="font-size:0.74rem;">بعد الدفع في PayPal، الصق رقم العملية أو إيميل حساب PayPal بالأسفل واضغط إرسال لتفعيل اشتراكك!</div>
              </div>`
           : `<div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);font-size:0.8rem;line-height:1.7;">
@@ -10620,7 +10623,7 @@
 
         <div class="pay-method-tabs">
           <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')">🏦 الراجحي ✓</button>
-          <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')">💙 PayPal</button>
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')">💙 PayPal ✓</button>
           <button type="button" class="pay-m-btn ${paySelectedMethod === "stcpay" ? "active" : ""}" onclick="selectPayMethod('stcpay')">💜 STC Pay</button>
         </div>
 
