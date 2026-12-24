@@ -3573,6 +3573,19 @@
     @media (max-width: 960px) {
       body.v21-on-ai #support-fab { display: none !important; }
     }
+    /* ================= v22.0: ONE LOCKED SIGNATURE COACH VOICE ================= */
+    .v22-voice-card {
+      width: 100%; padding: 11px 12px; border-radius: 16px;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--primary) 12%, var(--surface-soft)), var(--surface-soft));
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--border));
+      display: flex; flex-direction: column; gap: 7px; text-align: start;
+    }
+    .v22-voice-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .v22-voice-badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 800;
+      background: var(--primary-soft); color: var(--primary-bright);
+      border: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
+    }
 
   </style>
 </head>
@@ -5026,15 +5039,13 @@
                 <button type="button" class="btn btn-surface btn-sm" id="v21-btn-report" style="grid-column:span 2;" onclick="openWeeklyReportModal()">تقرير الأسبوع الذكي</button>
               </div>
 
-              <div class="form-group" style="margin:4px 0 0;text-align:start;">
-                <label class="form-label" style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-voice-select" id="lbl-ai-voice">نبرة صوت المدرب</label>
-                <select class="select" id="ai-voice-select" style="padding:7px 10px;font-size:0.8rem;" onchange="onGeminiVoiceChange(this.value)">
-                  <option value="Puck">Puck — حماسي وودود</option>
-                  <option value="Charon">Charon — عميق وهادئ</option>
-                  <option value="Fenrir">Fenrir — قوي ونشيط</option>
-                  <option value="Kore">Kore — ناعمة وواضحة</option>
-                  <option value="Aoede">Aoede — دافئة وطبيعية</option>
-                </select>
+              <div class="v22-voice-card" id="v22-voice-card">
+                <div class="v22-voice-row">
+                  <strong style="font-size:0.84rem;" id="v22-voice-name">حامد — صوت المدرب الموحّد</strong>
+                  <span class="v22-voice-badge" id="v22-voice-badge">ثابت</span>
+                </div>
+                <div class="muted" style="font-size:0.72rem;line-height:1.45;" id="v22-voice-desc">صوت عربي سعودي عصبي (ar-SA-HamedNeural) مدمج وموحّد لجميع الردود.</div>
+                <button type="button" class="btn btn-surface btn-sm btn-block" id="v22-sample-btn" onclick="playLockedVoiceSample()">اسمع عينة الصوت الآن</button>
               </div>
 
               <div class="form-group" style="margin:2px 0 0;text-align:start;">
@@ -23120,6 +23131,183 @@ if (typeof window !== "undefined") {
       document.body.classList.toggle("v21-on-ai", activeTab === "ai");
       v21SyncCoachLang();
     }, 360);
+
+    /* ============================================================
+       v22.0: SINGLE LOCKED SIGNATURE VOICE (Hamed ar-SA / Orion Aura-2)
+       ============================================================ */
+    let aiTtsProvider = "hamed-neural";
+    let aiLockedVoiceAr = "حامد (ar-SA-HamedNeural)";
+    let aiLockedVoiceEn = "orion (Cloudflare Aura-2)";
+    let aiGroqConfigured = false;
+
+    function v22SyncVoiceCard() {
+      const nm = document.getElementById("v22-voice-name");
+      const bd = document.getElementById("v22-voice-badge");
+      const ds = document.getElementById("v22-voice-desc");
+      const sb = document.getElementById("v22-sample-btn");
+      const vt = document.getElementById("ai-voice-engine-tag");
+      const hint = document.getElementById("v21-best-voice-hint");
+      const isEn = currentSiteLang === "en";
+
+      let titleAr = "حامد — صوت المدرب الموحّد";
+      let titleEn = "Orion — Unified Studio Voice";
+      let badgeAr = "عصبي • ثابت";
+      let badgeEn = "Cloudflare • Locked";
+      let descAr = "صوت سعودي عصبي واضح (ar-SA-HamedNeural) مثبّت لجميع ردود المدرب بدون مفاتيح.";
+      let descEn = "Crisp studio voice (@cf/deepgram/aura-2-en • orion) built natively into Cloudflare AI.";
+      if (hasLiveGeminiCap()) {
+        titleAr = "Puck — صوت Gemini الموحّد";
+        titleEn = "Puck — Unified Gemini Voice";
+        badgeAr = "Gemini • ثابت"; badgeEn = "Gemini • Locked";
+        descAr = "صوت استوديوي عالي الواقعية من Gemini مثبّت لجميع الردود.";
+        descEn = "Gemini studio voice locked for every reply.";
+      } else if (aiGroqConfigured && !isEn) {
+        titleAr = "فهد — الصوت السعودي الموحّد";
+        badgeAr = "سعودي • ثابت";
+        descAr = "صوت لهجة سعودية طبيعية (Groq Orpheus Saudi • fahad) مثبّت لكل الردود.";
+      } else if (aiAzureConfigured) {
+        titleAr = "حامد — Azure السعودي الموحّد";
+        badgeAr = "Azure • ثابت";
+      }
+
+      if (nm) nm.textContent = AL(titleAr, titleEn);
+      if (bd) bd.textContent = AL(badgeAr, badgeEn);
+      if (ds) ds.textContent = AL(descAr, descEn);
+      if (sb) sb.textContent = AL("اسمع عينة الصوت الآن", "Hear Voice Sample");
+      if (vt) vt.textContent = AL(titleAr, titleEn);
+      if (hint) hint.style.display = "none";
+
+      // Update info bar honestly so users know voice IS active now!
+      const infoTxt = document.getElementById("v21-info-txt");
+      if (infoTxt && !hasLiveGeminiCap()) {
+        infoTxt.textContent = AL(
+          "المحادثة + الثلاجة + التقرير + صوت المدرب الموحّد (حامد) مفعّلة الآن • أضف GEMINI_API_KEY فقط لتحليل صور الوجبات أو GROQ_API_KEY لصوت فهد السعودي.",
+          "Chat, Fridge AI, Weekly Report & Unified Voice (Orion/Hamed) are live now • Add GEMINI_API_KEY only for meal photo vision."
+        );
+      }
+    }
+
+    async function playLockedVoiceSample() {
+      stopSpeaking();
+      const lang = currentSiteLang === "en" ? "en" : "ar";
+      const cacheKey = "sample::" + lang;
+      try {
+        setAIOrbState("speaking", AL("يُشغّل عينة الصوت الموحّد...", "Playing voice sample..."));
+        let blob = aiTtsCache.get(cacheKey);
+        if (!blob) {
+          aiAudioAbort = new AbortController();
+          const res = await fetch(`${LIQATY_API_BASE}/api/tts/sample?lang=${lang}`, {
+            method: "GET",
+            signal: aiAudioAbort.signal
+          });
+          aiAudioAbort = null;
+          if (!res.ok) throw new Error("Sample HTTP " + res.status);
+          blob = await res.blob();
+          aiTtsCache.set(cacheKey, blob);
+        }
+        const objUrl = URL.createObjectURL(blob);
+        const audio = new Audio(objUrl);
+        audio.playbackRate = aiSpeechRate;
+        aiAudioEl = audio;
+        audio.onplay = () => setAIOrbState("speaking", AL("يتحدث بصوت حامد الموحّد...", "Speaking (Orion Studio)..."));
+        audio.onended = () => { URL.revokeObjectURL(objUrl); if (aiAudioEl === audio) aiAudioEl = null; if (!aiListening) setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen")); };
+        audio.onerror = () => { URL.revokeObjectURL(objUrl); if (aiAudioEl === audio) aiAudioEl = null; showToast(AL("تعذّر تشغيل العينة حالياً", "Could not play sample right now"), true); };
+        await audio.play();
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        showToast(AL("تعذّر جلب عينة الصوت مؤقتاً — حاول بعد لحظات", "Voice sample temporarily busy — try again soon"), true);
+        setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen"));
+      }
+    }
+
+    // Override probeLiqatyApi to read v7.1.0 locked voice metadata!
+    const _origProbeV22 = probeLiqatyApi;
+    probeLiqatyApi = async function(force = false) {
+      if (!force && aiCloudAvailable === true) return;
+      if (!force && aiCloudAvailable === false && Date.now() - aiCloudLastFailAt < 25000) return;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/health`, { method: "GET", headers: getApiHeaders() });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        aiCloudAvailable = data.status === "ok";
+        aiGeminiConfigured = Boolean(data.geminiConfigured);
+        aiAzureConfigured = Boolean(data.azureTtsConfigured);
+        aiGroqConfigured = Boolean(data.groqConfigured);
+        aiWorkersAiBound = Boolean(data.workersAiBound);
+        if (data.ttsProvider) aiTtsProvider = data.ttsProvider;
+        if (data.lockedVoiceAr) aiLockedVoiceAr = data.lockedVoiceAr;
+        if (data.lockedVoiceEn) aiLockedVoiceEn = data.lockedVoiceEn;
+        if (!aiCloudAvailable) aiCloudLastFailAt = Date.now();
+      } catch (_) {
+        aiCloudAvailable = false;
+        aiCloudLastFailAt = Date.now();
+      }
+      updateAIBadges();
+      v22SyncVoiceCard();
+    };
+
+    // Override speakText so EVERY reply uses the SINGLE CLOUD NEURAL VOICE (Hamed ar-SA / Orion Aura-2 EN) — browser robot voice ONLY if server returns error/429!
+    speakText = async function(text) {
+      const clean = cleanForSpeech(text);
+      if (!clean) return;
+      stopSpeaking();
+      const wantLang = (currentSiteLang === "en" || (!/[\u0600-\u06FF]/.test(clean) && /[a-zA-Z]{3,}/.test(clean))) ? "en" : "ar";
+      const cacheKey = `v22::${wantLang}::${clean}`;
+      try {
+        setAIOrbState("speaking", AL("يجهّز صوت حامد الموحّد...", "Preparing studio voice..."));
+        let blob = aiTtsCache.get(cacheKey);
+        if (!blob) {
+          aiAudioAbort = new AbortController();
+          const res = await fetch(`${LIQATY_API_BASE}/api/tts`, {
+            method: "POST",
+            headers: getApiHeaders(),
+            body: JSON.stringify({ text: clean.slice(0, 680), lang: wantLang }),
+            signal: aiAudioAbort.signal
+          });
+          aiAudioAbort = null;
+          if (!res.ok) throw new Error("TTS HTTP " + res.status);
+          blob = await res.blob();
+          if (aiTtsCache.size > 30) aiTtsCache.delete(aiTtsCache.keys().next().value);
+          aiTtsCache.set(cacheKey, blob);
+        }
+        const objUrl = URL.createObjectURL(blob);
+        const audio = new Audio(objUrl);
+        audio.playbackRate = aiSpeechRate;
+        aiAudioEl = audio;
+        audio.onplay = () => setAIOrbState("speaking", wantLang === "en" ? "Speaking (Orion Studio)..." : "يتحدث بصوت حامد الموحّد...");
+        audio.onended = () => {
+          URL.revokeObjectURL(objUrl);
+          if (aiAudioEl === audio) aiAudioEl = null;
+          if (!aiListening) setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen"));
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          if (aiAudioEl === audio) aiAudioEl = null;
+          fallbackBrowserSpeak(clean);
+        };
+        await audio.play();
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      fallbackBrowserSpeak(clean);
+    };
+
+    // Hook openAISettingsModal Test Voice button -> plays the live unified sample!
+    const _origSyncCoachV22 = v21SyncCoachLang;
+    v21SyncCoachLang = function() {
+      _origSyncCoachV22();
+      v22SyncVoiceCard();
+    };
+    const _origRefreshV22 = refreshWorkerStatusUI;
+    refreshWorkerStatusUI = async function() {
+      await _origRefreshV22();
+      const ws = document.getElementById("set-worker-status");
+      const tp = document.getElementById("set-tts-prov");
+      if (ws && aiCloudAvailable) ws.textContent = AL("متصل ويعمل (v7.1)", "Online (v7.1)");
+      if (tp) tp.textContent = currentSiteLang === "en" ? aiLockedVoiceEn : aiLockedVoiceAr;
+    };
+    setTimeout(() => { v22SyncVoiceCard(); }, 380);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
