@@ -14824,7 +14824,7 @@
         box.innerHTML = `
           <div class="admin-toolbar">
             <div class="admin-filter-pills">
-              ${[["all","الكل","All"],["js_error","JS","JS"],["promise","Promise","Promise"],["api_error","API 5xx","API 5xx"],["network","الشبكة","Network"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.errFilter===k?"active":""}" onclick="_admState.errFilter='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderErrorsListBody()">${AL(ar,en)}</button>`).join("")}
+              ${[["all","الكل","All"],["js_error","JS","JS"],["promise","Promise","Promise"],["api_error","API 5xx","API 5xx"],["network","الشبكة","Network"],["email_error","الإيميل","Email"]].map(([k,ar,en]) => `<button type="button" class="pill ${_admState.errFilter===k?"active":""}" onclick="_admState.errFilter='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_renderErrorsListBody()">${AL(ar,en)}</button>`).join("")}
             </div>
             <div class="flex-gap">
               <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">${AL("تحديث", "Refresh")}</button>
@@ -14900,6 +14900,32 @@
 
     // Run once on boot so labels & A11y match initial lang immediately
     setTimeout(() => { try { _v16SyncA11yAndAI(); } catch (_) {} }, 120);
+
+    /* ============================================================
+       v16.2: SUPPORT EMAIL ALERT DEEP-LINK (?admin=tickets&ticket=...)
+       ============================================================ */
+    (function handleAdminDeepLink() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        if (sp.get("admin") !== "tickets") return;
+        const ticketId = (sp.get("ticket") || "").trim();
+        setTimeout(async () => {
+          if (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) {
+            try { showView("app"); } catch (_) {}
+            await openAdminPanelModal("tickets");
+            if (ticketId && Array.isArray(_admState.cachedTickets)) {
+              const hit = _admState.cachedTickets.find(t => t.id === ticketId);
+              if (hit && typeof openSupportChatView === "function") {
+                openSupportChatView(hit.id, hit.email, true);
+              }
+            }
+          } else {
+            try { openAuthView("login"); } catch (_) {}
+            try { showToast(AL("سجّل الدخول بحساب المالك أو الأدمن لفتح تذكرة الدعم", "Sign in as Owner or Admin to open this support ticket"), false); } catch (_) {}
+          }
+        }, 700);
+      } catch (_) {}
+    })();
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
