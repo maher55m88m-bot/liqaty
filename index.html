@@ -2787,6 +2787,64 @@
       border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px;
     }
     .ram-slot-card.gold-b { border-color: rgba(250,204,21,0.38); }
+
+    /* ================= v12.0: SIMPLIFY, AR/EN & COMMAND PALETTE ================= */
+    .lang-toggle-btn {
+      height: 36px; padding: 0 11px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border-strong);
+      color: var(--primary-bright); font-family: inherit; font-weight: 900; font-size: 0.76rem;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap; flex-shrink: 0;
+    }
+    .lang-toggle-btn:hover { background: color-mix(in srgb, var(--primary) 16%, var(--surface-soft)); }
+    .clean-action-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .clean-pill-btn {
+      height: 36px; padding: 0 13px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-weight: 800; font-size: 0.79rem;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .clean-pill-btn:hover { border-color: var(--primary); color: var(--primary-bright); }
+    .clean-pill-btn.primary-tint {
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface-soft));
+      border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+      color: var(--primary-bright);
+    }
+    #extra-tools-drawer { display: none; margin-top: 16px; }
+    #extra-tools-drawer.open { display: block; animation: fadeIn 0.25s ease; }
+    .daily-quote-bar {
+      font-size: 0.79rem; color: var(--muted); padding: 8px 14px; border-radius: 12px;
+      background: rgba(16,185,129,0.06); border: 1px solid rgba(52,211,153,0.16);
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    #cmdk-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 9500;
+      background: rgba(2, 6, 12, 0.72); backdrop-filter: blur(8px);
+      align-items: flex-start; justify-content: center; padding: 90px 16px 24px;
+    }
+    #cmdk-backdrop.open { display: flex; }
+    .cmdk-box {
+      width: 100%; max-width: 520px; border-radius: 20px;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.55); overflow: hidden;
+    }
+    .cmdk-input {
+      width: 100%; border: none; outline: none; background: transparent;
+      color: var(--text); font-family: inherit; font-size: 0.98rem; font-weight: 700;
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
+    }
+    .cmdk-list { max-height: 320px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .cmdk-item {
+      width: 100%; text-align: start; border: none; background: transparent; color: var(--text);
+      padding: 10px 12px; border-radius: 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+    }
+    .cmdk-item:hover { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary-bright); }
+    html[dir="ltr"] #support-fab { right: 18px !important; left: auto !important; }
+    html[dir="ltr"] .land-sec-title { text-align: start; }
   </style>
 </head>
 <body>
@@ -3349,6 +3407,7 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="lang-toggle-btn" id="app-lang-btn" onclick="toggleSiteLang()">EN</button>
         <div class="date-badge" id="header-date">اليوم</div>
         <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="تبديل المظهر" aria-label="تبديل المظهر">
           <svg class="icon icon-sm theme-icon-sync" id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -3420,7 +3479,22 @@
       </div>
 
       <!-- v7.0 Smart Tools Launchpad -->
-      <div class="dash-install-pill" id="dash-install-strip">
+      <div class="daily-quote-bar">
+        <span id="daily-quote-text">الاستمرارية الهادئة تغلب الحماس المؤقت — خطوة صغيرة اليوم تصنع فرقاً كبيراً.</span>
+      </div>
+      <div class="clean-action-bar">
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="clean-pill-btn primary-tint" onclick="toggleExtraToolsDrawer()" id="toggle-tools-btn">كل الأدوات ورمضان والصحة ▾</button>
+          <button type="button" class="clean-pill-btn" onclick="openCmdK()">بحث سريع (Ctrl+K)</button>
+          <button type="button" class="clean-pill-btn" onclick="openRamadanModal()">رمضان 1448</button>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="clean-pill-btn" onclick="openLiqatyPayModal()">الاشتراك والدفع</button>
+          <button type="button" class="clean-pill-btn" onclick="openInstallAppModal()">تثبيت التطبيق</button>
+        </div>
+      </div>
+      <div id="extra-tools-drawer">
+        <div class="dash-install-pill" id="dash-install-strip">
         <div style="font-size:0.84rem;font-weight:800;"><svg class="lx-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> ثبّت <strong>لياقـتي</strong> كتطبيق على جوالك في 10 ثوانٍ (iPhone / Android)</div>
         <button type="button" class="btn btn-primary btn-sm" onclick="openInstallAppModal()">طريقة التثبيت</button>
       </div>
@@ -3491,6 +3565,8 @@
         </button>
       </div>
 
+      
+      </div>
       <div class="bento-hero">
         <!-- Calorie Ring & Macro Bars -->
         <div class="card hero-cal-card">
@@ -12366,7 +12442,183 @@
     setTimeout(tickRamadanCountdown, 250);
     setInterval(tickRamadanCountdown, 1000);
 
+  
+    /* ============================================================
+       v12.0: SIMPLIFY, AR/EN & COMMAND PALETTE (CTRL+K)
+       ============================================================ */
+    let currentSiteLang = "ar";
+    try { currentSiteLang = localStorage.getItem("liqaty_lang") === "en" ? "en" : "ar"; } catch (_) {}
+
+    const I18N_MAP = {
+      ar: {
+        langBtn: "EN",
+        nav: { dashboard: "اليوم", meals: "الوجبات", gym: "النادي", ai: "المدرب AI", calc: "الأهداف", tracker: "المتابعة", wellness: "الصحة" },
+        support: "الدعم",
+        toolsClosed: "كل الأدوات ورمضان والصحة ▾",
+        toolsOpen: "إخفاء الأدوات الإضافية ▴",
+        searchPh: "ابحث عن أي أداة أو وجبة أو ميزة... (مثال: رمضان، نوم، دفع)",
+        quote: "الاستمرارية الهادئة تغلب الحماس المؤقت — خطوة صغيرة اليوم تصنع فرقاً كبيراً.",
+        landTitle: "رحلتك الصحية بذكاء ووضوح",
+        landSub: "200 وجبة صحية • مدرب AI • جدول تمارين • نوم وكافيين • رمضان 1448",
+        ramBtn: "رمضان 1448",
+        payBtn: "الاشتراك والدفع",
+        instBtn: "تثبيت التطبيق",
+        cmdBtn: "بحث سريع (Ctrl+K)"
+      },
+      en: {
+        langBtn: "عربي",
+        nav: { dashboard: "Today", meals: "Meals", gym: "Gym", ai: "AI Coach", calc: "Goals", tracker: "Tracker", wellness: "Wellness" },
+        support: "Support",
+        toolsClosed: "All Tools, Ramadan & Wellness ▾",
+        toolsOpen: "Hide Extra Tools ▴",
+        searchPh: "Search any tool, meal or feature... (e.g. ramadan, sleep, pay)",
+        quote: "Quiet consistency beats temporary motivation — one small step today changes everything.",
+        landTitle: "Your smart, simple fitness studio",
+        landSub: "200 healthy meals • AI coach • Gym splits • Sleep & caffeine • Ramadan 1448",
+        ramBtn: "Ramadan 1448",
+        payBtn: "Plans & Pay",
+        instBtn: "Install App",
+        cmdBtn: "Quick Search (Ctrl+K)"
+      }
+    };
+
+    const QUOTES_AR = [
+      "الاستمرارية الهادئة تغلب الحماس المؤقت — خطوة صغيرة اليوم تصنع فرقاً كبيراً.",
+      "لا تبحث عن الكمال، ابحث عن الالتزام 80% وستصل أسرع مما تتوقع.",
+      "كل كوب ماء وكل خطوة مشي هي تصويت لصالح صحتك الجديدة.",
+      "نومك الجيد نصف نتائجك في النادي والمطبخ."
+    ];
+    const QUOTES_EN = [
+      "Quiet consistency beats temporary motivation — one small step today changes everything.",
+      "Aim for 80% consistency, not perfection — results follow naturally.",
+      "Every cup of water and walk counts toward your stronger self.",
+      "Great sleep drives half of your gym and nutrition progress."
+    ];
+
+    function applySiteLang(lang) {
+      currentSiteLang = lang === "en" ? "en" : "ar";
+      try { localStorage.setItem("liqaty_lang", currentSiteLang); } catch (_) {}
+      const t = I18N_MAP[currentSiteLang];
+      document.documentElement.lang = currentSiteLang;
+      document.documentElement.dir = currentSiteLang === "en" ? "ltr" : "rtl";
+
+      for (const id of ["app-lang-btn", "land-lang-btn"]) {
+        const b = document.getElementById(id);
+        if (b) b.textContent = t.langBtn;
+      }
+
+      // Translate desktop & mobile nav labels while preserving icons/PRO badges
+      Object.entries(t.nav).forEach(([tab, label]) => {
+        document.querySelectorAll(`.nav-btn[data-tab="${tab}"]`).forEach(btn => {
+          const nodes = [...btn.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+          if (nodes.length) nodes[0].textContent = " " + label + " ";
+        });
+        document.querySelectorAll(`.mob-btn[data-tab="${tab}"] span`).forEach(sp => {
+          sp.textContent = label;
+        });
+      });
+
+      const fabSp = document.querySelector("#support-fab span");
+      if (fabSp) fabSp.textContent = t.support;
+
+      const tgl = document.getElementById("toggle-tools-btn");
+      const drw = document.getElementById("extra-tools-drawer");
+      if (tgl) tgl.textContent = (drw && drw.classList.contains("open")) ? t.toolsOpen : t.toolsClosed;
+
+      const cmdInp = document.getElementById("cmdk-input");
+      if (cmdInp) cmdInp.placeholder = t.searchPh;
+
+      const qEl = document.getElementById("daily-quote-text");
+      if (qEl) {
+        const pool = currentSiteLang === "en" ? QUOTES_EN : QUOTES_AR;
+        qEl.textContent = pool[new Date().getDate() % pool.length];
+      }
+
+      // Translate quick action pills cleanly
+      document.querySelectorAll(".clean-action-bar .clean-pill-btn").forEach(btn => {
+        const oc = btn.getAttribute("onclick") || "";
+        if (oc.includes("openCmdK")) btn.textContent = t.cmdBtn;
+        else if (oc.includes("openRamadanModal")) btn.textContent = t.ramBtn;
+        else if (oc.includes("openLiqatyPayModal")) btn.textContent = t.payBtn;
+        else if (oc.includes("openInstallAppModal")) btn.textContent = t.instBtn;
+      });
+    }
+
+    function toggleSiteLang() {
+      applySiteLang(currentSiteLang === "ar" ? "en" : "ar");
+      showToast(currentSiteLang === "en" ? "Switched to English (LTR)" : "تم التحويل إلى العربية (RTL)");
+    }
+
+    function toggleExtraToolsDrawer() {
+      const drw = document.getElementById("extra-tools-drawer");
+      const btn = document.getElementById("toggle-tools-btn");
+      if (!drw) return;
+      const open = drw.classList.toggle("open");
+      const t = I18N_MAP[currentSiteLang];
+      if (btn) btn.textContent = open ? t.toolsOpen : t.toolsClosed;
+    }
+
+    // --- Spotlight Quick Search / Command Palette (Ctrl+K) ---
+    const CMDK_ITEMS = [
+      { ar: "لوحة اليوم والسعرات", en: "Today & Calories Dashboard", run: () => switchTab("dashboard") },
+      { ar: "الوجبات الصحية (200 وجبة)", en: "Healthy Meals (200)", run: () => switchTab("meals") },
+      { ar: "جدول التمارين والنادي", en: "Gym & Workout Schedule", run: () => switchTab("gym") },
+      { ar: "المدرب الذكي AI (Pro)", en: "AI Voice Coach (Pro)", run: () => switchTab("ai") },
+      { ar: "استوديو الصحة والنوم", en: "Wellness & Sleep Studio", run: () => switchTab("wellness") },
+      { ar: "حالة وجدول رمضان 1448 هـ", en: "Ramadan 1448 Countdown & Plan", run: () => openRamadanModal() },
+      { ar: "دليل العزايم والولائم السعودية", en: "Saudi Feast Calculator", run: () => openFeastModal() },
+      { ar: "النوم الذكي ورادار الكافيين", en: "Sleep Cycles & Caffeine Radar", run: () => openSleepCaffeineModal() },
+      { ar: "ساعة التنبيه الصحية", en: "Smart Health Alarm Clock", run: () => openSmartAlarmModal() },
+      { ar: "مبدّل الوجبات الذكي", en: "Smart Meal Swapper", run: () => openSmartSwapModal() },
+      { ar: "تحدّيات الأصدقاء ولوحة الصدارة", en: "Friends Challenges Leaderboard", run: () => openChallengesModal("water") },
+      { ar: "المطاعم السعودية (Pro)", en: "Saudi Restaurants Guide (Pro)", run: () => openRestaurantsModal() },
+      { ar: "تصوير الوجبة وحساب السعرات (Pro)", en: "Meal Photo Scanner (Pro)", run: () => openMealScannerModal() },
+      { ar: "الاشتراك والدفع (الراجحي / PayPal)", en: "Subscribe & Pay (Al Rajhi / PayPal)", run: () => openLiqatyPayModal() },
+      { ar: "الدعم الفني والدردشة الحية", en: "Live Support Chat", run: () => openSupportModal("new") },
+      { ar: "تثبيت التطبيق على الجوال", en: "Install App (PWA)", run: () => openInstallAppModal() },
+      { ar: "تحويل اللغة (عربي / English)", en: "Switch Language (EN / AR)", run: () => toggleSiteLang() },
+      { ar: "الوضع الداكن / الفاتح", en: "Toggle Dark / Light Theme", run: () => toggleTheme() }
+    ];
+
+    function openCmdK() {
+      const bd = document.getElementById("cmdk-backdrop");
+      const inp = document.getElementById("cmdk-input");
+      if (!bd) return;
+      bd.classList.add("open");
+      if (inp) { inp.value = ""; renderCmdKList(""); setTimeout(() => inp.focus(), 40); }
+    }
+    function closeCmdK() {
+      const bd = document.getElementById("cmdk-backdrop");
+      if (bd) bd.classList.remove("open");
+    }
+    function renderCmdKList(q) {
+      const box = document.getElementById("cmdk-list");
+      if (!box) return;
+      const needle = String(q || "").trim().toLowerCase();
+      const filtered = CMDK_ITEMS.filter(it => !needle || (it.ar + " " + it.en).toLowerCase().includes(needle));
+      box.innerHTML = filtered.map((it, idx) => {
+        const realIdx = CMDK_ITEMS.indexOf(it);
+        return `<button type="button" class="cmdk-item" onclick="closeCmdK();CMDK_ITEMS[${realIdx}].run()"><span>${currentSiteLang === "en" ? it.en : it.ar}</span><span class="muted" style="font-size:0.72rem;">↵</span></button>`;
+      }).join("") || '<div class="muted" style="text-align:center;padding:16px;">لا توجد نتائج مطابقة</div>';
+    }
+    window.addEventListener("keydown", (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        openCmdK();
+      } else if (ev.key === "Escape") {
+        closeCmdK();
+      }
+    });
+
+    setTimeout(() => applySiteLang(currentSiteLang), 350);
+
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
+  <div id="cmdk-backdrop" onclick="if(event.target===this)closeCmdK()">
+    <div class="cmdk-box" role="dialog" aria-label="بحث سريع">
+      <input class="cmdk-input" id="cmdk-input" placeholder="ابحث عن أي أداة أو وجبة أو ميزة... (مثال: رمضان، نوم، الراجحي)" oninput="renderCmdKList(this.value)" />
+      <div class="cmdk-list" id="cmdk-list"></div>
+    </div>
+  </div>
 </body>
 </html>
