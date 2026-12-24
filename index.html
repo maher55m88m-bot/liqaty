@@ -2662,6 +2662,24 @@
     /* v9.9.1: CLICKABLE BRAND LOGO */
     .brand[onclick] { cursor: pointer; transition: opacity 0.16s ease, transform 0.16s ease; }
     .brand[onclick]:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ================= v10.0: FIX RESTAURANTS WRAP & SMART FIT FILTER ================= */
+    #rest-brand-pills, #rest-goal-pills, .modal .pill-rail {
+      flex-wrap: wrap !important;
+      overflow-x: visible !important;
+      gap: 7px !important;
+      padding-bottom: 2px !important;
+    }
+    #rest-brand-pills .pill, #rest-goal-pills .pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+    .rest-rem-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 12px; margin-bottom: 10px;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.3); font-size: 0.8rem;
+    }
   </style>
 </head>
 <body>
@@ -8558,23 +8576,32 @@
     let restBrandFilter = "الكل";
     let restGoalFilter = "all";
 
+    let restSearchQuery = "";
+
     function openRestaurantsModal() {
       restBrandFilter = "الكل";
       restGoalFilter = "all";
+      restSearchQuery = "";
       const brands = ["الكل", ...new Set(SAUDI_RESTAURANTS.map(x => x.brand))];
+      const remCal = Math.max(0, Math.round(state.profile.targetCal - getTodayTotals().cal));
       openModal(`
         <div class="modal-head">
           <div>
-            <h2 style="margin:0;font-size:1.22rem;">🍔 وش أطلب من المطاعم السعودية؟</h2>
-            <p class="muted" style="margin:4px 0 0;font-size:0.84rem;">اختر المطعم وهدفك — أفضل الطلبات بسعراتها وبروتينها التقديرية مع إضافة فورية.</p>
+            <h2 style="margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;"><svg class="lx-ico text-primary" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span>وش أطلب من المطاعم السعودية؟</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.82rem;">كل المطاعم ظاهرة بالكامل (${brands.length - 1} مطعم) — اختر مطعمك أو فلتر حسب سعراتك المتبقية.</p>
           </div>
           <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="rest-rem-bar tabular">
+          <span>المتبقي لك اليوم: <strong class="text-primary">${fmtNum(remCal)} سعرة</strong></span>
+          <input class="input" type="search" id="rest-search-input" placeholder="ابحث عن مطعم أو طلب..." style="max-width:210px;padding:6px 10px;font-size:0.8rem;" oninput="restSearchQuery=this.value;renderRestaurantsList()" />
         </div>
         <div class="pill-rail mb-2" id="rest-brand-pills">
           ${brands.map(b => `<button type="button" class="pill ${b === 'الكل' ? 'active' : ''}" onclick="setRestFilter('brand','${escapeHtml(b)}',this)">${escapeHtml(b)}</button>`).join("")}
         </div>
         <div class="pill-rail mb-2" id="rest-goal-pills">
           <button type="button" class="pill active" onclick="setRestFilter('goal','all',this)">كل الأهداف</button>
+          <button type="button" class="pill" onclick="setRestFilter('goal','fit',this)">يناسب المتبقي لي الآن</button>
           <button type="button" class="pill" onclick="setRestFilter('goal','cut',this)">تنشيف (أقل سعرات)</button>
           <button type="button" class="pill" onclick="setRestFilter('goal','protein',this)">أعلى بروتين</button>
           <button type="button" class="pill" onclick="setRestFilter('goal','bulk',this)">تضخيم</button>
@@ -8596,25 +8623,37 @@
     function renderRestaurantsList() {
       const box = document.getElementById("rest-cards-wrap");
       if (!box) return;
-      let list = SAUDI_RESTAURANTS.filter(x => restBrandFilter === "الكل" || x.brand === restBrandFilter);
-      if (restGoalFilter === "cut") list = list.filter(x => x.cal <= 420).sort((a, b) => a.cal - b.cal);
+      const remCal = Math.max(0, Math.round(state.profile.targetCal - getTodayTotals().cal));
+      const q = (restSearchQuery || "").trim().toLowerCase();
+      let list = SAUDI_RESTAURANTS.filter(x => {
+        if (restBrandFilter !== "الكل" && x.brand !== restBrandFilter) return false;
+        if (q && !(x.brand + " " + x.name + " " + (x.tip || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (restGoalFilter === "fit") list = list.filter(x => x.cal <= Math.max(250, remCal + 40)).sort((a, b) => b.prot - a.prot);
+      else if (restGoalFilter === "cut") list = list.filter(x => x.cal <= 420).sort((a, b) => a.cal - b.cal);
       else if (restGoalFilter === "protein") list = list.slice().sort((a, b) => b.prot - a.prot);
       else if (restGoalFilter === "bulk") list = list.slice().sort((a, b) => b.cal - a.cal);
 
-      box.innerHTML = list.map((item, idx) => {
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><strong>لا توجد طلبات مطابقة</strong>جرّب إزالة البحث أو اختيار مطعم آخر.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map((item) => {
         const origIdx = SAUDI_RESTAURANTS.indexOf(item);
+        const fits = item.cal <= remCal + 40;
         return `
           <div class="rest-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span class="score-badge">${escapeHtml(item.brand)}</span>
-              <span class="text-primary tabular" style="font-weight:900;font-size:0.9rem;">${item.cal} سعرة</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="meal-cat-badge">${escapeHtml(item.brand)}</span>
+              <span class="muted tabular" style="font-size:0.74rem;font-weight:800;color:${fits ? "var(--primary-bright)" : "var(--muted)"};">${item.cal} سعرة • ${item.prot}g بروتين</span>
             </div>
             <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(item.name)}</div>
-            <div class="muted tabular" style="font-size:0.76rem;">بروتين ${item.prot}g • كارب ${item.carbs}g • دهون ${item.fat}g</div>
-            <div style="font-size:0.76rem;color:var(--muted);line-height:1.45;">💡 ${escapeHtml(item.tip)}</div>
-            <button type="button" class="btn btn-primary btn-sm" style="margin-top:4px;" onclick="logRestaurantItem(${origIdx})">+ أضف ليومي</button>
+            <div class="muted" style="font-size:0.74rem;line-height:1.5;">${escapeHtml(item.tip || "")}</div>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="logRestaurantItem(${origIdx})">+ أضف لليوم</button>
           </div>`;
-      }).join("") || `<div class="empty-state">لا توجد نتائج مطابقة لهذا الفلتر.</div>`;
+      }).join("");
     }
 
     function logRestaurantItem(idx) {
@@ -11538,6 +11577,10 @@
         </div>`;
     };
 
+  
+    // Keep Pro gate attached after v10.0 restaurant modal upgrade
+    const _rawOpenRestV10 = openRestaurantsModal;
+    openRestaurantsModal = function() { return requirePro("دليل المطاعم السعودية", _rawOpenRestV10); };
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
 </body>
