@@ -2845,46 +2845,17 @@
           <!-- Register Form -->
           <form id="register-form" class="auth-form-panel" onsubmit="handleRegister(event)" novalidate>
             <div class="reg-steps" aria-label="خطوات إنشاء الحساب">
-              <div class="reg-step-pill active" id="rstep-pill-1">1. الحساب</div>
-              <div class="reg-step-pill" id="rstep-pill-2">2. جسمك</div>
-              <div class="reg-step-pill" id="rstep-pill-3">3. التأكيد</div>
+              <div class="reg-step-pill active" id="rstep-pill-1">1. جسمك وهدفك</div>
+              <div class="reg-step-pill" id="rstep-pill-2">2. بيانات الحساب</div>
+              <div class="reg-step-pill" id="rstep-pill-3">3. التأكيد والباقة</div>
             </div>
 
-            <!-- Step 1: Credentials -->
+            <!-- Step 1: IMMEDIATE Body & Fitness Questionnaire (Weight, Height, Age, Target, Goal, Activity) -->
             <div class="reg-step-pane active" id="rstep-1">
-              <div class="form-group">
-                <label class="form-label" for="reg-name">الاسم الكامل</label>
-                <input class="input" type="text" id="reg-name" required minlength="2" maxlength="40" placeholder="اكتب اسمك هنا" />
+              <div style="text-align:center;margin-bottom:10px;">
+                <div style="font-size:0.9rem;font-weight:900;color:var(--primary-bright);">خلنا نفصّل لك خطتك خلال 20 ثانية ✨</div>
+                <div class="muted" style="font-size:0.75rem;margin-top:2px;">أدخل بيانات جسمك لنحسب لك السعرات والبروتين والماء تلقائياً</div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="reg-email">البريد الإلكتروني</label>
-                <input class="input" type="email" id="reg-email" required placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:right;" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="reg-pass">كلمة المرور</label>
-                <div class="pass-wrap">
-                  <input class="input" type="password" id="reg-pass" required minlength="6" placeholder="6 أحرف فأكثر" oninput="updatePwStrength(this.value)" />
-                  <button type="button" class="pass-eye" onclick="togglePassVis('reg-pass')" aria-label="إظهار كلمة المرور">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                </div>
-                <div class="pw-meter"><div class="pw-meter-fill" id="pw-meter-fill"></div></div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">اختر لون ملفك الشخصي</label>
-                <div class="avatar-swatches" id="avatar-swatches">
-                  <button type="button" class="swatch active" data-grad="linear-gradient(135deg,#34d399,#059669)" style="background:linear-gradient(135deg,#34d399,#059669);" onclick="pickAvatarColor(this)">م</button>
-                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#38bdf8,#0284c7)" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" onclick="pickAvatarColor(this)">ل</button>
-                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#facc15,#ca8a04)" style="background:linear-gradient(135deg,#facc15,#ca8a04);" onclick="pickAvatarColor(this)">ط</button>
-                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#c4b5fd,#7c3aed)" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed);" onclick="pickAvatarColor(this)">ن</button>
-                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#fda4af,#e11d48)" style="background:linear-gradient(135deg,#fda4af,#e11d48);" onclick="pickAvatarColor(this)">س</button>
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary btn-block" onclick="goRegStep(2)">التالي: أسئلة جسمك ←</button>
-            </div>
-
-            <!-- Step 2: Body & Fitness Questionnaire -->
-            <div class="reg-step-pane" id="rstep-2">
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label" for="reg-gender">الجنس</label>
@@ -2932,6 +2903,39 @@
                   <option value="1.9">رياضي عالي النشاط</option>
                 </select>
               </div>
+              <button type="button" class="btn btn-primary btn-block" onclick="goRegStep(2)">التالي: إنشاء حسابك ←</button>
+            </div>
+
+            <!-- Step 2: Account Credentials -->
+            <div class="reg-step-pane" id="rstep-2">
+              <div class="form-group">
+                <label class="form-label" for="reg-name">الاسم الكامل</label>
+                <input class="input" type="text" id="reg-name" required minlength="2" maxlength="40" placeholder="اكتب اسمك هنا" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-email">البريد الإلكتروني</label>
+                <input class="input" type="email" id="reg-email" required placeholder="name@example.com" autocomplete="email" dir="ltr" style="text-align:right;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-pass">كلمة المرور</label>
+                <div class="pass-wrap">
+                  <input class="input" type="password" id="reg-pass" required minlength="6" placeholder="6 أحرف فأكثر" oninput="updatePwStrength(this.value)" />
+                  <button type="button" class="pass-eye" onclick="togglePassVis('reg-pass')" aria-label="إظهار كلمة المرور">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="pw-meter"><div class="pw-meter-fill" id="pw-meter-fill"></div></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">اختر لون ملفك الشخصي</label>
+                <div class="avatar-swatches" id="avatar-swatches">
+                  <button type="button" class="swatch active" data-grad="linear-gradient(135deg,#34d399,#059669)" style="background:linear-gradient(135deg,#34d399,#059669);" onclick="pickAvatarColor(this)">م</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#38bdf8,#0284c7)" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" onclick="pickAvatarColor(this)">ل</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#facc15,#ca8a04)" style="background:linear-gradient(135deg,#facc15,#ca8a04);" onclick="pickAvatarColor(this)">ط</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#c4b5fd,#7c3aed)" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed);" onclick="pickAvatarColor(this)">ن</button>
+                  <button type="button" class="swatch" data-grad="linear-gradient(135deg,#fda4af,#e11d48)" style="background:linear-gradient(135deg,#fda4af,#e11d48);" onclick="pickAvatarColor(this)">س</button>
+                </div>
+              </div>
               <div class="flex-gap">
                 <button type="button" class="btn btn-surface" onclick="goRegStep(1)">رجوع</button>
                 <button type="button" class="btn btn-primary" style="flex:1;" onclick="goRegStep(3)">التالي: تأكيد خطتك ←</button>
@@ -2941,7 +2945,7 @@
             <!-- Step 3: Confirmation Summary + Pay Full (Pro/Apple Pay) OR Skip to Beta -->
             <div class="reg-step-pane" id="rstep-3">
               <div style="text-align:center;margin-bottom:8px;">
-                <div style="font-size:0.86rem;font-weight:900;color:var(--primary-bright);">✓ خطتك جاهزة — أكّد بياناتك</div>
+                <div style="font-size:0.88rem;font-weight:900;color:var(--primary-bright);">✓ خطتك جاهزة — أكّد بياناتك</div>
                 <div class="muted" id="reg-confirm-sub" style="font-size:0.78rem;margin-top:2px;"></div>
               </div>
               <div class="reg-summary-grid tabular" id="reg-confirm-grid"></div>
@@ -2956,7 +2960,7 @@
               <button type="button" class="btn btn-surface btn-block" onclick="completeRegisterChoice('beta')">
                 تخطي واستخدام النسخة المجانية (بيتا)
               </button>
-              <button type="button" style="background:none;border:none;color:var(--muted);font-size:0.78rem;cursor:pointer;display:block;margin:10px auto 0;font-weight:700;" onclick="goRegStep(2)">← تعديل العمر أو الطول أو الوزن</button>
+              <button type="button" style="background:none;border:none;color:var(--muted);font-size:0.78rem;cursor:pointer;display:block;margin:10px auto 0;font-weight:700;" onclick="goRegStep(1)">← تعديل الوزن أو الطول أو العمر</button>
             </div>
 
             <p class="muted" style="text-align:center;font-size:0.84rem;margin-top:14px;">
@@ -10417,6 +10421,62 @@
 
     if ("speechSynthesis" in window) {
       speechSynthesis.onvoiceschanged = () => { _browserVoicesLoaded = true; };
+    }
+
+  
+    /* ============================================================
+       v9.3: BODY-FIRST SIGNUP WIZARD & NETWORK-FIRST AUTO-UPDATE
+       ============================================================ */
+    goRegStep = function(step) {
+      clearAuthError();
+      if (step === 2) {
+        const age = parseInt(document.getElementById("reg-age")?.value, 10);
+        const height = parseFloat(document.getElementById("reg-height")?.value);
+        const weight = parseFloat(document.getElementById("reg-weight")?.value);
+        if (!age || age < 13 || age > 90) return showAuthError("أدخل عمرك الصحيح (13–90 سنة).");
+        if (!height || height < 120 || height > 230) return showAuthError("أدخل طولك الصحيح بالسنتيمتر (120–230).");
+        if (!weight || weight < 30 || weight > 250) return showAuthError("أدخل وزنك الصحيح بالكيلوجرام (30–250).");
+      }
+      if (step === 3) {
+        const name = (document.getElementById("reg-name")?.value || "").trim();
+        const email = (document.getElementById("reg-email")?.value || "").trim().toLowerCase();
+        const pass = document.getElementById("reg-pass")?.value || "";
+        if (name.length < 2) return showAuthError("الرجاء إدخال اسمك الكامل.");
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showAuthError("الرجاء إدخال بريد إلكتروني صحيح.");
+        if (pass.length < 6) return showAuthError("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+
+        const p = readRegProfileDraft();
+        const goalTxt = p.goal < 0 ? "تنشيف / خسارة دهون" : (p.goal > 0 ? "تضخيم وبناء عضل" : "ثبات ولياقة");
+        const subEl = document.getElementById("reg-confirm-sub");
+        if (subEl) subEl.textContent = `${name} • ${p.gender === "male" ? "ذكر" : "أنثى"} • ${p.age} سنة • ${p.height} سم • ${p.weight} كجم → المستهدف: ${p.targetWeight} كجم (${goalTxt})`;
+        const gridEl = document.getElementById("reg-confirm-grid");
+        if (gridEl) {
+          gridEl.innerHTML = `
+            <div class="reg-sum-box"><strong class="text-primary">${fmtNum(p.targetCal)}</strong><span>سعرة يومياً</span></div>
+            <div class="reg-sum-box"><strong>${p.targetProt}g</strong><span>بروتين</span></div>
+            <div class="reg-sum-box"><strong>${p.targetCarb}g</strong><span>كارب</span></div>
+            <div class="reg-sum-box"><strong>${p.targetFat}g</strong><span>دهون صحية</span></div>
+            <div class="reg-sum-box"><strong>${p.waterTarget} أكواب</strong><span>ماء يومياً</span></div>
+            <div class="reg-sum-box"><strong>${fmtNum(p.bmr)}</strong><span>معدل الأيض</span></div>
+          `;
+        }
+      }
+      for (let i = 1; i <= 3; i++) {
+        const pane = document.getElementById("rstep-" + i);
+        const pill = document.getElementById("rstep-pill-" + i);
+        if (pane) pane.classList.toggle("active", i === step);
+        if (pill) {
+          pill.classList.toggle("active", i === step);
+          pill.classList.toggle("done", i < step);
+        }
+      }
+    };
+
+    // Proactively update Service Worker so returning browsers NEVER stay stuck on an old cached page
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        for (const r of regs) r.update().catch(() => {});
+      }).catch(() => {});
     }
 
   </script>
