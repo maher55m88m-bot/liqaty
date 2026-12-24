@@ -10523,7 +10523,7 @@
       { id: "yearly",    label: "سنة كاملة", sar: 99, sub: "365 يوم • وفر 57%" }
     ];
     let paySelectedPlan = "quarterly";
-    let paySelectedMethod = "paypal";
+    let paySelectedMethod = "rajhi";
 
     function copyTextNice(txt, label = "تم النسخ ✓") {
       if (!txt) return;
@@ -10583,6 +10583,8 @@
                <div style="font-weight:900;margin-bottom:6px;color:var(--primary-bright);">🏦 تحويل بنكي — مصرف الراجحي (${plan.sar} ر.س)</div>
                ${cfg.rajhiName ? `<div class="pay-info-line"><span class="muted" style="font-size:0.76rem;">اسم المستفيد</span><strong>${escapeHtml(cfg.rajhiName)}</strong></div>` : ""}
                ${cfg.rajhiIban ? `<div class="pay-info-line"><span dir="ltr" style="font-weight:800;font-size:0.82rem;">${escapeHtml(cfg.rajhiIban)}</span><button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${escapeHtml(cfg.rajhiIban)}','تم نسخ الآيبان ✓')">نسخ IBAN</button></div>` : ""}
+               ${cfg.rajhiAccount ? `<div class="pay-info-line"><span class="muted" style="font-size:0.74rem;">رقم الحساب</span><div class="flex-gap"><span dir="ltr" style="font-weight:800;font-size:0.8rem;">${escapeHtml(cfg.rajhiAccount)}</span><button type="button" class="btn btn-surface btn-sm" onclick="copyTextNice('${escapeHtml(cfg.rajhiAccount)}','تم نسخ رقم الحساب ✓')">نسخ</button></div></div>` : ""}
+               ${cfg.rajhiSwift ? `<div class="pay-info-line"><span class="muted" style="font-size:0.74rem;">سويفت SWIFT</span><strong dir="ltr" style="font-size:0.8rem;">${escapeHtml(cfg.rajhiSwift)}</strong></div>` : ""}
              </div>`
           : `<div class="card card-tight mb-2" style="border-color:rgba(250,204,21,0.4);font-size:0.8rem;line-height:1.7;">
                ⏳ بيانات حساب <strong>الراجحي</strong> لم تُضَف بعد — أضف اسم المستفيد والآيبان من <strong>👑 لوحة المالك ← 💳 طلبات الدفع</strong> ليظهر هنا مع زر النسخ!
@@ -10617,8 +10619,8 @@
         </div>
 
         <div class="pay-method-tabs">
+          <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')">🏦 الراجحي ✓</button>
           <button type="button" class="pay-m-btn ${paySelectedMethod === "paypal" ? "active" : ""}" onclick="selectPayMethod('paypal')">💙 PayPal</button>
-          <button type="button" class="pay-m-btn ${paySelectedMethod === "rajhi" ? "active" : ""}" onclick="selectPayMethod('rajhi')">🏦 الراجحي</button>
           <button type="button" class="pay-m-btn ${paySelectedMethod === "stcpay" ? "active" : ""}" onclick="selectPayMethod('stcpay')">💜 STC Pay</button>
         </div>
 
