@@ -3586,6 +3586,94 @@
       background: var(--primary-soft); color: var(--primary-bright);
       border: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
     }
+    /* ================= v23.0: ULTRA-CALM SINGLE-CARD AI COACH (ZERO CLUTTER) ================= */
+    #ai .v23-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #ai .v23-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #ai .v23-title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    #ai .v23-title-group h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    #ai .v23-voice-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 13%, var(--surface-solid));
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--border));
+      color: var(--primary-bright); font-size: 0.74rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    #ai .v23-voice-pill:hover { border-color: var(--primary); }
+    #ai .v23-voice-pill.speaking {
+      background: color-mix(in srgb, var(--gold) 18%, var(--surface-solid));
+      border-color: var(--gold); color: var(--gold);
+    }
+    #ai .v23-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      height: min(70vh, 620px);
+      min-height: 460px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    #ai .v23-status-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 16px; border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+      font-size: 0.76rem; color: var(--text-secondary);
+    }
+    #ai .v23-messages {
+      flex: 1; overflow-y: auto; padding: 18px 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    #ai .v23-starters {
+      display: flex; gap: 7px; padding: 8px 14px;
+      overflow-x: auto; scrollbar-width: none;
+      border-top: 1px solid var(--border);
+    }
+    #ai .v23-starters::-webkit-scrollbar { display: none; }
+    #ai .v23-composer {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+    }
+    #ai .v23-composer .input { flex: 1; min-width: 0; border-radius: 16px; height: 42px; }
+    #ai .v23-icon-btn {
+      width: 40px; height: 40px; border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft); color: var(--text);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    #ai .v23-icon-btn:hover { border-color: var(--primary); color: var(--primary-bright); }
+    #ai .v23-icon-btn.active {
+      background: color-mix(in srgb, var(--sky) 20%, transparent);
+      border-color: var(--sky); color: var(--sky);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+    @media (max-width: 640px) {
+      #ai .v23-card { height: calc(100dvh - 230px); min-height: 410px; border-radius: 22px; }
+      #ai .v23-title-group h1 { font-size: 1.15rem; }
+      #ai .v23-messages { padding: 14px 12px; }
+    }
+    /* Hide clutter-free legacy side elements cleanly */
+    .v23-setting-group {
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .v23-setting-title { font-size: 0.84rem; font-weight: 800; margin: 0 0 8px; }
 
   </style>
 </head>
@@ -4973,121 +5061,58 @@
 
     <!-- ==================== 6. SPEAKING AI COACH (v4.0) ==================== -->
     <section id="ai" class="section">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title" id="v21-ai-title">مدرب لياقتي الذكي AI</h1>
-          <p class="page-sub" id="v21-ai-sub">مدرب يفهم بيانات يومك، ماكروزك، نومك، كافيينك، وتمارينك — يجاوب بدون تكرار وينفّذ الأوامر مباشرة داخل التطبيق.</p>
-        </div>
-        <div class="flex-gap" style="flex-wrap:wrap;">
-          <span class="ai-mode-badge" id="ai-mode-badge">جاري فحص الوكيل...</span>
-          <button type="button" class="btn btn-surface btn-sm" id="v21-export-btn" onclick="exportAIChat()">تصدير المحادثة</button>
-          <button type="button" class="btn btn-surface btn-sm" id="v21-settings-btn" onclick="openAISettingsModal()">الإعدادات</button>
-          <button type="button" class="btn btn-surface btn-sm" id="v21-clear-btn" onclick="clearAIChat()">محادثة جديدة</button>
-        </div>
-      </div>
-
-      <div id="ai-pro-gate" class="ai-pro-gate">
-        <div style="font-size:3rem;margin-bottom:10px;"><svg class="lx-ico" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h2 style="margin:0 0 8px;font-size:1.45rem;" id="v21-gate-title">المدرب الذكي AI ضمن باقة Liqaty Pro</h2>
-        <p class="muted" style="max-width:460px;margin:0 auto 14px;font-size:0.9rem;line-height:1.75;" id="v21-gate-desc">
-          محادثة ذكية فورية مرتبطة بيومك، تسجيل الماء والوجبات والكافيين بالكلام، وصفات الثلاجة الذكية، وتقريرك الأسبوعي.
-        </p>
-        <div style="max-width:340px;margin:0 auto;">
-          <button type="button" class="btn-apple-pay" onclick="openProUpgradeModal('المدرب الذكي AI')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg>
-            <span id="v21-gate-cta">اشترك في Liqaty Pro الآن</span>
-          </button>
-          <div class="muted" style="font-size:0.74rem;margin-top:8px;" id="v21-gate-price">تبدأ الباقات من 19 ر.س/شهر • 49 ر.س/3 شهور • 99 ر.س/سنة • 149 ر.س مدى الحياة</div>
-        </div>
-      </div>
-
-      <div id="ai-pro-unlocked">
-        <div class="ai-layout">
-          <div class="ai-orb-panel">
-            <div class="ai-orb-wrap" id="ai-orb-wrap" onclick="toggleVoiceInput()" title="اضغط للتحدث بالصوت">
-              <div class="ai-orb-ring"></div>
-              <div class="ai-orb-ring r2"></div>
-              <div class="ai-orb-core">
-                <svg class="icon icon-lg" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-              </div>
-            </div>
-
-            <div class="voice-wave" id="ai-voice-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-
-            <div style="font-weight:800;font-size:0.96rem;" id="ai-status-text">اضغط على الدائرة وتكلّم</div>
-            <div class="voice-engine-tag" id="ai-voice-engine-tag">صوت المتصفح الذكي</div>
-
-            <div style="width:100%;">
-              <div class="muted" style="font-size:0.72rem;font-weight:700;margin-bottom:6px;text-align:start;" id="v21-style-lbl">أسلوب المدرب</div>
-              <div class="v21-style-row" id="v21-style-row">
-                <button type="button" class="v21-style-pill active" data-style="balanced" onclick="setAICoachStyle('balanced')">متوازن</button>
-                <button type="button" class="v21-style-pill" data-style="strict" onclick="setAICoachStyle('strict')">تنشيف حازم</button>
-                <button type="button" class="v21-style-pill" data-style="bulk" onclick="setAICoachStyle('bulk')">بناء عضل</button>
-                <button type="button" class="v21-style-pill" data-style="quick" onclick="setAICoachStyle('quick')">مختصر جداً</button>
-              </div>
-            </div>
-
-            <div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:2px;">
-              <button type="button" class="btn btn-primary btn-block btn-sm" id="ai-autospeak-btn" onclick="toggleAutoSpeak()">النطق التلقائي: مفعّل</button>
-              <button type="button" class="btn btn-surface btn-block btn-sm" id="v21-stop-btn" onclick="stopSpeaking()">إيقاف الصوت</button>
-
-              <div class="ai-tools-grid">
-                <button type="button" class="btn btn-gold btn-sm" id="v21-btn-scan" onclick="openMealScannerModal()">صوّر وجبتك</button>
-                <button type="button" class="btn btn-surface btn-sm" id="v21-btn-fridge" onclick="openFridgeModal()">الثلاجة AI</button>
-                <button type="button" class="btn btn-surface btn-sm" id="v21-btn-report" style="grid-column:span 2;" onclick="openWeeklyReportModal()">تقرير الأسبوع الذكي</button>
-              </div>
-
-              <div class="v22-voice-card" id="v22-voice-card">
-                <div class="v22-voice-row">
-                  <strong style="font-size:0.84rem;" id="v22-voice-name">حامد — صوت المدرب الموحّد</strong>
-                  <span class="v22-voice-badge" id="v22-voice-badge">ثابت</span>
-                </div>
-                <div class="muted" style="font-size:0.72rem;line-height:1.45;" id="v22-voice-desc">صوت عربي سعودي عصبي (ar-SA-HamedNeural) مدمج وموحّد لجميع الردود.</div>
-                <button type="button" class="btn btn-surface btn-sm btn-block" id="v22-sample-btn" onclick="playLockedVoiceSample()">اسمع عينة الصوت الآن</button>
-              </div>
-
-              <div class="form-group" style="margin:2px 0 0;text-align:start;">
-                <label class="form-label" style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-rate-select" id="lbl-ai-rate">سرعة التحدث</label>
-                <select class="select" id="ai-rate-select" style="padding:7px 10px;font-size:0.8rem;" onchange="setSpeechRate(this.value)">
-                  <option value="0.9">هادئ (0.9×)</option>
-                  <option value="1" selected>طبيعي (1.0×)</option>
-                  <option value="1.15">سريع (1.15×)</option>
-                  <option value="1.25">أسرع (1.25×)</option>
-                </select>
-              </div>
-
-              <div class="v21-best-voice" id="v21-best-voice-hint">جاري اختيار أفضل صوت متاح بجهازك...</div>
-            </div>
+      <div class="v23-shell">
+        <div class="v23-topbar">
+          <div class="v23-title-group">
+            <h1 id="v21-ai-title">المدرب الذكي</h1>
+            <button type="button" class="v23-voice-pill" id="v23-voice-pill" onclick="playLockedVoiceSample()" title="اضغط لسماع عينة الصوت">
+              <span class="pulse-dot"></span>
+              <span id="v23-voice-pill-txt">حمدان</span>
+            </button>
           </div>
+          <div class="flex-gap" style="gap:6px;">
+            <button type="button" class="btn btn-surface btn-sm" id="v23-stop-top" style="display:none;color:var(--gold);border-color:var(--gold);" onclick="stopSpeaking()">⏹ إيقاف</button>
+            <button type="button" class="btn btn-surface btn-sm" id="v21-clear-btn" onclick="clearAIChat()">+ جديدة</button>
+            <button type="button" class="icon-btn" id="v21-settings-btn" onclick="openAISettingsModal()" title="الإعدادات والأدوات" aria-label="الإعدادات">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+        </div>
 
-          <div class="ai-chat-card">
-            <div id="ai-setup-warn" class="v21-info-bar">
-              <span id="v21-info-txt">المحادثة ووصفات الثلاجة والتقرير الأسبوعي شغّالة مجاناً عبر Cloudflare AI • أضف GEMINI_API_KEY فقط لتحليل الصور والصوت الاستوديوي.</span>
-              <button type="button" class="btn btn-surface btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="openAISettingsModal()" id="v21-info-btn">الإعدادات</button>
+        <div id="ai-pro-gate" class="ai-pro-gate">
+          <div style="font-size:2.6rem;margin-bottom:8px;"><svg class="lx-ico" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h2 style="margin:0 0 8px;font-size:1.35rem;" id="v21-gate-title">المدرب الذكي AI ضمن باقة Liqaty Pro</h2>
+          <p class="muted" style="max-width:440px;margin:0 auto 14px;font-size:0.88rem;line-height:1.7;" id="v21-gate-desc">
+            محادثة ذكية مرتبطة بيومك بصوت واحد نقي، مع تسجيل الماء والأكل والكافيين فوراً.
+          </p>
+          <div style="max-width:320px;margin:0 auto;">
+            <button type="button" class="btn-apple-pay" onclick="openProUpgradeModal('المدرب الذكي AI')">
+              <span id="v21-gate-cta">اشترك في Liqaty Pro الآن</span>
+            </button>
+            <div class="muted" style="font-size:0.74rem;margin-top:8px;" id="v21-gate-price">تبدأ من 19 ر.س/شهر • 49 ر.س/3 شهور • 99 ر.س/سنة • 149 ر.س مدى الحياة</div>
+          </div>
+        </div>
+
+        <div id="ai-pro-unlocked">
+          <div class="v23-card">
+            <div class="v23-status-strip">
+              <span id="ai-status-text">جاهز — اكتب أو تكلّم معي</span>
+              <span id="ai-mode-badge" style="color:var(--primary-bright);font-weight:700;">Cloudflare AI</span>
             </div>
-            <div class="ai-chat-head">
-              <div class="flex-gap">
-                <span class="pulse-dot"></span>
-                <strong style="font-size:0.93rem;" id="v21-chat-head-title">المحادثة المباشرة مع المدرب</strong>
-              </div>
-              <span class="muted" style="font-size:0.74rem;" id="ai-conn-sub">متصل ببيانات يومك</span>
-            </div>
 
-            <div class="ai-messages" id="ai-messages"></div>
+            <div class="v23-messages" id="ai-messages"></div>
 
-            <div class="ai-prompts" id="v21-quick-prompts"></div>
+            <div class="v23-starters" id="v21-quick-prompts"></div>
 
-            <form class="ai-compose" onsubmit="sendAIMessage(event)">
-              <button type="button" class="cam-btn" onclick="openMealScannerModal()" title="صوّر وجبتك لحساب السعرات" aria-label="صوّر وجبتك">
+            <form class="v23-composer" onsubmit="sendAIMessage(event)">
+              <button type="button" class="v23-icon-btn" onclick="openMealScannerModal()" title="صوّر وجبتك" aria-label="صوّر وجبتك">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               </button>
-              <button type="button" class="mic-btn" id="ai-mic-btn" onclick="toggleVoiceInput()" title="تكلّم بالمايك" aria-label="تكلّم بالمايك">
+              <button type="button" class="v23-icon-btn" id="ai-mic-btn" onclick="toggleVoiceInput()" title="تكلّم بالمايك" aria-label="تكلّم بالمايك">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
               </button>
-              <input class="input" id="ai-input" placeholder="اسأل مدربك أو قل له: شربت كوبين ماء / أكلت شاورما / وش آكل؟" autocomplete="off" />
-              <button type="submit" class="btn btn-primary btn-sm" id="v21-send-btn" style="height:42px;padding:0 16px;">إرسال</button>
+              <input class="input" id="ai-input" placeholder="اسأل مدربك أو قل: شربت كوبين ماء..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm" id="v21-send-btn" style="height:40px;padding:0 16px;border-radius:14px;">إرسال</button>
             </form>
           </div>
         </div>
@@ -23308,6 +23333,369 @@ if (typeof window !== "undefined") {
       if (tp) tp.textContent = currentSiteLang === "en" ? aiLockedVoiceEn : aiLockedVoiceAr;
     };
     setTimeout(() => { v22SyncVoiceCard(); }, 380);
+
+    /* ============================================================
+       v23.0: ZERO-OVERLAP SINGLE-CHANNEL AUDIO LOCK & CALM AI UI
+              (Fixes audio.src="" firing onerror -> robot overlap!)
+       ============================================================ */
+    window._v23PlaySeq = 0;
+    window._v23ActiveAudios = [];
+    let aiArVoiceId = "ar-AE-HamdanNeural";
+    try {
+      const sv = localStorage.getItem("liqaty_ar_voice_id");
+      if (["ar-AE-HamdanNeural", "ar-SA-HamedNeural", "ar-KW-FahedNeural"].includes(sv)) aiArVoiceId = sv;
+    } catch (_) {}
+
+    function _v23VoiceShortLabel() {
+      if (hasLiveGeminiCap()) return "Puck";
+      if (currentSiteLang === "en") return "Orion";
+      if (aiGroqConfigured) return AL("فهد", "Fahad");
+      if (aiArVoiceId === "ar-SA-HamedNeural") return AL("حامد", "Hamed");
+      if (aiArVoiceId === "ar-KW-FahedNeural") return AL("فهد", "Fahed");
+      return AL("حمدان", "Hamdan");
+    }
+
+    function _v23SyncTopPill(speaking) {
+      const pill = document.getElementById("v23-voice-pill");
+      const txt = document.getElementById("v23-voice-pill-txt");
+      const stopTop = document.getElementById("v23-stop-top");
+      if (txt) txt.textContent = _v23VoiceShortLabel();
+      if (pill) pill.classList.toggle("speaking", Boolean(speaking));
+      if (stopTop) {
+        stopTop.style.display = speaking ? "inline-flex" : "none";
+        stopTop.textContent = AL("⏹ إيقاف", "⏹ Stop");
+      }
+    }
+
+    // IRONCLAD STOP: increments generation seq, detaches ALL handlers BEFORE clearing src, pauses EVERY tracked Audio + SpeechSynthesis!
+    stopSpeaking = function() {
+      window._v23PlaySeq++;
+      if (aiAudioAbort) {
+        try { aiAudioAbort.abort(); } catch (_) {}
+        aiAudioAbort = null;
+      }
+      const list = window._v23ActiveAudios || [];
+      window._v23ActiveAudios = [];
+      for (const item of list) {
+        try {
+          item.audio.onplay = null;
+          item.audio.onended = null;
+          item.audio.onerror = null;
+          item.audio.pause();
+          item.audio.currentTime = 0;
+          item.audio.removeAttribute("src");
+          item.audio.load();
+          if (item.objUrl) URL.revokeObjectURL(item.objUrl);
+        } catch (_) {}
+      }
+      aiAudioEl = null;
+      if ("speechSynthesis" in window) {
+        try { speechSynthesis.cancel(); } catch (_) {}
+      }
+      _v23SyncTopPill(false);
+      if (!aiListening) setAIOrbState("idle", AL("جاهز — اكتب أو تكلّم معي", "Ready — type or speak"));
+    };
+
+    // Safe unlock: NEVER spawn an untracked Audio element!
+    unlockAudioPlayback = function() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !window._v23AudioCtx) {
+          window._v23AudioCtx = new AC();
+        }
+        if (window._v23AudioCtx && window._v23AudioCtx.state === "suspended") {
+          window._v23AudioCtx.resume().catch(() => {});
+        }
+      } catch (_) {}
+    };
+
+    // Single helper to play a Blob strictly under generation lock!
+    async function _v23PlayBlobExclusive(blob, mySeq, speakingLabel) {
+      if (mySeq !== window._v23PlaySeq) return false;
+      const objUrl = URL.createObjectURL(blob);
+      const audio = new Audio(objUrl);
+      audio.playbackRate = aiSpeechRate;
+      const rec = { audio, objUrl };
+      window._v23ActiveAudios.push(rec);
+      aiAudioEl = audio;
+      const cleanup = () => {
+        audio.onplay = null; audio.onended = null; audio.onerror = null;
+        try { URL.revokeObjectURL(objUrl); } catch (_) {}
+        window._v23ActiveAudios = window._v23ActiveAudios.filter(x => x !== rec);
+        if (aiAudioEl === audio) aiAudioEl = null;
+      };
+      return new Promise((resolve) => {
+        audio.onplay = () => {
+          if (mySeq !== window._v23PlaySeq) { cleanup(); resolve(false); return; }
+          _v23SyncTopPill(true);
+          setAIOrbState("speaking", speakingLabel);
+        };
+        audio.onended = () => {
+          cleanup();
+          if (mySeq === window._v23PlaySeq) {
+            _v23SyncTopPill(false);
+            if (!aiListening) setAIOrbState("idle", AL("جاهز — اكتب أو تكلّم معي", "Ready — type or speak"));
+          }
+          resolve(true);
+        };
+        audio.onerror = () => {
+          cleanup();
+          resolve(false); // ONLY return false — caller checks seq BEFORE fallback!
+        };
+        audio.play().catch(() => { cleanup(); resolve(false); });
+      });
+    }
+
+    fallbackBrowserSpeak = function(clean, expectedSeq) {
+      const mySeq = (typeof expectedSeq === "number") ? expectedSeq : window._v23PlaySeq;
+      if (mySeq !== window._v23PlaySeq) return;
+      if (!("speechSynthesis" in window)) return;
+      try { speechSynthesis.cancel(); } catch (_) {}
+      const utt = new SpeechSynthesisUtterance(clean);
+      const isEn = currentSiteLang === "en" || (!/[\u0600-\u06FF]/.test(clean) && /[a-zA-Z]{3,}/.test(clean));
+      utt.lang = isEn ? "en-US" : "ar-SA";
+      utt.rate = aiSpeechRate;
+      const best = pickBestBrowserVoice(isEn ? "en" : "ar");
+      if (best) utt.voice = best;
+      utt.onstart = () => {
+        if (mySeq !== window._v23PlaySeq) { try { speechSynthesis.cancel(); } catch (_) {} return; }
+        _v23SyncTopPill(true);
+        setAIOrbState("speaking", AL("يتحدث (صوت الجهاز الاحتياطي)...", "Speaking (device fallback)..."));
+      };
+      utt.onend = () => {
+        if (mySeq === window._v23PlaySeq) {
+          _v23SyncTopPill(false);
+          if (!aiListening) setAIOrbState("idle", AL("جاهز — اكتب أو تكلّم معي", "Ready — type or speak"));
+        }
+      };
+      utt.onerror = () => {
+        if (mySeq === window._v23PlaySeq) _v23SyncTopPill(false);
+      };
+      try { speechSynthesis.speak(utt); } catch (_) {}
+    };
+
+    speakText = async function(text) {
+      const clean = cleanForSpeech(text);
+      if (!clean) return;
+      stopSpeaking();
+      const mySeq = window._v23PlaySeq;
+      const wantLang = (currentSiteLang === "en" || (!/[\u0600-\u06FF]/.test(clean) && /[a-zA-Z]{3,}/.test(clean))) ? "en" : "ar";
+      const cacheKey = `v23::${wantLang}::${aiArVoiceId}::${clean}`;
+      setAIOrbState("speaking", AL(`يجهّز صوت ${_v23VoiceShortLabel()}...`, "Preparing voice..."));
+      try {
+        let blob = aiTtsCache.get(cacheKey);
+        if (!blob) {
+          aiAudioAbort = new AbortController();
+          const res = await fetch(`${LIQATY_API_BASE}/api/tts`, {
+            method: "POST",
+            headers: getApiHeaders(),
+            body: JSON.stringify({ text: clean.slice(0, 680), lang: wantLang, voiceId: aiArVoiceId }),
+            signal: aiAudioAbort.signal
+          });
+          aiAudioAbort = null;
+          if (mySeq !== window._v23PlaySeq) return;
+          if (!res.ok) throw new Error("TTS HTTP " + res.status);
+          blob = await res.blob();
+          if (mySeq !== window._v23PlaySeq) return;
+          if (aiTtsCache.size > 30) aiTtsCache.delete(aiTtsCache.keys().next().value);
+          aiTtsCache.set(cacheKey, blob);
+        }
+        const ok = await _v23PlayBlobExclusive(blob, mySeq, AL(`يتحدث بصوت ${_v23VoiceShortLabel()}...`, "Speaking (Orion)..."));
+        if (!ok && mySeq === window._v23PlaySeq) fallbackBrowserSpeak(clean, mySeq);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        if (mySeq === window._v23PlaySeq) fallbackBrowserSpeak(clean, mySeq);
+      }
+    };
+
+    playLockedVoiceSample = async function(overrideKey) {
+      stopSpeaking();
+      const mySeq = window._v23PlaySeq;
+      const lang = currentSiteLang === "en" ? "en" : "ar";
+      const vShort = overrideKey || (aiArVoiceId === "ar-SA-HamedNeural" ? "hamed" : (aiArVoiceId === "ar-KW-FahedNeural" ? "fahed" : "hamdan"));
+      const cacheKey = `v23sample::${lang}::${vShort}`;
+      setAIOrbState("speaking", AL("يُشغّل عينة الصوت...", "Playing sample..."));
+      try {
+        let blob = aiTtsCache.get(cacheKey);
+        if (!blob) {
+          aiAudioAbort = new AbortController();
+          const res = await fetch(`${LIQATY_API_BASE}/api/tts/sample?lang=${lang}&v=${vShort}`, {
+            method: "GET", signal: aiAudioAbort.signal
+          });
+          aiAudioAbort = null;
+          if (mySeq !== window._v23PlaySeq) return;
+          if (!res.ok) throw new Error("Sample HTTP " + res.status);
+          blob = await res.blob();
+          if (mySeq !== window._v23PlaySeq) return;
+          aiTtsCache.set(cacheKey, blob);
+        }
+        const ok = await _v23PlayBlobExclusive(blob, mySeq, AL(`تجربة صوت ${vShort === "hamed" ? "حامد" : (vShort === "fahed" ? "فهد" : "حمدان")}...`, "Playing Orion..."));
+        if (!ok && mySeq === window._v23PlaySeq) {
+          _v23SyncTopPill(false);
+          setAIOrbState("idle", AL("جاهز — اكتب أو تكلّم معي", "Ready — type or speak"));
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        if (mySeq === window._v23PlaySeq) {
+          _v23SyncTopPill(false);
+          setAIOrbState("idle", AL("جاهز — اكتب أو تكلّم معي", "Ready — type or speak"));
+          showToast(AL("تعذّر تشغيل العينة الآن — جرّب بعد لحظة", "Sample busy — try again soon"), true);
+        }
+      }
+    };
+
+    function v23SetArVoice(vid) {
+      if (!["ar-AE-HamdanNeural", "ar-SA-HamedNeural", "ar-KW-FahedNeural"].includes(vid)) return;
+      aiArVoiceId = vid;
+      try { localStorage.setItem("liqaty_ar_voice_id", vid); } catch (_) {}
+      _v23SyncTopPill(false);
+      const short = vid === "ar-SA-HamedNeural" ? "hamed" : (vid === "ar-KW-FahedNeural" ? "fahed" : "hamdan");
+      playLockedVoiceSample(short);
+      showToast(AL(`تم تثبيت الصوت: ${_v23VoiceShortLabel()} ✓`, "Voice updated ✓"));
+    }
+
+    // Simplify starter chips to ONLY 4 ultra-clear taps!
+    v21RenderQuickPrompts = function() {
+      const box = document.getElementById("v21-quick-prompts");
+      if (!box) return;
+      const prompts = currentSiteLang === "en" ? [
+        { lbl: "What to eat?", q: "What should I eat right now?" },
+        { lbl: "Calories left?", q: "How many calories and protein do I have left?" },
+        { lbl: "+2 Water", q: "I drank 2 cups of water" },
+        { lbl: "Today's Workout", q: "What is my workout today?" }
+      ] : [
+        { lbl: "وش آكل؟", q: "وش آكل الحين يناسب سعراتي؟" },
+        { lbl: "كم باقي لي؟", q: "كم باقي لي سعرات وبروتين؟" },
+        { lbl: "+ كوبين ماء", q: "شربت كوبين ماء" },
+        { lbl: "وش تمريني؟", q: "وش تمريني اليوم؟" }
+      ];
+      box.innerHTML = prompts.map(p => `<button type="button" class="pill" onclick="askQuickPrompt('${p.q.replace(/'/g, "\\'")}')">${escapeHtml(p.lbl)}</button>`).join("");
+    };
+
+    // Ultra-clean message bubbles (NO noisy provider badges or copy clutter — just clean text + Listen/Stop!)
+    renderAIChat = function() {
+      const box = document.getElementById("ai-messages");
+      if (!box) return;
+      const msgs = getAIChatHistory();
+      updateAIBadges();
+      if (aiCloudAvailable === null) probeLiqatyApi();
+      box.innerHTML = msgs.map((m, idx) => {
+        if (m.role === "user") {
+          return `<div class="msg msg-user">${escapeHtml(m.text)}</div>`;
+        }
+        const mealsHtml = Array.isArray(m.meals) && m.meals.length > 0
+          ? m.meals.map(ml => `
+              <div class="ai-meal-mini">
+                <div>
+                  <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(_v21MealDisplayName(ml))}</div>
+                  <div class="muted tabular" style="font-size:0.74rem;">${ml.cal} ${AL("سعرة", "kcal")} • ${AL("بروتين", "Protein")} ${ml.prot}g</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="logMealById('${escapeHtml(ml.id)}', 1)">${AL("+ أضف", "+ Add")}</button>
+              </div>`).join("")
+          : "";
+        const actionsHtml = Array.isArray(m.executedActions) && m.executedActions.length > 0
+          ? `<div style="margin-top:4px;">${m.executedActions.map(a => `<span class="action-chip">✓ ${escapeHtml(a)}</span>`).join("")}</div>`
+          : "";
+        return `
+          <div class="msg msg-ai">
+            <div>${escapeHtml(m.text).replace(/\n/g, "<br>")}</div>
+            ${actionsHtml}
+            ${mealsHtml}
+            <div class="msg-ai-tools">
+              <button type="button" class="ai-chip-btn" onclick="speakMsgIndex(${idx})">${AL("استمع", "Listen")}</button>
+              <button type="button" class="ai-chip-btn" onclick="stopSpeaking()">${AL("إيقاف", "Stop")}</button>
+            </div>
+          </div>`;
+      }).join("") + (aiSending ? `<div class="v21-typing" aria-label="typing"><i></i><i></i><i></i></div>` : "");
+      box.scrollTop = box.scrollHeight;
+    };
+
+    // Move ALL extra controls neatly into one clean Settings modal!
+    openAISettingsModal = async function() {
+      const savedKey = getByokKey();
+      const styles = [
+        ["balanced", "متوازن", "Balanced"],
+        ["strict", "تنشيف حازم", "Strict Cut"],
+        ["bulk", "بناء عضل", "Muscle Gain"],
+        ["quick", "مختصر", "Quick"]
+      ];
+      const arVoices = [
+        ["ar-AE-HamdanNeural", "حمدان — خليجي دافئ (مقترح)", "Hamdan — Warm Gulf"],
+        ["ar-SA-HamedNeural", "حامد — سعودي رسمي", "Hamed — Formal Saudi"],
+        ["ar-KW-FahedNeural", "فهد — خليجي نشيط", "Fahed — Crisp Gulf"]
+      ];
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.18rem;">${AL("إعدادات وأدوات المدرب", "Coach Settings & Tools")}</h2>
+            <p class="muted" style="margin:3px 0 0;font-size:0.78rem;">${AL("كل الخيارات المتقدمة مرتّبة هنا لتبقى شاشة المحادثة هادئة وبسيطة.", "All extra controls live here so chat stays calm.")}</p>
+          </div>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="${AL("إغلاق", "Close")}">✕</button>
+        </div>
+
+        <div class="v23-setting-group">
+          <div class="v23-setting-title">${AL("أدوات سريعة", "Quick Tools")}</div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" onclick="closeModal();openMealScannerModal()">${AL("صوّر وجبتك", "Scan Meal")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="closeModal();openFridgeModal()">${AL("الثلاجة AI", "Fridge AI")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="closeModal();openWeeklyReportModal()">${AL("تقرير الأسبوع", "Weekly Report")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="exportAIChat()">${AL("تصدير المحادثة", "Export Chat")}</button>
+          </div>
+        </div>
+
+        <div class="v23-setting-group">
+          <div class="v23-setting-title">${AL("صوت المدرب الموحّد (جرّب واختر واحد)", "Locked Voice (Tap to Preview)")}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+            ${arVoices.map(([id, ar, en]) => `<button type="button" class="btn ${aiArVoiceId === id ? "btn-primary" : "btn-surface"} btn-sm" style="justify-content:space-between;" onclick="v23SetArVoice('${id}');openAISettingsModal()"><span>${AL(ar, en)}</span><span>${aiArVoiceId === id ? "✓" : "▶"}</span></button>`).join("")}
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;justify-content:space-between;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="toggleAutoSpeak();openAISettingsModal()">${aiVoiceAutoSpeak ? AL("النطق التلقائي: مفعّل", "Auto-speak: ON") : AL("النطق التلقائي: متوقف", "Auto-speak: OFF")}</button>
+            <select class="select" style="width:auto;padding:6px 10px;font-size:0.8rem;" onchange="setSpeechRate(this.value)" aria-label="${AL("السرعة", "Speed")}">
+              <option value="0.9" ${aiSpeechRate===0.9?"selected":""}>${AL("هادئ 0.9×", "Calm 0.9×")}</option>
+              <option value="1" ${aiSpeechRate===1?"selected":""}>${AL("طبيعي 1.0×", "Normal 1.0×")}</option>
+              <option value="1.15" ${aiSpeechRate===1.15?"selected":""}>${AL("سريع 1.15×", "Fast 1.15×")}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="v23-setting-group">
+          <div class="v23-setting-title">${AL("أسلوب المدرب", "Coach Style")}</div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            ${styles.map(([k, ar, en]) => `<button type="button" class="pill ${aiCoachStyle===k?"active":""}" onclick="setAICoachStyle('${k}');openAISettingsModal()">${AL(ar, en)}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="v23-setting-group" style="margin-bottom:0;">
+          <div class="v23-setting-title">${AL("ترقية الصوت والصور (اختياري)", "Optional Studio Voice & Vision Key")}</div>
+          <div class="muted" style="font-size:0.75rem;margin-bottom:8px;" id="set-worker-status">${AL("جاري فحص الخادم...", "Checking server...")}</div>
+          <input class="input" type="password" id="byok-key-input" placeholder="AIza... (Gemini API Key)" value="${escapeHtml(savedKey)}" dir="ltr" style="margin-bottom:8px;" />
+          <div class="flex-gap">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveByokKey()">${AL("حفظ", "Save")}</button>
+            <button type="button" class="btn btn-surface btn-sm" onclick="clearByokKey()">${AL("مسح", "Clear")}</button>
+          </div>
+        </div>
+      `);
+      refreshWorkerStatusUI();
+    };
+
+    // Stop audio immediately whenever user leaves the AI tab!
+    const _origSwitchV23 = switchTab;
+    switchTab = function(tabId) {
+      if (activeTab === "ai" && tabId !== "ai") stopSpeaking();
+      _origSwitchV23(tabId);
+    };
+    const _origSyncV23 = v21SyncCoachLang;
+    v21SyncCoachLang = function() {
+      _origSyncV23();
+      const t = document.getElementById("v21-ai-title");
+      if (t) t.textContent = AL("المدرب الذكي", "AI Coach");
+      const cl = document.getElementById("v21-clear-btn");
+      if (cl) cl.textContent = AL("+ جديدة", "+ New");
+      const inp = document.getElementById("ai-input");
+      if (inp) inp.placeholder = AL("اسأل مدربك أو قل: شربت كوبين ماء...", "Ask anything or say: drank 2 cups of water...");
+      _v23SyncTopPill(Boolean(aiAudioEl));
+    };
+    setTimeout(() => { v21SyncCoachLang(); _v23SyncTopPill(false); }, 420);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
