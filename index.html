@@ -7638,7 +7638,7 @@
       const m = String(Math.floor(timerLeft / 60)).padStart(2, "0");
       const s = String(timerLeft % 60).padStart(2, "0");
       document.getElementById("timer-display").textContent = `${m}:${s}`;
-      const _tb = document.getElementById("timer-toggle-btn"); if (_tb) _tb.textContent = timerInterval ? AL("إيقاف", "Pause") : AL("ابدأ", "Start");
+      const _tb = document.getElementById("timer-toggle-btn"); if (_tb) { const _en = (typeof AL === "function") && AL("a","b") === "b"; _tb.textContent = timerInterval ? (_en ? "Pause" : "إيقاف") : (_en ? "Start" : "ابدأ"); }
     }
 
     function setRestTimer(seconds) {
@@ -15055,7 +15055,7 @@
        v16.0: UNIFIED LIQATY CONTROL CENTER, AUDIT LOG, FULL I18N,
               API ERROR TELEMETRY & ACCESSIBILITY FIXES
        ============================================================ */
-    const AL = (ar, en) => (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? en : ar;
+    function AL(ar, en) { try { return (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? en : ar; } catch (_) { return ar; } }
 
     // #12: Proper Arabic & English message pluralization
     function formatArabicMsgCount(n) {
@@ -23843,7 +23843,7 @@ if (typeof window !== "undefined") {
           : "";
         return `
           <div class="msg msg-ai">
-            <div>${escapeHtml(m.text).replace(/\n/g, "<br>")}</div>
+            <div dir="auto">${escapeHtml(m.text).replace(/\n/g, "<br>")}</div>
             ${actionsHtml}
             ${mealsHtml}
             <div class="msg-ai-tools">
