@@ -5073,9 +5073,7 @@
           <div class="flex-gap" style="gap:6px;">
             <button type="button" class="btn btn-surface btn-sm" id="v23-stop-top" style="display:none;color:var(--gold);border-color:var(--gold);" onclick="stopSpeaking()">⏹ إيقاف</button>
             <button type="button" class="btn btn-surface btn-sm" id="v21-clear-btn" onclick="clearAIChat()">+ جديدة</button>
-            <button type="button" class="icon-btn" id="v21-settings-btn" onclick="openAISettingsModal()" title="الإعدادات والأدوات" aria-label="الإعدادات">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            </button>
+            <button type="button" class="btn btn-surface btn-sm" id="v21-settings-btn" onclick="openAISettingsModal()" title="الإعدادات والأدوات" aria-label="الإعدادات">الإعدادات</button>
           </div>
         </div>
 
@@ -23333,7 +23331,6 @@ if (typeof window !== "undefined") {
       if (tp) tp.textContent = currentSiteLang === "en" ? aiLockedVoiceEn : aiLockedVoiceAr;
     };
     setTimeout(() => { v22SyncVoiceCard(); }, 380);
-
     /* ============================================================
        v23.0: ZERO-OVERLAP SINGLE-CHANNEL AUDIO LOCK & CALM AI UI
               (Fixes audio.src="" firing onerror -> robot overlap!)
@@ -23693,6 +23690,10 @@ if (typeof window !== "undefined") {
       if (cl) cl.textContent = AL("+ جديدة", "+ New");
       const inp = document.getElementById("ai-input");
       if (inp) inp.placeholder = AL("اسأل مدربك أو قل: شربت كوبين ماء...", "Ask anything or say: drank 2 cups of water...");
+      if (!aiListening && !aiAudioEl) {
+        const st = document.getElementById("ai-status-text");
+        if (st) st.textContent = AL("جاهز — اكتب أو تكلّم بالمايك", "Ready — type or tap the mic");
+      }
       _v23SyncTopPill(Boolean(aiAudioEl));
     };
     setTimeout(() => { v21SyncCoachLang(); _v23SyncTopPill(false); }, 420);
