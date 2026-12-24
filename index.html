@@ -3303,6 +3303,276 @@
       .v19-tile-sub { font-size: 0.72rem; }
       .v19-showcase { margin-top: 20px; gap: 18px; }
     }
+    /* ================= v20.0: MY STUDIO — SIMPLE SELF-CUSTOMIZATION ================= */
+    #dashboard.section.active { display: flex !important; flex-direction: column !important; }
+    #dashboard > .page-head { order: 1; }
+    #dashboard > .clean-action-bar { order: 2; }
+    #v20-custom-strip { order: 3; }
+    .v20-strip {
+      display: none;
+      flex-direction: column; gap: 10px;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--surface-solid) 92%, var(--primary) 8%), var(--surface-solid));
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+    }
+    .v20-strip.has-items { display: flex; }
+    .v20-strip-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .v20-strip-row {
+      display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
+    }
+    .v20-tracker-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px; border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid color-mix(in srgb, var(--chip-col, #34d399) 35%, var(--border));
+      color: var(--text); font-size: 0.81rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .v20-tracker-chip:hover { transform: translateY(-1px); border-color: var(--chip-col, #34d399); }
+    .v20-tracker-chip.done {
+      background: color-mix(in srgb, var(--chip-col, #34d399) 16%, transparent);
+      border-color: var(--chip-col, #34d399);
+    }
+    .v20-tracker-cnt {
+      padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: color-mix(in srgb, var(--chip-col, #34d399) 18%, transparent);
+      color: var(--chip-col, #34d399);
+    }
+    .v20-pin-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.79rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .v20-pin-chip:hover { border-color: var(--primary); color: var(--primary-bright); }
+    .v20-layout-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .v20-pin-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      max-height: 360px; overflow-y: auto;
+    }
+    @media (max-width: 600px) { .v20-pin-grid { grid-template-columns: minmax(0, 1fr); } }
+    .v20-pin-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 13px; cursor: pointer;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 0.83rem; font-weight: 700; color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .v20-pin-toggle.on {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface-soft));
+    }
+    .v20-color-dot {
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      border: 2px solid transparent; transition: transform 0.14s ease;
+    }
+    .v20-color-dot.active { border-color: #fff; transform: scale(1.12); }
+
+    /* Density & Font Scale user preferences! */
+    html[data-density="compact"] .v19-tile { padding: 12px 13px !important; min-height: 98px !important; gap: 7px !important; }
+    html[data-density="compact"] .v19-tile-ico { width: 34px !important; height: 34px !important; }
+    html[data-density="compact"] .card { padding: 14px !important; }
+    html[data-fontscale="lg"] { font-size: 108% !important; }
+    html[data-fontscale="xl"] { font-size: 114% !important; }
+    /* ================= v20.1: SIMPLIFIED CALM NAVIGATION & TOAST POLISH ================= */
+    .nav-more-wrap { position: relative; display: inline-flex; align-items: center; }
+    .nav-more-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: transparent; color: var(--text-secondary);
+      border: 1px solid transparent; border-radius: 12px;
+      padding: 8px 12px; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+    }
+    .nav-more-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-more-btn.active {
+      background: var(--primary-soft); color: var(--primary-bright);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .nav-more-menu {
+      position: absolute; top: calc(100% + 8px); inset-inline-end: 0;
+      min-width: 228px; padding: 8px; border-radius: 18px;
+      background: #0f1826; border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+      display: none; flex-direction: column; gap: 3px; z-index: 110;
+    }
+    html[data-theme="light"] .nav-more-menu {
+      background: #ffffff; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16);
+    }
+    .nav-more-menu.open { display: flex; animation: sectionIn 0.16s ease; }
+    .nav-more-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 10px 12px; border-radius: 12px; border: none;
+      background: transparent; color: var(--text); font-size: 0.84rem;
+      font-weight: 700; text-align: start; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-more-item:hover { background: var(--surface-soft); color: var(--primary-bright); }
+    .nav-more-sep { height: 1px; background: var(--border); margin: 4px 6px; }
+    .nav-more-item.gold-item { color: var(--gold); }
+    @media (max-width: 1280px) { .date-badge { display: none !important; } }
+
+    /* Roomy 5-column Mobile Bottom Nav (replaces cramped 7-column) */
+    @media (max-width: 960px) {
+      .mobile-nav,
+      .mobile-nav.six-tabs,
+      .mobile-nav.five-tabs {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 62px !important;
+      }
+      .mobile-nav.five-tabs .mob-btn {
+        font-size: 0.7rem !important;
+        gap: 4px !important;
+        padding: 6px 2px !important;
+      }
+      .mobile-nav.five-tabs .mob-btn svg {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      /* Keep toast completely out of open modal titles! */
+      #modal-backdrop.open ~ #toast-wrap {
+        top: auto !important;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+    @media (max-width: 390px) {
+      .mobile-nav.five-tabs .mob-btn { font-size: 0.66rem !important; }
+      .mobile-nav.five-tabs .mob-btn svg { width: 19px !important; height: 19px !important; }
+    }
+    #toast-wrap { pointer-events: none !important; }
+    #modal-backdrop.open ~ #toast-wrap { bottom: 18px !important; z-index: 200 !important; }
+    .v201-sheet-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .v201-sheet-btn {
+      display: flex; align-items: center; gap: 10px; padding: 13px 14px;
+      border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; text-align: start;
+      transition: all 0.15s ease;
+    }
+    .v201-sheet-btn:hover { border-color: var(--primary); color: var(--primary-bright); }
+    .v201-sheet-btn.is-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 13%, var(--surface-soft));
+      color: var(--primary-bright);
+    }
+    .v201-sheet-btn.is-gold {
+      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+      color: var(--gold);
+    }
+    /* ================= v21.0: COMPLETE AI COACH OVERHAUL ================= */
+    .v21-style-row {
+      display: flex; flex-wrap: wrap; gap: 6px; width: 100%; justify-content: center;
+    }
+    .v21-style-pill {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text-secondary); padding: 5px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .v21-style-pill:hover { border-color: var(--primary); color: var(--text); }
+    .v21-style-pill.active {
+      background: var(--primary-soft); color: var(--primary-bright);
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+    }
+    .ai-chat-card { height: 610px !important; border-color: var(--border-strong) !important; }
+    .ai-chat-head {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--surface-solid) 94%, var(--primary) 6%), var(--surface-solid));
+      flex-wrap: wrap; gap: 8px;
+    }
+    .v21-info-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 14px; font-size: 0.74rem; color: var(--text-secondary);
+      background: color-mix(in srgb, var(--sky) 10%, var(--surface-solid));
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .v21-info-bar.show { display: flex; }
+    .msg { position: relative; max-width: 88% !important; }
+    .msg-meta {
+      display: flex; align-items: center; gap: 8px; margin-top: 6px;
+      font-size: 0.68rem; color: var(--muted); flex-wrap: wrap;
+    }
+    .msg-provider-badge {
+      padding: 1px 7px; border-radius: 999px; font-size: 0.65rem; font-weight: 700;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary-bright); border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+    }
+    .msg-user-tools {
+      display: flex; justify-content: flex-end; gap: 6px; margin-top: 5px; opacity: 0.85;
+    }
+    .msg-user-tools button {
+      background: rgba(255,255,255,0.16); border: none; color: #fff;
+      font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .msg-user-tools button:hover { background: rgba(255,255,255,0.28); }
+    .v21-typing {
+      display: inline-flex; align-items: center; gap: 5px; padding: 12px 16px;
+      border-radius: 18px; border-bottom-left-radius: 6px;
+      align-self: flex-end; background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .v21-typing i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--primary-bright);
+      display: inline-block; animation: v21Dot 1.1s infinite ease-in-out both;
+    }
+    .v21-typing i:nth-child(2) { animation-delay: 0.16s; }
+    .v21-typing i:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes v21Dot {
+      0%, 80%, 100% { transform: scale(0.55); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .action-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin: 5px 4px 0 0; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary-bright);
+      border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+    }
+    .v21-best-voice {
+      font-size: 0.69rem; color: var(--muted); text-align: start; line-height: 1.45;
+      padding: 6px 8px; border-radius: 10px; background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 960px) {
+      .ai-orb-panel {
+        padding: 14px !important; border-radius: 20px !important;
+        gap: 10px !important;
+      }
+      .ai-orb-wrap { width: 84px !important; height: 84px !important; }
+      .ai-orb-core { width: 60px !important; height: 60px !important; }
+      .ai-chat-card { height: 520px !important; border-radius: 20px !important; }
+    }
+    /* ================= v21.1: AI COACH & MOBILE CHAT-FIRST POLISH ================= */
+    .v21-info-bar { flex-wrap: nowrap !important; padding: 6px 12px !important; gap: 10px !important; }
+    .v21-info-bar span { flex: 1; min-width: 0; line-height: 1.35; }
+    .v21-info-bar button { flex-shrink: 0; white-space: nowrap; }
+    .ai-orb-panel { padding: 20px 18px !important; gap: 11px !important; }
+    .ai-orb-wrap { width: 122px !important; height: 122px !important; }
+    .ai-orb-core { width: 84px !important; height: 84px !important; }
+    .ai-chat-card { height: 640px !important; }
+    @media (min-width: 961px) {
+      #toast-wrap { bottom: 18px !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+    }
+    @media (max-width: 960px) {
+      /* Put LIVE CHAT first on phone screens — orb/voice controls neatly below! */
+      .ai-layout { display: flex !important; flex-direction: column !important; gap: 14px !important; }
+      .ai-chat-card { order: 1 !important; height: 500px !important; width: 100% !important; }
+      .ai-orb-panel { order: 2 !important; width: 100% !important; }
+      .v21-info-bar { flex-wrap: wrap !important; }
+    }
+    @media (max-width: 960px) {
+      body.v21-on-ai #support-fab { display: none !important; }
+    }
 
   </style>
 </head>
@@ -3892,18 +4162,48 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
           المدرب AI <span class="pro-tag">PRO</span>
         </button>
-        <button class="nav-btn" data-tab="calc" onclick="switchTab('calc')">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3s4 4.2 4 8a4 4 0 1 1-8 0c0-1.6.7-3.2 1.6-4.5.3 1.4 1.2 2.2 1.9 2.5C11.2 7.5 12 5 12 3z"/></svg>
-          الأهداف
-        </button>
-        <button class="nav-btn" data-tab="tracker" onclick="switchTab('tracker')">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-          المتابعة
-        </button>
         <button class="nav-btn" data-tab="wellness" onclick="switchTab('wellness')">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           الصحة
         </button>
+        <div class="nav-more-wrap" id="nav-more-wrap">
+          <button type="button" class="nav-more-btn" id="nav-more-btn" onclick="toggleNavMoreMenu()" aria-haspopup="true" aria-expanded="false">
+            <span id="nav-more-lbl">المزيد</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-more-menu" id="nav-more-menu" role="menu">
+            <button type="button" class="nav-more-item" onclick="closeNavMoreMenu();switchTab('calc')">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3s4 4.2 4 8a4 4 0 1 1-8 0c0-1.6.7-3.2 1.6-4.5.3 1.4 1.2 2.2 1.9 2.5C11.2 7.5 12 5 12 3z"/></svg>
+              <span data-m="calc">الأهداف والسعرات</span>
+            </button>
+            <button type="button" class="nav-more-item" onclick="closeNavMoreMenu();switchTab('tracker')">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <span data-m="tracker">المتابعة والوزن</span>
+            </button>
+            <div class="nav-more-sep"></div>
+            <button type="button" class="nav-more-item" onclick="closeNavMoreMenu();openMyStudioModal()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-m="studio">اصنع لوحتي</span>
+            </button>
+            <button type="button" class="nav-more-item" onclick="closeNavMoreMenu();openCmdK()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <span data-m="cmd">بحث سريع (Ctrl+K)</span>
+            </button>
+            <button type="button" class="nav-more-item" onclick="closeNavMoreMenu();openRamadanModal()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span data-m="ramadan">رمضان 1448</span>
+            </button>
+            <button type="button" class="nav-more-item" onclick="closeNavMoreMenu();openFeastModal()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M18 21V3c-2.5 2-4 5.2-4 9h4"/></svg>
+              <span data-m="feast">دليل العزايم</span>
+            </button>
+            <div class="nav-more-sep"></div>
+            <button type="button" class="nav-more-item gold-item" onclick="closeNavMoreMenu();openLiqatyPayModal()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-m="pay">الاشتراك والدفع</span>
+            </button>
+          </div>
+        </div>
       </nav>
 
       <div class="header-actions">
@@ -3987,12 +4287,13 @@
           <button type="button" class="clean-pill-btn" onclick="openCmdK()">بحث سريع (Ctrl+K)</button>
           <button type="button" class="clean-pill-btn" onclick="openRamadanModal()">رمضان 1448</button>
           <button type="button" class="clean-pill-btn primary-tint" id="v18-hub-btn" onclick="document.getElementById('v19-dash-showcase')?.scrollIntoView({behavior:'smooth',block:'start'})">استكشف الأدوات (20)</button>
-          <button type="button" class="clean-pill-btn" id="v18-cust-btn" onclick="openCustomizeDashModal()">تخصيص لوحتي</button>
+          <button type="button" class="clean-pill-btn" id="v18-cust-btn" onclick="openMyStudioModal()">اصنع لوحتي</button>
         </div>
         <div class="flex-gap" style="flex-wrap:wrap;">
           <button type="button" class="clean-pill-btn" onclick="openLiqatyPayModal()">الاشتراك والدفع</button>
         </div>
       </div>
+      <div id="v20-custom-strip" class="v20-strip"></div>
       <div class="bento-hero">
         <!-- Calorie Ring & Macro Bars -->
         <div class="card hero-cal-card">
@@ -4661,126 +4962,124 @@
     <section id="ai" class="section">
       <div class="page-head">
         <div>
-          <h1 class="page-title">مدرب لياقتي الصوتي AI</h1>
-          <p class="page-sub">مدعوم بوكيل <strong>liqaty-api</strong> على Cloudflare — صوت بشري واقعي، تصوير الوجبات لحساب السعرات، وتنفيذ الأوامر تلقائياً داخل يومك.</p>
+          <h1 class="page-title" id="v21-ai-title">مدرب لياقتي الذكي AI</h1>
+          <p class="page-sub" id="v21-ai-sub">مدرب يفهم بيانات يومك، ماكروزك، نومك، كافيينك، وتمارينك — يجاوب بدون تكرار وينفّذ الأوامر مباشرة داخل التطبيق.</p>
         </div>
-        <div class="flex-gap">
+        <div class="flex-gap" style="flex-wrap:wrap;">
           <span class="ai-mode-badge" id="ai-mode-badge">جاري فحص الوكيل...</span>
-          <button class="btn btn-surface btn-sm" onclick="openAISettingsModal()" title="إعدادات الوكيل ومفتاح Gemini">⚙ الإعدادات</button>
-          <button class="btn btn-surface btn-sm" onclick="clearAIChat()">محادثة جديدة</button>
+          <button type="button" class="btn btn-surface btn-sm" id="v21-export-btn" onclick="exportAIChat()">تصدير المحادثة</button>
+          <button type="button" class="btn btn-surface btn-sm" id="v21-settings-btn" onclick="openAISettingsModal()">الإعدادات</button>
+          <button type="button" class="btn btn-surface btn-sm" id="v21-clear-btn" onclick="clearAIChat()">محادثة جديدة</button>
         </div>
       </div>
+
       <div id="ai-pro-gate" class="ai-pro-gate">
         <div style="font-size:3rem;margin-bottom:10px;"><svg class="lx-ico" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h2 style="margin:0 0 8px;font-size:1.45rem;">المدرب الصوتي AI ضمن باقة Liqaty Pro</h2>
-        <p class="muted" style="max-width:460px;margin:0 auto 14px;font-size:0.9rem;line-height:1.75;">
-          تحدث مع مدربك بالصوت البشري الواقعي، صوّر أي وجبة لحساب سعراتها، احصل على وصفات من ثلاجتك وتقريرك الأسبوعي الذكي.
+        <h2 style="margin:0 0 8px;font-size:1.45rem;" id="v21-gate-title">المدرب الذكي AI ضمن باقة Liqaty Pro</h2>
+        <p class="muted" style="max-width:460px;margin:0 auto 14px;font-size:0.9rem;line-height:1.75;" id="v21-gate-desc">
+          محادثة ذكية فورية مرتبطة بيومك، تسجيل الماء والوجبات والكافيين بالكلام، وصفات الثلاجة الذكية، وتقريرك الأسبوعي.
         </p>
         <div style="max-width:340px;margin:0 auto;">
-          <button type="button" class="btn-apple-pay" onclick="openProUpgradeModal('المدرب الذكي AI والصوت الواقعي')">
+          <button type="button" class="btn-apple-pay" onclick="openProUpgradeModal('المدرب الذكي AI')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg>
-            <span>اشترك في Liqaty Pro الآن</span>
+            <span id="v21-gate-cta">اشترك في Liqaty Pro الآن</span>
           </button>
-          <div class="pay-brands">
-            <span class="pay-brand" style="display:inline-flex;align-items:center;gap:4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.89-1.03 3.02 1.09.08 2.21-.53 2.89-1.36z"/></svg> Pay</span>
-            <span class="pay-brand">مدى</span>
-            <span class="pay-brand">Visa</span>
-            <span class="pay-brand">كود تفعيل</span>
-          </div>
-          <div class="muted" style="font-size:0.74rem;margin-top:6px;">تبدأ الباقات من 19 ر.س/شهر • 49 ر.س/سنة • 99 ر.س مدى الحياة</div>
+          <div class="muted" style="font-size:0.74rem;margin-top:8px;" id="v21-gate-price">تبدأ الباقات من 19 ر.س/شهر • 49 ر.س/3 شهور • 99 ر.س/سنة • 149 ر.س مدى الحياة</div>
         </div>
       </div>
 
       <div id="ai-pro-unlocked">
+        <div class="ai-layout">
+          <div class="ai-orb-panel">
+            <div class="ai-orb-wrap" id="ai-orb-wrap" onclick="toggleVoiceInput()" title="اضغط للتحدث بالصوت">
+              <div class="ai-orb-ring"></div>
+              <div class="ai-orb-ring r2"></div>
+              <div class="ai-orb-core">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </div>
+            </div>
 
-      <div class="ai-layout">
-        <div class="ai-orb-panel">
-          <div class="ai-orb-wrap" id="ai-orb-wrap" onclick="toggleVoiceInput()" title="اضغط للتحدث بالصوت">
-            <div class="ai-orb-ring"></div>
-            <div class="ai-orb-ring r2"></div>
-            <div class="ai-orb-core">
-              <svg class="icon icon-lg" viewBox="0 0 24 24" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            <div class="voice-wave" id="ai-voice-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div style="font-weight:800;font-size:0.96rem;" id="ai-status-text">اضغط على الدائرة وتكلّم</div>
+            <div class="voice-engine-tag" id="ai-voice-engine-tag">صوت المتصفح الذكي</div>
+
+            <div style="width:100%;">
+              <div class="muted" style="font-size:0.72rem;font-weight:700;margin-bottom:6px;text-align:start;" id="v21-style-lbl">أسلوب المدرب</div>
+              <div class="v21-style-row" id="v21-style-row">
+                <button type="button" class="v21-style-pill active" data-style="balanced" onclick="setAICoachStyle('balanced')">متوازن</button>
+                <button type="button" class="v21-style-pill" data-style="strict" onclick="setAICoachStyle('strict')">تنشيف حازم</button>
+                <button type="button" class="v21-style-pill" data-style="bulk" onclick="setAICoachStyle('bulk')">بناء عضل</button>
+                <button type="button" class="v21-style-pill" data-style="quick" onclick="setAICoachStyle('quick')">مختصر جداً</button>
+              </div>
+            </div>
+
+            <div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+              <button type="button" class="btn btn-primary btn-block btn-sm" id="ai-autospeak-btn" onclick="toggleAutoSpeak()">النطق التلقائي: مفعّل</button>
+              <button type="button" class="btn btn-surface btn-block btn-sm" id="v21-stop-btn" onclick="stopSpeaking()">إيقاف الصوت</button>
+
+              <div class="ai-tools-grid">
+                <button type="button" class="btn btn-gold btn-sm" id="v21-btn-scan" onclick="openMealScannerModal()">صوّر وجبتك</button>
+                <button type="button" class="btn btn-surface btn-sm" id="v21-btn-fridge" onclick="openFridgeModal()">الثلاجة AI</button>
+                <button type="button" class="btn btn-surface btn-sm" id="v21-btn-report" style="grid-column:span 2;" onclick="openWeeklyReportModal()">تقرير الأسبوع الذكي</button>
+              </div>
+
+              <div class="form-group" style="margin:4px 0 0;text-align:start;">
+                <label class="form-label" style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-voice-select" id="lbl-ai-voice">نبرة صوت المدرب</label>
+                <select class="select" id="ai-voice-select" style="padding:7px 10px;font-size:0.8rem;" onchange="onGeminiVoiceChange(this.value)">
+                  <option value="Puck">Puck — حماسي وودود</option>
+                  <option value="Charon">Charon — عميق وهادئ</option>
+                  <option value="Fenrir">Fenrir — قوي ونشيط</option>
+                  <option value="Kore">Kore — ناعمة وواضحة</option>
+                  <option value="Aoede">Aoede — دافئة وطبيعية</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin:2px 0 0;text-align:start;">
+                <label class="form-label" style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-rate-select" id="lbl-ai-rate">سرعة التحدث</label>
+                <select class="select" id="ai-rate-select" style="padding:7px 10px;font-size:0.8rem;" onchange="setSpeechRate(this.value)">
+                  <option value="0.9">هادئ (0.9×)</option>
+                  <option value="1" selected>طبيعي (1.0×)</option>
+                  <option value="1.15">سريع (1.15×)</option>
+                  <option value="1.25">أسرع (1.25×)</option>
+                </select>
+              </div>
+
+              <div class="v21-best-voice" id="v21-best-voice-hint">جاري اختيار أفضل صوت متاح بجهازك...</div>
             </div>
           </div>
 
-          <div class="voice-wave" id="ai-voice-wave" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-
-          <div style="font-weight:800;font-size:1rem;" id="ai-status-text">اضغط على الدائرة وتكلّم</div>
-          <div class="voice-engine-tag" id="ai-voice-engine-tag">🔊 صوت Gemini 3.8 الواقعي</div>
-
-          <div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:6px;">
-            <button type="button" class="btn btn-primary btn-block btn-sm" id="ai-autospeak-btn" onclick="toggleAutoSpeak()">🔊 النطق التلقائي: مفعّل</button>
-            <button type="button" class="btn btn-surface btn-block btn-sm" onclick="stopSpeaking()">⏹ إيقاف الصوت</button>
-
-            <div class="ai-tools-grid">
-              <button type="button" class="btn btn-gold btn-sm" onclick="openMealScannerModal()">📸 صوّر وجبتك</button>
-              <button type="button" class="btn btn-surface btn-sm" onclick="openFridgeModal()">🧊 الثلاجة</button>
-              <button type="button" class="btn btn-surface btn-sm" style="grid-column:span 2;" onclick="openWeeklyReportModal()">📊 تقرير الأسبوع الذكي</button>
+          <div class="ai-chat-card">
+            <div id="ai-setup-warn" class="v21-info-bar">
+              <span id="v21-info-txt">المحادثة ووصفات الثلاجة والتقرير الأسبوعي شغّالة مجاناً عبر Cloudflare AI • أضف GEMINI_API_KEY فقط لتحليل الصور والصوت الاستوديوي.</span>
+              <button type="button" class="btn btn-surface btn-sm" style="padding:3px 9px;font-size:0.72rem;" onclick="openAISettingsModal()" id="v21-info-btn">الإعدادات</button>
+            </div>
+            <div class="ai-chat-head">
+              <div class="flex-gap">
+                <span class="pulse-dot"></span>
+                <strong style="font-size:0.93rem;" id="v21-chat-head-title">المحادثة المباشرة مع المدرب</strong>
+              </div>
+              <span class="muted" style="font-size:0.74rem;" id="ai-conn-sub">متصل ببيانات يومك</span>
             </div>
 
-            <div class="form-group" style="margin:6px 0 0;text-align:right;">
-              <label class="form-label" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-voice-select" id="lbl-ai-voice">اختيار صوت المدرب الواقعي</label>
-              <select class="select" id="ai-voice-select" style="padding:7px 10px;font-size:0.8rem;" onchange="onGeminiVoiceChange(this.value)">
-                <option value="Puck">Puck — حماسي وودود (مقترح)</option>
-                <option value="Charon">Charon — عميق وفخم</option>
-                <option value="Fenrir">Fenrir — قوي ونشيط</option>
-                <option value="Kore">Kore — هادئة وواضحة</option>
-                <option value="Aoede">Aoede — دافئة وطبيعية</option>
-              </select>
-            </div>
+            <div class="ai-messages" id="ai-messages"></div>
 
-            <div class="form-group" style="margin:4px 0 0;text-align:right;">
-              <label class="form-label" style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;" for="ai-rate-select" id="lbl-ai-rate">سرعة التحدث</label>
-              <select class="select" id="ai-rate-select" style="padding:7px 10px;font-size:0.8rem;" onchange="setSpeechRate(this.value)">
-                <option value="0.9">هادئ (0.9×)</option>
-                <option value="1" selected>طبيعي (1.0×)</option>
-                <option value="1.15">سريع (1.15×)</option>
-                <option value="1.25">أسرع (1.25×)</option>
-              </select>
-            </div>
+            <div class="ai-prompts" id="v21-quick-prompts"></div>
+
+            <form class="ai-compose" onsubmit="sendAIMessage(event)">
+              <button type="button" class="cam-btn" onclick="openMealScannerModal()" title="صوّر وجبتك لحساب السعرات" aria-label="صوّر وجبتك">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </button>
+              <button type="button" class="mic-btn" id="ai-mic-btn" onclick="toggleVoiceInput()" title="تكلّم بالمايك" aria-label="تكلّم بالمايك">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+              </button>
+              <input class="input" id="ai-input" placeholder="اسأل مدربك أو قل له: شربت كوبين ماء / أكلت شاورما / وش آكل؟" autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm" id="v21-send-btn" style="height:42px;padding:0 16px;">إرسال</button>
+            </form>
           </div>
         </div>
-
-        <div class="ai-chat-card">
-          <div id="ai-setup-warn" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:color-mix(in srgb,var(--gold) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:0.78rem;flex-wrap:wrap;">
-            <span>⚠️ لتفعيل <strong>صوت Gemini الواقعي</strong> و<strong>تصوير الوجبات</strong> أضف مفتاح Gemini مرة واحدة.</span>
-            <button type="button" class="btn btn-gold btn-sm" style="padding:4px 10px;font-size:0.74rem;" onclick="openAISettingsModal()">⚙ تفعيل الآن</button>
-          </div>
-          <div class="ai-chat-head">
-            <div class="flex-gap">
-              <span class="pulse-dot"></span>
-              <strong style="font-size:0.94rem;">المحادثة المباشرة مع المدرب</strong>
-            </div>
-            <span class="muted" style="font-size:0.76rem;" id="ai-conn-sub">متصل ببيانات حسابك</span>
-          </div>
-
-          <div class="ai-messages" id="ai-messages"></div>
-
-          <div class="ai-prompts">
-            <button class="pill" onclick="openMealScannerModal()">📸 صوّر وجبتي</button>
-            <button class="pill" onclick="askQuickPrompt('وش آكل الحين؟')">وش آكل الحين؟</button>
-            <button class="pill" onclick="askQuickPrompt('كم باقي لي سعرات وبروتين؟')">كم باقي لي سعرات؟</button>
-            <button class="pill" onclick="askQuickPrompt('شربت كوبين ماء')">+ كوبين ماء</button>
-            <button class="pill" onclick="askQuickPrompt('أكلت بيضتين مسلوق وتوست أسمر')">سجّل فطوري</button>
-            <button class="pill" onclick="askQuickPrompt('وش تمريني اليوم؟')">وش تمريني اليوم؟</button>
-            <button class="pill" onclick="askQuickPrompt('شغل مؤقت الراحة 90 ثانية')">مؤقت 90ث</button>
-          </div>
-
-          <form class="ai-compose" onsubmit="sendAIMessage(event)">
-            <button type="button" class="cam-btn" onclick="openMealScannerModal()" title="صوّر وجبتك لحساب السعرات" aria-label="صوّر وجبتك">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </button>
-            <button type="button" class="mic-btn" id="ai-mic-btn" onclick="toggleVoiceInput()" title="تكلّم بالمايك" aria-label="تكلّم بالمايك">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
-            </button>
-            <input class="input" id="ai-input" placeholder="اسأل مدربك أو قل له: شربت كوبين ماء / أكلت شاورما..." autocomplete="off" />
-            <button type="submit" class="btn btn-primary btn-sm" style="height:42px;padding:0 16px;">إرسال</button>
-          </form>
-        </div>
-      </div>
-    
       </div>
     </section>
   
@@ -4854,34 +5153,26 @@
   </button>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav six-tabs" aria-label="التنقل للجوال">
+  <nav class="mobile-nav five-tabs" aria-label="التنقل للجوال">
     <button class="mob-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
       <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-      اليوم
+      <span>اليوم</span>
     </button>
     <button class="mob-btn" data-tab="meals" onclick="switchTab('meals')">
       <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M18 21V3c-2.5 2-4 5.2-4 9h4"/></svg>
-      الوجبات
+      <span>الوجبات</span>
     </button>
     <button class="mob-btn" data-tab="ai" onclick="switchTab('ai')">
       <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-      AI
+      <span>AI</span>
     </button>
     <button class="mob-btn" data-tab="gym" onclick="switchTab('gym')">
       <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
-      النادي
+      <span>النادي</span>
     </button>
-    <button class="mob-btn" data-tab="calc" onclick="switchTab('calc')">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3s4 4.2 4 8a4 4 0 1 1-8 0c0-1.6.7-3.2 1.6-4.5.3 1.4 1.2 2.2 1.9 2.5C11.2 7.5 12 5 12 3z"/></svg>
-      الأهداف
-    </button>
-    <button class="mob-btn" data-tab="tracker" onclick="switchTab('tracker')">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-      المتابعة
-    </button>
-    <button class="mob-btn" data-tab="wellness" onclick="switchTab('wellness')">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <span>الصحة</span>
+    <button class="mob-btn" id="mob-more-btn" data-tab="more" onclick="openMobileMoreSheet()">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+      <span>المزيد</span>
     </button>
   </nav>
 
@@ -6154,6 +6445,8 @@
 
     function showToast(msg, isError = false) {
       const wrap = document.getElementById("toast-wrap");
+      if (!wrap) return;
+      while (wrap.children.length >= 1) wrap.firstElementChild.remove();
       const el = document.createElement("div");
       el.className = "toast";
       if (isError) el.style.borderColor = "rgba(244,63,94,0.5)";
@@ -6161,8 +6454,8 @@
       wrap.appendChild(el);
       setTimeout(() => {
         el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
+        el.style.transition = "opacity 0.22s ease";
+        setTimeout(() => el.remove(), 240);
       }, 2400);
     }
 
@@ -21354,6 +21647,1479 @@ if (typeof window !== "undefined") {
       renderV19Showcase();
     };
     setTimeout(() => { try { renderV19Showcase(); } catch (_) {} }, 220);
+
+    /* ============================================================
+       v20.0: MY STUDIO — SIMPLE USER SELF-CUSTOMIZATION ENGINE
+              (Custom Daily Trackers, Pinned Tools, Section Reorder,
+               Theme/Density/Font Size, Quick Goals & Greeting Name)
+       ============================================================ */
+    const V20_STORE_KEY = "liqaty_v20_studio";
+    const V20_TRACK_LOG_KEY = "liqaty_v20_tracker_logs";
+    const V20_COLOR_MAP = {
+      emerald: "#34d399",
+      sky: "#38bdf8",
+      gold: "#facc15",
+      violet: "#a78bfa"
+    };
+
+    const V20_DEFAULT_STUDIO = () => ({
+      pinnedTools: [],
+      customTrackers: [],
+      greetingName: "",
+      density: "spacious",
+      fontScale: "md",
+      sectionsOrder: ["quote", "bento", "ramadan", "showcase"],
+      sectionsVisible: { quote: true, bento: true, ramadan: true, showcase: true }
+    });
+
+    function v20LoadStudio() {
+      try {
+        const raw = localStorage.getItem(V20_STORE_KEY);
+        if (!raw) return V20_DEFAULT_STUDIO();
+        const parsed = JSON.parse(raw);
+        return {
+          ...V20_DEFAULT_STUDIO(),
+          ...parsed,
+          pinnedTools: Array.isArray(parsed.pinnedTools) ? parsed.pinnedTools : [],
+          customTrackers: Array.isArray(parsed.customTrackers) ? parsed.customTrackers : [],
+          sectionsOrder: Array.isArray(parsed.sectionsOrder) && parsed.sectionsOrder.length ? parsed.sectionsOrder : ["quote", "bento", "ramadan", "showcase"],
+          sectionsVisible: { quote: true, bento: true, ramadan: true, showcase: true, ...(parsed.sectionsVisible || {}) }
+        };
+      } catch (_) { return V20_DEFAULT_STUDIO(); }
+    }
+
+    function v20SaveStudio(st) {
+      try { localStorage.setItem(V20_STORE_KEY, JSON.stringify(st)); } catch (_) {}
+      v20ApplyStudio();
+    }
+
+    function v20LoadTodayCounts() {
+      try {
+        const all = JSON.parse(localStorage.getItem(V20_TRACK_LOG_KEY) || "{}");
+        return all[getLocalDateKey()] || {};
+      } catch (_) { return {}; }
+    }
+
+    function v20IncrementTracker(tid) {
+      const st = v20LoadStudio();
+      const tr = st.customTrackers.find(x => x.id === tid);
+      if (!tr) return;
+      let all = {};
+      try { all = JSON.parse(localStorage.getItem(V20_TRACK_LOG_KEY) || "{}"); } catch (_) {}
+      const dk = getLocalDateKey();
+      if (!all[dk]) all[dk] = {};
+      const cur = Number(all[dk][tid]) || 0;
+      const next = cur >= tr.target ? 0 : cur + 1;
+      all[dk][tid] = next;
+      try { localStorage.setItem(V20_TRACK_LOG_KEY, JSON.stringify(all)); } catch (_) {}
+      v20RenderCustomStrip();
+      if (next === tr.target) showToast(AL(`أحسنت! أتممت «${tr.name}» ✓`, `Done! Completed "${tr.name}" ✓`));
+    }
+
+    function v20RenderCustomStrip() {
+      const strip = document.getElementById("v20-custom-strip");
+      if (!strip) return;
+      const st = v20LoadStudio();
+      const counts = v20LoadTodayCounts();
+      const pinned = st.pinnedTools.map(id => (typeof V18_TOOLS_CATALOG !== "undefined" ? V18_TOOLS_CATALOG.find(t => t.id === id) : null)).filter(Boolean);
+      const trackers = st.customTrackers || [];
+
+      if (!pinned.length && !trackers.length) {
+        strip.classList.remove("has-items");
+        strip.innerHTML = "";
+        return;
+      }
+      strip.classList.add("has-items");
+      strip.innerHTML = `
+        <div class="v20-strip-head">
+          <strong style="font-size:0.84rem;color:var(--primary-bright);">${AL("لوحتي السريعة المخصصة", "My Quick Pinned Strip")}</strong>
+          <button type="button" class="btn btn-surface btn-sm" style="padding:3px 10px;font-size:0.72rem;" onclick="openMyStudioModal()">${AL("تعديل", "Edit")}</button>
+        </div>
+        ${trackers.length ? `<div class="v20-strip-row">${trackers.map(tr => {
+          const cur = Number(counts[tr.id]) || 0;
+          const done = cur >= tr.target;
+          const col = V20_COLOR_MAP[tr.color] || "#34d399";
+          return `<button type="button" class="v20-tracker-chip ${done ? "done" : ""}" style="--chip-col:${col};" onclick="v20IncrementTracker('${escapeHtml(tr.id)}')">
+            <span>${done ? "✓ " : ""}${escapeHtml(tr.name)}</span>
+            <span class="v20-tracker-cnt tabular">${cur}/${tr.target}</span>
+          </button>`;
+        }).join("")}</div>` : ""}
+        ${pinned.length ? `<div class="v20-strip-row">${pinned.map(t => {
+          const idx = V18_TOOLS_CATALOG.indexOf(t);
+          return `<button type="button" class="v20-pin-chip" onclick="V18_TOOLS_CATALOG[${idx}].run()">★ ${escapeHtml(AL(t.ar, t.en))}</button>`;
+        }).join("")}</div>` : ""}
+      `;
+    }
+
+    function v20ApplyStudio() {
+      const st = v20LoadStudio();
+      // Density & Font Scale
+      document.documentElement.setAttribute("data-density", st.density === "compact" ? "compact" : "spacious");
+      document.documentElement.setAttribute("data-fontscale", ["md", "lg", "xl"].includes(st.fontScale) ? st.fontScale : "md");
+
+      // Reorder & Show/Hide top-level Dashboard sections via CSS order!
+      const secMap = {
+        quote: document.querySelector("#dashboard > .daily-quote-bar"),
+        bento: document.querySelector("#dashboard > .bento-hero"),
+        ramadan: document.getElementById("ramadan-dash-banner"),
+        showcase: document.getElementById("v19-dash-showcase")
+      };
+      st.sectionsOrder.forEach((key, idx) => {
+        const el = secMap[key];
+        if (!el) return;
+        el.style.order = String(10 + idx);
+        el.style.display = st.sectionsVisible[key] === false ? "none" : "";
+      });
+      // Keep any remaining dash child neatly positioned
+      const dashGrid = document.querySelector("#dashboard > .dash-grid");
+      if (dashGrid) dashGrid.style.order = "15";
+
+      v20RenderCustomStrip();
+    }
+
+    // Wrap getGreeting so custom user greeting name shows cleanly!
+    const _origGreetingV20 = getGreeting;
+    getGreeting = function() {
+      const base = _origGreetingV20();
+      const st = v20LoadStudio();
+      const gn = (st.greetingName || "").trim();
+      if (!gn) return base;
+      return currentSiteLang === "en" ? `${base}, ${gn}` : `${base} — ${gn}`;
+    };
+
+    // Wrap applySiteLang & renderDashboard so studio preferences persist cleanly
+    const _origDashV20 = renderDashboard;
+    renderDashboard = function() {
+      _origDashV20();
+      v20ApplyStudio();
+    };
+    const _origLangV20 = applySiteLang;
+    applySiteLang = function(lang) {
+      _origLangV20(lang);
+      const cb = document.getElementById("v18-cust-btn");
+      if (cb) cb.textContent = AL("اصنع لوحتي", "My Studio");
+      v20RenderCustomStrip();
+    };
+
+    // Override openCustomizeDashModal so any link opens the full simple My Studio!
+    let _v20StudioTab = "trackers";
+    let _v20NewColor = "emerald";
+
+    function _v20RenderStudioBody() {
+      const box = document.getElementById("v20-studio-body");
+      if (!box) return;
+      const st = v20LoadStudio();
+
+      if (_v20StudioTab === "trackers") {
+        box.innerHTML = `
+          <p class="muted" style="font-size:0.82rem;margin:0 0 10px;">${AL("أضف أزرار متابعة خاصة فيك (مثل: فحص سكر، كوب نعناع، قراءة 10 صفحات) وتطلع مباشرة أعلى صفحة اليوم بضغطة +1.", "Create your own daily +1 tap buttons (e.g. mint tea, 15m walk, reading) shown right at the top of Today.")}</p>
+          <form onsubmit="v20AddCustomTracker(event)" class="card card-tight mb-2">
+            <div class="admin-grid-2" style="margin-bottom:8px;">
+              <div class="admin-field">
+                <label for="v20-tr-name">${AL("اسم البطاقة", "Shortcut Name")}</label>
+                <input class="input" id="v20-tr-name" required maxlength="32" placeholder="${AL("مثال: كوب نعناع / قراءة", "e.g. Mint tea / Reading")}" />
+              </div>
+              <div class="admin-field">
+                <label for="v20-tr-tgt">${AL("الهدف اليومي (عدد الضغطات)", "Daily Target")}</label>
+                <input class="input tabular" id="v20-tr-tgt" type="number" min="1" max="20" value="1" />
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="muted" style="font-size:0.78rem;font-weight:700;">${AL("اللون:", "Color:")}</span>
+                ${Object.entries(V20_COLOR_MAP).map(([k, hex]) => `<button type="button" class="v20-color-dot ${_v20NewColor===k?"active":""}" style="background:${hex};" onclick="_v20NewColor='${k}';this.parentElement.querySelectorAll('.v20-color-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')" aria-label="${k}"></button>`).join("")}
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">${AL("+ أضف البطاقة", "+ Add Shortcut")}</button>
+            </div>
+          </form>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${st.customTrackers.map(tr => `
+              <div class="v20-layout-row">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:${V20_COLOR_MAP[tr.color]||"#34d399"};"></span>
+                  <strong>${escapeHtml(tr.name)}</strong>
+                  <span class="muted tabular" style="font-size:0.76rem;">(${AL("الهدف", "Goal")}: ${tr.target})</span>
+                </div>
+                <button type="button" class="btn btn-surface btn-sm" style="color:#fb7185;" onclick="v20DeleteTracker('${escapeHtml(tr.id)}')">${AL("حذف", "Delete")}</button>
+              </div>`).join("") || `<div class="muted" style="text-align:center;padding:16px;">${AL("ما أضفت بطاقات خاصة بعد — جرّب تضيف أول وحدة فوق!", "No custom shortcuts yet — add your first one above!")}</div>`}
+          </div>`;
+      } else if (_v20StudioTab === "pins") {
+        const list = (typeof V18_TOOLS_CATALOG !== "undefined") ? V18_TOOLS_CATALOG : [];
+        box.innerHTML = `
+          <p class="muted" style="font-size:0.82rem;margin:0 0 10px;">${AL("اختر أدواتك المفضلة لتظهر لك فوراً كأزرار سريعة أعلى صفحة اليوم:", "Tap any tool to pin it as a quick shortcut at the top of Today:")}</p>
+          <div class="v20-pin-grid">
+            ${list.map(t => {
+              const on = st.pinnedTools.includes(t.id);
+              return `<button type="button" class="v20-pin-toggle ${on ? "on" : ""}" onclick="v20TogglePin('${t.id}')">
+                <span>${escapeHtml(AL(t.ar, t.en))}</span>
+                <span style="color:${on ? "var(--primary-bright)" : "var(--muted)"};">${on ? "★" : "☆"}</span>
+              </button>`;
+            }).join("")}
+          </div>`;
+      } else if (_v20StudioTab === "layout") {
+        const names = {
+          quote: AL("عبارة التحفيز اليومية", "Daily Quote Bar"),
+          bento: AL("ميزان السعرات والماكروز", "Calorie Ring & Macros"),
+          ramadan: AL("عدّاد وجدول رمضان 1448", "Ramadan 1448 Banner"),
+          showcase: AL("معرض الـ 20 أداة المفتوح", "20 Smart Tools Gallery")
+        };
+        box.innerHTML = `
+          <p class="muted" style="font-size:0.82rem;margin:0 0 10px;">${AL("رتّب أقسام صفحة اليوم بالأسهم أو أخفِ اللي ما تحتاجه — التغيير فوري:", "Reorder sections with arrows or toggle visibility — updates live:")}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${st.sectionsOrder.map((key, idx) => `
+              <div class="v20-layout-row">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:0.86rem;">
+                  <input type="checkbox" ${st.sectionsVisible[key] !== false ? "checked" : ""} onchange="v20ToggleSec('${key}', this.checked)" style="width:18px;height:18px;accent-color:var(--primary);" />
+                  <span>${names[key] || key}</span>
+                </label>
+                <div class="flex-gap" style="gap:6px;">
+                  <button type="button" class="btn btn-surface btn-sm" style="padding:4px 9px;" ${idx === 0 ? "disabled" : ""} onclick="v20MoveSec('${key}', -1)">↑</button>
+                  <button type="button" class="btn btn-surface btn-sm" style="padding:4px 9px;" ${idx === st.sectionsOrder.length - 1 ? "disabled" : ""} onclick="v20MoveSec('${key}', 1)">↓</button>
+                </div>
+              </div>`).join("")}
+          </div>`;
+      } else if (_v20StudioTab === "look") {
+        box.innerHTML = `
+          <div class="card card-tight mb-2">
+            <strong style="font-size:0.88rem;display:block;margin-bottom:8px;">${AL("المظهر العام", "Appearance Mode")}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-surface btn-sm" onclick="toggleTheme()">${AL("تبديل داكن / فاتح", "Toggle Dark / Light")}</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openThemePresetsModal()">${AL("تغيير ألوان الثيم (4 ثيمات)", "4 Luxury Color Themes")}</button>
+            </div>
+          </div>
+          <div class="card card-tight mb-2">
+            <strong style="font-size:0.88rem;display:block;margin-bottom:8px;">${AL("راحة البطاقات (الكثافة)", "Card Spacing Density")}</strong>
+            <div class="flex-gap">
+              <button type="button" class="pill ${st.density!=="compact"?"active":""}" onclick="v20SetPref('density','spacious')">${AL("مريح وواسع", "Spacious")}</button>
+              <button type="button" class="pill ${st.density==="compact"?"active":""}" onclick="v20SetPref('density','compact')">${AL("مضغوط وأكثر تركيزاً", "Compact")}</button>
+            </div>
+          </div>
+          <div class="card card-tight">
+            <strong style="font-size:0.88rem;display:block;margin-bottom:8px;">${AL("حجم الخط (لقراءة أسهل)", "Text Size (Readability)")}</strong>
+            <div class="flex-gap">
+              <button type="button" class="pill ${st.fontScale==="md"?"active":""}" onclick="v20SetPref('fontScale','md')">${AL("عادي 100%", "Normal 100%")}</button>
+              <button type="button" class="pill ${st.fontScale==="lg"?"active":""}" onclick="v20SetPref('fontScale','lg')">${AL("أكبر 108%", "Large 108%")}</button>
+              <button type="button" class="pill ${st.fontScale==="xl"?"active":""}" onclick="v20SetPref('fontScale','xl')">${AL("كبير جداً 114%", "XL 114%")}</button>
+            </div>
+          </div>`;
+      } else if (_v20StudioTab === "goals") {
+        const p = state.profile || {};
+        box.innerHTML = `
+          <form onsubmit="v20SaveQuickGoals(event)" class="card card-tight" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="admin-field">
+              <label for="v20-g-name">${AL("اسم الترحيب المخصص (اختياري)", "Custom Greeting Name (optional)")}</label>
+              <input class="input" id="v20-g-name" maxlength="28" value="${escapeHtml(st.greetingName || "")}" placeholder="${AL("مثال: يا كابتن ماهر", "e.g. Coach Maher")}" />
+            </div>
+            <div class="admin-grid-2">
+              <div class="admin-field">
+                <label for="v20-g-cal">${AL("هدف السعرات اليومي", "Daily Calories")}</label>
+                <input class="input tabular" id="v20-g-cal" type="number" min="1000" max="6000" value="${Math.round(p.targetCal || 2200)}" />
+              </div>
+              <div class="admin-field">
+                <label for="v20-g-prot">${AL("هدف البروتين (جم)", "Daily Protein (g)")}</label>
+                <input class="input tabular" id="v20-g-prot" type="number" min="40" max="400" value="${Math.round(p.targetProt || 150)}" />
+              </div>
+              <div class="admin-field">
+                <label for="v20-g-water">${AL("هدف الماء (أكواب)", "Water Goal (cups)")}</label>
+                <input class="input tabular" id="v20-g-water" type="number" min="4" max="20" value="${Math.round(p.waterTarget || 10)}" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">${AL("حفظ وتحديث يومي فوراً", "Save & Apply Immediately")}</button>
+          </form>`;
+      }
+    }
+
+    function v20AddCustomTracker(e) {
+      e.preventDefault();
+      const name = (document.getElementById("v20-tr-name")?.value || "").trim().slice(0, 32);
+      const target = Math.max(1, Math.min(20, parseInt(document.getElementById("v20-tr-tgt")?.value || "1", 10) || 1));
+      if (!name) return;
+      const st = v20LoadStudio();
+      st.customTrackers.push({ id: "ct_" + Date.now().toString(36), name, target, color: _v20NewColor });
+      v20SaveStudio(st);
+      _v20RenderStudioBody();
+      showToast(AL("تمت إضافة بطاقتك بنجاح ✓", "Shortcut added ✓"));
+    }
+    function v20DeleteTracker(id) {
+      const st = v20LoadStudio();
+      st.customTrackers = st.customTrackers.filter(x => x.id !== id);
+      v20SaveStudio(st);
+      _v20RenderStudioBody();
+    }
+    function v20TogglePin(toolId) {
+      const st = v20LoadStudio();
+      const i = st.pinnedTools.indexOf(toolId);
+      if (i >= 0) st.pinnedTools.splice(i, 1);
+      else st.pinnedTools.push(toolId);
+      v20SaveStudio(st);
+      _v20RenderStudioBody();
+    }
+    function v20ToggleSec(key, vis) {
+      const st = v20LoadStudio();
+      st.sectionsVisible[key] = Boolean(vis);
+      v20SaveStudio(st);
+    }
+    function v20MoveSec(key, dir) {
+      const st = v20LoadStudio();
+      const idx = st.sectionsOrder.indexOf(key);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= st.sectionsOrder.length) return;
+      [st.sectionsOrder[idx], st.sectionsOrder[target]] = [st.sectionsOrder[target], st.sectionsOrder[idx]];
+      v20SaveStudio(st);
+      _v20RenderStudioBody();
+    }
+    function v20SetPref(key, val) {
+      const st = v20LoadStudio();
+      st[key] = val;
+      v20SaveStudio(st);
+      _v20RenderStudioBody();
+    }
+    function v20SaveQuickGoals(e) {
+      e.preventDefault();
+      const st = v20LoadStudio();
+      st.greetingName = (document.getElementById("v20-g-name")?.value || "").trim().slice(0, 28);
+      v20SaveStudio(st);
+      if (state && state.profile) {
+        state.profile.targetCal = Math.max(1000, Math.min(6000, parseInt(document.getElementById("v20-g-cal")?.value || "2200", 10) || 2200));
+        state.profile.targetProt = Math.max(40, Math.min(400, parseInt(document.getElementById("v20-g-prot")?.value || "150", 10) || 150));
+        state.profile.waterTarget = Math.max(4, Math.min(20, parseInt(document.getElementById("v20-g-water")?.value || "10", 10) || 10));
+        saveState();
+      }
+      try { renderDashboard(); } catch (_) {}
+      showToast(AL("تم تحديث أهدافك وتحيتك فوراً ✓", "Goals & greeting updated ✓"));
+    }
+    function v20ResetAll() {
+      if (!confirm(AL("هل تريد إعادة لوحة اليوم والمظهر للإعدادات الافتراضية؟", "Reset layout, pinned tools, text size & density to defaults?"))) return;
+      localStorage.removeItem(V20_STORE_KEY);
+      v20ApplyStudio();
+      try { renderDashboard(); } catch (_) {}
+      _v20RenderStudioBody();
+      showToast(AL("تمت الإعادة للافتراضي ✓", "Reset to defaults ✓"));
+    }
+
+    function openMyStudioModal(tab) {
+      _v20StudioTab = tab || "trackers";
+      const tabs = [
+        ["trackers", "بطاقاتي اليومية", "My Trackers"],
+        ["pins", "الأدوات المفضلة", "Pinned Tools"],
+        ["layout", "الترتيب والإظهار", "Layout"],
+        ["look", "المظهر والخط", "Look & Size"],
+        ["goals", "أهدافي السريعة", "Quick Goals"]
+      ];
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;">${AL("اصنع لوحتي — تخصيص بسيط وسريع", "My Studio — Simple Self-Customization")}</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">${AL("تحكم كامل بكل شيء بنفسك: بطاقاتك الخاصة، المفضلة، الترتيب، الخط، وأهدافك.", "Make Liqaty yours: custom +1 trackers, pins, layout order, font size & quick goals.")}</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()" aria-label="${AL("إغلاق", "Close")}">✕</button>
+        </div>
+        <div class="admin-tab-row">
+          ${tabs.map(([k, ar, en]) => `<button type="button" class="pill ${_v20StudioTab===k?"active":""}" onclick="_v20StudioTab='${k}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');_v20RenderStudioBody()">${AL(ar, en)}</button>`).join("")}
+        </div>
+        <div id="v20-studio-body"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-surface btn-sm" onclick="v20ResetAll()">${AL("إعادة للافتراضي", "Reset Defaults")}</button>
+        </div>
+      `);
+      document.querySelector(".modal")?.classList.add("admin-wide");
+      _v20RenderStudioBody();
+    }
+
+    // Hook openCustomizeDashModal -> opens the richer My Studio layout tab!
+    if (typeof openCustomizeDashModal === "function") {
+      openCustomizeDashModal = function() { openMyStudioModal("layout"); };
+    }
+
+    // Add My Studio to Ctrl+K Quick Search & boot preferences cleanly!
+    if (typeof CMDK_ITEMS !== "undefined" && Array.isArray(CMDK_ITEMS) && !CMDK_ITEMS.some(x => x.en === "My Studio (Customize Everything)")) {
+      CMDK_ITEMS.unshift({ ar: "اصنع لوحتي — تخصيص كامل وبسيط", en: "My Studio (Customize Everything)", run: () => openMyStudioModal("trackers") });
+    }
+    setTimeout(() => { try { v20ApplyStudio(); } catch (_) {} }, 260);
+
+    /* ============================================================
+       v20.1: SIMPLIFIED NAVIGATION CONTROLLER (5+More Desktop & Mobile)
+       ============================================================ */
+    function toggleNavMoreMenu() {
+      const m = document.getElementById("nav-more-menu");
+      const b = document.getElementById("nav-more-btn");
+      if (!m) return;
+      const open = m.classList.toggle("open");
+      if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    function closeNavMoreMenu() {
+      const m = document.getElementById("nav-more-menu");
+      const b = document.getElementById("nav-more-btn");
+      if (m) m.classList.remove("open");
+      if (b) b.setAttribute("aria-expanded", "false");
+    }
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest("#nav-more-wrap")) closeNavMoreMenu();
+    });
+
+    function v201SyncNavActive(tabId) {
+      const nb = document.getElementById("nav-more-btn");
+      if (nb) nb.classList.toggle("active", tabId === "calc" || tabId === "tracker");
+      const mb = document.getElementById("mob-more-btn");
+      if (mb) mb.classList.toggle("active", tabId === "wellness" || tabId === "calc" || tabId === "tracker");
+    }
+
+    function v201SyncNavLang() {
+      const lbl = document.getElementById("nav-more-lbl");
+      if (lbl) lbl.textContent = AL("المزيد", "More");
+      const mobLbl = document.querySelector("#mob-more-btn span");
+      if (mobLbl) mobLbl.textContent = AL("المزيد", "More");
+      const mMap = {
+        calc: AL("الأهداف والسعرات", "Goals & Macros"),
+        tracker: AL("المتابعة والوزن", "Weight & Progress"),
+        studio: AL("اصنع لوحتي", "My Studio"),
+        cmd: AL("بحث سريع (Ctrl+K)", "Quick Search (Ctrl+K)"),
+        ramadan: AL("رمضان 1448", "Ramadan 1448"),
+        feast: AL("دليل العزايم", "Saudi Feasts"),
+        pay: AL("الاشتراك والدفع", "Plans & Pay")
+      };
+      Object.entries(mMap).forEach(([k, val]) => {
+        const sp = document.querySelector(`#nav-more-menu [data-m="${k}"]`);
+        if (sp) sp.textContent = val;
+      });
+    }
+
+    function openMobileMoreSheet() {
+      const items = [
+        { ar: "الصحة والنوم", en: "Wellness & Sleep", act: () => { closeModal(); switchTab("wellness"); }, tab: "wellness" },
+        { ar: "الأهداف والسعرات", en: "Goals & Macros", act: () => { closeModal(); switchTab("calc"); }, tab: "calc" },
+        { ar: "المتابعة والوزن", en: "Weight & Progress", act: () => { closeModal(); switchTab("tracker"); }, tab: "tracker" },
+        { ar: "اصنع لوحتي", en: "My Studio", act: () => { closeModal(); openMyStudioModal(); } },
+        { ar: "الـ 20 أداة ذكية", en: "20 Smart Tools", act: () => { closeModal(); switchTab("dashboard"); setTimeout(() => document.getElementById("v19-dash-showcase")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120); } },
+        { ar: "بحث سريع", en: "Quick Search", act: () => { closeModal(); openCmdK(); } },
+        { ar: "رمضان 1448", en: "Ramadan 1448", act: () => { closeModal(); openRamadanModal(); } },
+        { ar: "دليل العزايم", en: "Saudi Feasts", act: () => { closeModal(); openFeastModal(); } },
+        { ar: "الاشتراك والدفع", en: "Plans & Pay", gold: true, act: () => { closeModal(); openLiqatyPayModal(); } },
+        { ar: "تثبيت التطبيق", en: "Install App", act: () => { closeModal(); openInstallAppModal(); } },
+        { ar: "الدعم الفني", en: "Support Chat", act: () => { closeModal(); openSupportModal("new"); } },
+        { ar: "تبديل اللغة (EN / عربي)", en: "Switch Language", act: () => { closeModal(); toggleSiteLang(); } }
+      ];
+      window._v201SheetActs = items.map(it => it.act);
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.18rem;">${AL("المزيد من الأقسام والأدوات", "More Pages & Tools")}</h2>
+            <p class="muted" style="margin:3px 0 0;font-size:0.8rem;">${AL("وصول سريع بنقرة واحدة — قائمة بسيطة ومريحة.", "One-tap access to everything else.")}</p>
+          </div>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="${AL("إغلاق", "Close")}">✕</button>
+        </div>
+        <div class="v201-sheet-grid">
+          ${items.map((it, i) => `<button type="button" class="v201-sheet-btn ${it.tab && activeTab === it.tab ? "is-active" : ""} ${it.gold ? "is-gold" : ""}" onclick="window._v201SheetActs[${i}]()">${escapeHtml(AL(it.ar, it.en))}</button>`).join("")}
+        </div>
+      `);
+    }
+
+    const _origSwitchV201 = switchTab;
+    switchTab = function(tabId) {
+      closeNavMoreMenu();
+      _origSwitchV201(tabId);
+      v201SyncNavActive(tabId);
+    };
+    const _origLangV201 = applySiteLang;
+    applySiteLang = function(lang) {
+      _origLangV201(lang);
+      v201SyncNavLang();
+    };
+    setTimeout(() => { v201SyncNavActive(activeTab); v201SyncNavLang(); }, 280);
+
+    /* ============================================================
+       v21.0: COMPLETE AI COACH ENGINE OVERHAUL
+              (Cloudflare Worker v7.0.0, Bilingual AR/EN, Anti-Repeat,
+               Rich Context, 12 Action Types, Smart Voice Scorer)
+       ============================================================ */
+    let aiCoachStyle = "balanced";
+    try {
+      const savedSt = localStorage.getItem("liqaty_ai_style");
+      if (["balanced", "strict", "bulk", "quick"].includes(savedSt)) aiCoachStyle = savedSt;
+    } catch (_) {}
+    let aiAzureConfigured = false;
+    let aiSending = false;
+    let _v21VoiceCacheList = [];
+
+    function _v21ScoreVoice(v, lang, wantFemale) {
+      const vl = String(v.lang || "").toLowerCase();
+      const nm = String(v.name || "").toLowerCase();
+      let score = 0;
+      if (lang === "en") {
+        if (vl.startsWith("en-us") || vl.startsWith("en-gb")) score += 60;
+        else if (vl.startsWith("en")) score += 45;
+        else return -100;
+      } else {
+        if (vl.startsWith("ar-sa") || vl.startsWith("ar-ae") || vl.startsWith("ar-eg")) score += 70;
+        else if (vl.startsWith("ar")) score += 55;
+        else return -100;
+      }
+      if (/natural|neural|online/i.test(nm)) score += 35;
+      if (/microsoft/i.test(nm)) score += 18;
+      if (/google/i.test(nm)) score += 16;
+      if (/hamed|zariyah|shakir|salma|maged|tarik|fatima|andrew|aria|guy|jenny|samantha/i.test(nm)) score += 14;
+      const isFemName = /zariyah|salma|fatima|aria|jenny|samantha|laila|amira|female/i.test(nm);
+      if (wantFemale && isFemName) score += 12;
+      if (!wantFemale && !isFemName) score += 8;
+      if (/compact|espeak/i.test(nm)) score -= 25;
+      return score;
+    }
+
+    function pickBestBrowserVoice(lang) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      _v21VoiceCacheList = voices;
+      const wantFemale = aiGeminiVoice === "Kore" || aiGeminiVoice === "Aoede";
+      let best = null, bestScore = -999;
+      for (const v of voices) {
+        const sc = _v21ScoreVoice(v, lang, wantFemale);
+        if (sc > bestScore) { bestScore = sc; best = v; }
+      }
+      return bestScore > 0 ? best : null;
+    }
+
+    function v21RefreshVoiceHint() {
+      const el = document.getElementById("v21-best-voice-hint");
+      if (!el) return;
+      if (hasLiveGeminiCap()) {
+        el.textContent = AL(`محرك الصوت النشط: Gemini Studio (${aiGeminiVoice})`, `Active voice: Gemini Studio (${aiGeminiVoice})`);
+      } else if (aiAzureConfigured) {
+        el.textContent = AL("محرك الصوت النشط: Azure Neural السعودي", "Active voice: Azure Neural TTS");
+      } else {
+        const best = pickBestBrowserVoice(currentSiteLang);
+        el.textContent = best
+          ? AL(`أفضل صوت محلي بجهازك: ${best.name}`, `Best device voice: ${best.name}`)
+          : AL("صوت المتصفح الافتراضي — يختار الأوضح تلقائياً.", "Default browser voice — auto-selects clearest.");
+      }
+    }
+    if ("speechSynthesis" in window && typeof speechSynthesis.onvoiceschanged !== "undefined") {
+      try { speechSynthesis.addEventListener("voiceschanged", v21RefreshVoiceHint); } catch (_) {}
+    }
+
+    function setAICoachStyle(st) {
+      if (!["balanced", "strict", "bulk", "quick"].includes(st)) return;
+      aiCoachStyle = st;
+      try { localStorage.setItem("liqaty_ai_style", st); } catch (_) {}
+      document.querySelectorAll("#v21-style-row .v21-style-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.style === st);
+      });
+      const labels = {
+        balanced: AL("متوازن", "Balanced"),
+        strict: AL("تنشيف حازم", "Strict Cut"),
+        bulk: AL("بناء عضل", "Muscle Gain"),
+        quick: AL("مختصر جداً", "Ultra-Brief")
+      };
+      showToast(AL(`تم تغيير أسلوب المدرب: ${labels[st]}`, `Coach style: ${labels[st]}`));
+    }
+
+    function v21RenderQuickPrompts() {
+      const box = document.getElementById("v21-quick-prompts");
+      if (!box) return;
+      const prompts = currentSiteLang === "en" ? [
+        { lbl: "Scan Meal", fn: "openMealScannerModal()" },
+        { lbl: "What to eat?", q: "What should I eat right now based on my remaining macros?" },
+        { lbl: "Macros left?", q: "How many calories and protein do I have left today?" },
+        { lbl: "+2 Water", q: "I drank 2 cups of water" },
+        { lbl: "Log Espresso", q: "Log an espresso (75mg caffeine)" },
+        { lbl: "Today's Workout", q: "What is my workout today?" },
+        { lbl: "90s Timer", q: "Start a 90 second rest timer" },
+        { lbl: "7-Day Report", fn: "openWeeklyReportModal()" }
+      ] : [
+        { lbl: "صوّر وجبتي", fn: "openMealScannerModal()" },
+        { lbl: "وش آكل الحين؟", q: "وش آكل الحين يناسب سعراتي وبروتيني المتبقي؟" },
+        { lbl: "كم باقي لي؟", q: "كم باقي لي سعرات وبروتين اليوم؟" },
+        { lbl: "+ كوبين ماء", q: "شربت كوبين ماء" },
+        { lbl: "سجّل قهوة", q: "سجل لي إسبريسو 75 ملجم كافيين" },
+        { lbl: "تمريني اليوم", q: "وش تمريني اليوم؟" },
+        { lbl: "مؤقت 90ث", q: "شغل مؤقت الراحة 90 ثانية" },
+        { lbl: "تقرير الأسبوع", fn: "openWeeklyReportModal()" }
+      ];
+      box.innerHTML = prompts.map(p => p.fn
+        ? `<button type="button" class="pill" onclick="${p.fn}">${escapeHtml(p.lbl)}</button>`
+        : `<button type="button" class="pill" onclick="askQuickPrompt('${p.q.replace(/'/g, "\\'")}')">${escapeHtml(p.lbl)}</button>`
+      ).join("");
+    }
+
+    function v21SyncCoachLang() {
+      const setTxt = (id, ar, en) => { const e = document.getElementById(id); if (e) e.textContent = AL(ar, en); };
+      setTxt("v21-ai-title", "مدرب لياقتي الذكي AI", "Liqaty AI Coach");
+      setTxt("v21-ai-sub", "مدرب يفهم بيانات يومك، ماكروزك، نومك، كافيينك، وتمارينك — يجاوب بدون تكرار وينفّذ الأوامر مباشرة داخل التطبيق.", "Context-aware coach synced to your macros, sleep, caffeine & gym — zero repetition and live in-app actions.");
+      setTxt("v21-export-btn", "تصدير المحادثة", "Export Chat");
+      setTxt("v21-settings-btn", "الإعدادات", "Settings");
+      setTxt("v21-clear-btn", "محادثة جديدة", "New Chat");
+      setTxt("v21-gate-title", "المدرب الذكي AI ضمن باقة Liqaty Pro", "AI Coach is included in Liqaty Pro");
+      setTxt("v21-gate-desc", "محادثة ذكية فورية مرتبطة بيومك، تسجيل الماء والوجبات والكافيين بالكلام، وصفات الثلاجة الذكية، وتقريرك الأسبوعي.", "Real-time smart coaching, voice & chat logging, fridge recipes, and weekly summaries.");
+      setTxt("v21-gate-cta", "اشترك في Liqaty Pro الآن", "Upgrade to Liqaty Pro");
+      setTxt("v21-gate-price", "تبدأ الباقات من 19 ر.س/شهر • 49 ر.س/3 شهور • 99 ر.س/سنة • 149 ر.س مدى الحياة", "Plans from 19 SAR/mo • 49 SAR/3mo • 99 SAR/yr • 149 SAR lifetime");
+      setTxt("v21-style-lbl", "أسلوب المدرب", "Coach Style");
+      setTxt("v21-stop-btn", "إيقاف الصوت", "Stop Audio");
+      setTxt("v21-btn-scan", "صوّر وجبتك", "Scan Meal");
+      setTxt("v21-btn-fridge", "الثلاجة AI", "Fridge AI");
+      setTxt("v21-btn-report", "تقرير الأسبوع الذكي", "Weekly Report");
+      setTxt("lbl-ai-voice", "نبرة صوت المدرب", "Voice Tone");
+      setTxt("lbl-ai-rate", "سرعة التحدث", "Speech Speed");
+      setTxt("v21-info-txt", "المحادثة ووصفات الثلاجة والتقرير الأسبوعي تعمل مباشرة عبر Cloudflare AI • أضف GEMINI_API_KEY فقط لتحليل الصور والصوت الاستوديوي.", "Chat, Fridge AI & Weekly Report run live on Cloudflare AI • Add GEMINI_API_KEY only for photo vision & studio voice.");
+      setTxt("v21-info-btn", "الإعدادات", "Settings");
+      setTxt("v21-chat-head-title", "المحادثة المباشرة مع المدرب", "Live Coach Chat");
+      setTxt("v21-send-btn", "إرسال", "Send");
+      const inp = document.getElementById("ai-input");
+      if (inp) inp.placeholder = AL("اسأل مدربك أو قل له: شربت كوبين ماء / أكلت شاورما / وش آكل؟", "Ask anything or say: drank 2 cups of water / log espresso / what to eat?");
+      const asBtn = document.getElementById("ai-autospeak-btn");
+      if (asBtn) asBtn.textContent = aiVoiceAutoSpeak ? AL("النطق التلقائي: مفعّل", "Auto-speak: ON") : AL("النطق التلقائي: متوقف", "Auto-speak: OFF");
+      const styleNames = { balanced: ["متوازن", "Balanced"], strict: ["تنشيف حازم", "Strict Cut"], bulk: ["بناء عضل", "Muscle Gain"], quick: ["مختصر جداً", "Quick"] };
+      document.querySelectorAll("#v21-style-row .v21-style-pill").forEach(b => {
+        const pair = styleNames[b.dataset.style];
+        if (pair) b.textContent = AL(pair[0], pair[1]);
+        b.classList.toggle("active", b.dataset.style === aiCoachStyle);
+      });
+      if (!aiListening) {
+        const st = document.getElementById("ai-status-text");
+        if (st) st.textContent = AL("اضغط على الدائرة وتكلّم", "Tap the orb to speak");
+      }
+      v21RenderQuickPrompts();
+      v21RefreshVoiceHint();
+    }
+
+    probeLiqatyApi = async function(force = false) {
+      if (!force && aiCloudAvailable === true) return;
+      if (!force && aiCloudAvailable === false && Date.now() - aiCloudLastFailAt < 25000) return;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/health`, { method: "GET", headers: getApiHeaders() });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        aiCloudAvailable = data.status === "ok";
+        aiGeminiConfigured = Boolean(data.geminiConfigured);
+        aiAzureConfigured = Boolean(data.azureTtsConfigured);
+        aiWorkersAiBound = Boolean(data.workersAiBound);
+        if (!aiCloudAvailable) aiCloudLastFailAt = Date.now();
+      } catch (_) {
+        aiCloudAvailable = false;
+        aiCloudLastFailAt = Date.now();
+      }
+      updateAIBadges();
+    };
+
+    updateAIBadges = function() {
+      const badge = document.getElementById("ai-mode-badge");
+      const vTag = document.getElementById("ai-voice-engine-tag");
+      const conn = document.getElementById("ai-conn-sub");
+      const infoBar = document.getElementById("ai-setup-warn");
+      if (badge) {
+        if (aiCloudAvailable === true && hasLiveGeminiCap()) badge.textContent = AL("متصل بـ Gemini Live", "Gemini Live Ready");
+        else if (aiCloudAvailable === true && aiWorkersAiBound) badge.textContent = AL("متصل بـ Cloudflare AI", "Cloudflare AI Ready");
+        else if (aiCloudAvailable === false) badge.textContent = AL("الوضع المحلي الفوري", "Instant Local Mode");
+        else badge.textContent = AL("جاري الاتصال...", "Connecting...");
+      }
+      if (vTag) {
+        if (hasLiveGeminiCap()) vTag.textContent = AL(`صوت Gemini الواقعي (${aiGeminiVoice})`, `Gemini Studio Voice (${aiGeminiVoice})`);
+        else if (aiAzureConfigured) vTag.textContent = AL("صوت Azure Neural السعودي", "Azure Neural Voice");
+        else vTag.textContent = AL("صوت المتصفح الذكي (تلقائي)", "Smart Device Voice");
+      }
+      if (infoBar) infoBar.classList.toggle("show", aiCloudAvailable !== null && !hasLiveGeminiCap());
+      if (conn) {
+        conn.textContent = hasLiveGeminiCap()
+          ? AL("ذكاء كامل • رؤية الصور • صوت استوديوي", "Full AI • Photo Vision • Studio Voice")
+          : (aiCloudAvailable ? AL("محادثة + ثلاجة + تقرير حي عبر Cloudflare AI", "Live Chat + Fridge + Report via Cloudflare AI") : AL("وضع محلي ذكي متصل بيومك", "Fast local mode synced to your day"));
+      }
+      const sel = document.getElementById("ai-voice-select");
+      if (sel && sel.value !== aiGeminiVoice) sel.value = aiGeminiVoice;
+      v21SyncCoachLang();
+    };
+
+    toggleAutoSpeak = function() {
+      aiVoiceAutoSpeak = !aiVoiceAutoSpeak;
+      const btn = document.getElementById("ai-autospeak-btn");
+      if (btn) btn.textContent = aiVoiceAutoSpeak ? AL("النطق التلقائي: مفعّل", "Auto-speak: ON") : AL("النطق التلقائي: متوقف", "Auto-speak: OFF");
+      if (!aiVoiceAutoSpeak) stopSpeaking();
+    };
+
+    onGeminiVoiceChange = function(val) {
+      const allowed = ["Puck", "Charon", "Fenrir", "Kore", "Aoede"];
+      aiGeminiVoice = allowed.includes(val) ? val : "Puck";
+      try { localStorage.setItem("liqaty_gemini_voice", aiGeminiVoice); } catch (_) {}
+      updateAIBadges();
+      showToast(AL(`تم اختيار صوت المدرب: ${aiGeminiVoice}`, `Voice set to: ${aiGeminiVoice}`));
+    };
+
+    stopSpeaking = function() {
+      if (aiAudioAbort) { try { aiAudioAbort.abort(); } catch (_) {} aiAudioAbort = null; }
+      if (aiAudioEl) { try { aiAudioEl.pause(); aiAudioEl.src = ""; } catch (_) {} aiAudioEl = null; }
+      if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (_) {} }
+      if (!aiListening) setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen"));
+    };
+
+    fallbackBrowserSpeak = function(clean) {
+      if (!("speechSynthesis" in window)) {
+        setAIOrbState("idle", AL("المتصفح لا يدعم الصوت", "Speech not supported"));
+        return;
+      }
+      try { speechSynthesis.cancel(); } catch (_) {}
+      const utt = new SpeechSynthesisUtterance(clean);
+      const isEn = currentSiteLang === "en" || (!/[\u0600-\u06FF]/.test(clean) && /[a-zA-Z]{3,}/.test(clean));
+      utt.lang = isEn ? "en-US" : "ar-SA";
+      utt.rate = aiSpeechRate;
+      utt.pitch = (aiGeminiVoice === "Charon") ? 0.92 : (aiGeminiVoice === "Kore" ? 1.04 : 1.0);
+      const best = pickBestBrowserVoice(isEn ? "en" : "ar");
+      if (best) utt.voice = best;
+      utt.onstart = () => setAIOrbState("speaking", AL(`يتحدث الآن${best ? " (" + best.name.split(" ")[0] + ")" : ""}...`, `Speaking${best ? " (" + best.name.split(" ")[0] + ")" : ""}...`));
+      utt.onend = () => { if (!aiListening) setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen")); };
+      utt.onerror = () => { if (!aiListening) setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen")); };
+      try { speechSynthesis.speak(utt); } catch (_) { setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen")); }
+    };
+
+    speakText = async function(text) {
+      const clean = cleanForSpeech(text);
+      if (!clean) return;
+      stopSpeaking();
+      const wantLang = (currentSiteLang === "en" || (!/[\u0600-\u06FF]/.test(clean) && /[a-zA-Z]{3,}/.test(clean))) ? "en" : "ar";
+
+      if (hasLiveGeminiCap() || aiAzureConfigured) {
+        const cacheKey = `${wantLang}::${aiGeminiVoice}::${clean}`;
+        try {
+          setAIOrbState("speaking", AL("يجهّز الصوت الواقعي...", "Preparing natural voice..."));
+          let blob = aiTtsCache.get(cacheKey);
+          if (!blob) {
+            aiAudioAbort = new AbortController();
+            const res = await fetch(`${LIQATY_API_BASE}/api/tts`, {
+              method: "POST",
+              headers: getApiHeaders(),
+              body: JSON.stringify({ text: clean.slice(0, 950), voice: aiGeminiVoice, lang: wantLang }),
+              signal: aiAudioAbort.signal
+            });
+            aiAudioAbort = null;
+            if (!res.ok) throw new Error("TTS HTTP " + res.status);
+            blob = await res.blob();
+            if (aiTtsCache.size > 24) aiTtsCache.delete(aiTtsCache.keys().next().value);
+            aiTtsCache.set(cacheKey, blob);
+          }
+          const objUrl = URL.createObjectURL(blob);
+          const audio = new Audio(objUrl);
+          audio.playbackRate = aiSpeechRate;
+          aiAudioEl = audio;
+          audio.onplay = () => setAIOrbState("speaking", AL(`يتحدث بصوت ${aiGeminiVoice}...`, `Speaking (${aiGeminiVoice})...`));
+          audio.onended = () => {
+            URL.revokeObjectURL(objUrl);
+            if (aiAudioEl === audio) aiAudioEl = null;
+            if (!aiListening) setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen"));
+          };
+          audio.onerror = () => {
+            URL.revokeObjectURL(objUrl);
+            if (aiAudioEl === audio) aiAudioEl = null;
+            fallbackBrowserSpeak(clean);
+          };
+          await audio.play();
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      fallbackBrowserSpeak(clean);
+    };
+
+    toggleVoiceInput = function() {
+      unlockAudioPlayback();
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Rec) {
+        showToast(AL("متصفحك لا يدعم المايك الصوتي — جرّب Chrome أو Edge أو اكتب رسالتك.", "Voice mic unsupported — use Chrome/Edge or type below."), true);
+        setAIOrbState("idle", AL("المايك غير مدعوم", "Mic not supported"));
+        return;
+      }
+      if (aiListening && aiRecognition) { try { aiRecognition.stop(); } catch (_) {} return; }
+      stopSpeaking();
+      let sentFromSession = false;
+      let lastTranscript = "";
+      try {
+        aiRecognition = new Rec();
+        aiRecognition.lang = currentSiteLang === "en" ? "en-US" : "ar-SA";
+        aiRecognition.interimResults = true;
+        aiRecognition.continuous = false;
+        aiRecognition.maxAlternatives = 1;
+        aiRecognition.onstart = () => {
+          aiListening = true; lastTranscript = "";
+          setAIOrbState("listening", AL("أسمعك الآن... تكلّم بوضوح", "Listening... speak clearly"));
+        };
+        aiRecognition.onresult = e => {
+          let fin = "", intr = "";
+          for (let i = 0; i < e.results.length; i++) {
+            const r = e.results[i];
+            if (r.isFinal) fin += r[0].transcript + " ";
+            else intr += r[0].transcript + " ";
+          }
+          const combined = (fin + intr).trim();
+          if (combined) {
+            lastTranscript = combined;
+            const inp = document.getElementById("ai-input");
+            if (inp) inp.value = combined;
+          }
+        };
+        aiRecognition.onerror = ev => {
+          aiListening = false;
+          const err = ev && ev.error ? ev.error : "";
+          setAIOrbState("idle", err === "not-allowed" ? AL("اسمح للمايكروفون من المتصفح", "Allow mic in browser") : AL("ما تم التقاط كلام — حاول مرة أخرى", "No speech detected — try again"));
+        };
+        aiRecognition.onend = () => {
+          aiListening = false;
+          const inp = document.getElementById("ai-input");
+          const sendTxt = (lastTranscript || (inp ? inp.value : "")).trim();
+          if (sendTxt && !sentFromSession) {
+            sentFromSession = true;
+            if (inp) inp.value = sendTxt;
+            sendAIMessage();
+          } else {
+            setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen"));
+          }
+        };
+        aiRecognition.start();
+      } catch (_) {
+        aiListening = false;
+        setAIOrbState("idle", AL("تعذّر تشغيل المايكروفون", "Mic failed to start"));
+      }
+    };
+
+    function _v21MealDisplayName(m) {
+      if (currentSiteLang === "en" && typeof V15_MEAL_ID_NAMES !== "undefined" && V15_MEAL_ID_NAMES[m.id]) {
+        return V15_MEAL_ID_NAMES[m.id];
+      }
+      return m.name;
+    }
+
+    function selectMatchingMealsForAI(query, remCal) {
+      const q = String(query || "").toLowerCase();
+      const all = getAllMeals();
+      const tokens = q.split(/[\s,،؟?!.]+/).filter(w => w.length >= 2);
+      const wantBreak = /(فطور|صباح|افطار|إفطار|breakfast|morning|eggs|oats|بيض|شوفان)/.test(q);
+      const wantLunch = /(غداء|غدا|lunch|كبسة|مندي|دجاج|chicken|rice)/.test(q);
+      const wantDinner = /(عشاء|عشا|ليل|dinner|tonight|light|تونة|tuna|salad)/.test(q);
+      const wantSnack = /(سناك|خفيف|جوعان|حلى|snack|sweet|coffee|yogurt|زبادي|تمر)/.test(q);
+      const wantProt = /(بروتين|protein|muscle|عضل|تضخيم)/.test(q);
+      const wantVeg = /(نباتي|vegetarian|vegan)/.test(q);
+      const wantQuick = /(سريع|5|10|quick|fast|easy|ما ودي أطبخ)/.test(q);
+      const budget = Math.max(250, (Number(remCal) || 600) + 120);
+
+      const scored = all.map(m => {
+        let s = 0;
+        const enName = (typeof V15_MEAL_ID_NAMES !== "undefined" && V15_MEAL_ID_NAMES[m.id]) ? V15_MEAL_ID_NAMES[m.id].toLowerCase() : "";
+        const hay = (m.name + " " + enName + " " + (m.desc || "") + " " + (m.tags || []).join(" ")).toLowerCase();
+        for (const t of tokens) { if (hay.includes(t)) s += 8; }
+        if (wantBreak && m.type === "فطور") s += 14;
+        if (wantLunch && m.type === "غداء") s += 14;
+        if (wantDinner && m.type === "عشاء") s += 14;
+        if (wantSnack && m.type === "سناك") s += 14;
+        if (wantProt) s += Math.min(20, m.prot * 0.45);
+        if (wantVeg && (m.tags || []).includes("نباتي")) s += 18;
+        if (wantQuick && ((m.time || 20) <= 12 || (m.tags || []).includes("سريع"))) s += 15;
+        if (m.cal <= budget) s += 6;
+        else s -= 4;
+        return { m, s };
+      });
+      scored.sort((a, b) => b.s - a.s);
+      return scored.slice(0, 26).map(x => ({
+        id: x.m.id,
+        name: _v21MealDisplayName(x.m),
+        type: x.m.type,
+        cal: x.m.cal,
+        prot: x.m.prot,
+        carbs: x.m.carbs,
+        fat: x.m.fat
+      }));
+    }
+
+    function buildRichAIContext() {
+      const base = buildLiveContext();
+      const dk = getLocalDateKey();
+      let caffeineMg = 0, readinessScore = null, suppsDone = 0, trackersSummary = [];
+      try {
+        const caf = JSON.parse(localStorage.getItem("liqaty_v18_caffeine") || "{}");
+        const todayCaf = Array.isArray(caf[dk]) ? caf[dk] : [];
+        caffeineMg = todayCaf.reduce((a, x) => a + (Number(x.mg) || 0), 0);
+      } catch (_) {}
+      try {
+        const rd = JSON.parse(localStorage.getItem("liqaty_v18_readiness") || "{}");
+        if (rd[dk] && rd[dk].score != null) readinessScore = rd[dk].score;
+      } catch (_) {}
+      try {
+        const sp = JSON.parse(localStorage.getItem("liqaty_v18_supps") || "{}");
+        suppsDone = (sp.logs && Array.isArray(sp.logs[dk])) ? sp.logs[dk].length : 0;
+      } catch (_) {}
+      try {
+        if (typeof v20LoadStudio === "function") {
+          const st = v20LoadStudio();
+          const cnt = v20LoadTodayCounts();
+          trackersSummary = (st.customTrackers || []).map(t => ({ name: t.name, done: Number(cnt[t.id]) || 0, target: t.target }));
+        }
+      } catch (_) {}
+      const days7 = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const entry = state.logs && state.logs[key];
+        if (entry && Array.isArray(entry.meals) && entry.meals.length) {
+          days7.push(entry.meals.reduce((s, ml) => s + (Number(ml.cal) || 0), 0));
+        }
+      }
+      const avg7Cal = days7.length ? Math.round(days7.reduce((a, b) => a + b, 0) / days7.length) : 0;
+      const hm = Math.max(1, (Number(base.height) || 170) / 100);
+      const bmi = Number(((Number(base.weight) || 70) / (hm * hm)).toFixed(1));
+      const ramDaysLeft = Math.max(0, Math.ceil((new Date("2027-02-08T00:00:00+03:00").getTime() - Date.now()) / 86400000));
+      return {
+        ...base,
+        bmi,
+        caffeineMgToday: caffeineMg,
+        caffeineLimitMg: 400,
+        readinessScore,
+        supplementsLoggedToday: suppsDone,
+        customTrackers: trackersSummary,
+        daysLoggedLast7: days7.length,
+        avg7DayCalories: avg7Cal,
+        ramadanDaysLeft: ramDaysLeft,
+        lang: currentSiteLang,
+        coachStyle: aiCoachStyle
+      };
+    }
+
+    executeAIActions = function(actions) {
+      const executed = [];
+      const suggestedMeals = [];
+      if (!Array.isArray(actions)) return { executed, suggestedMeals };
+      const all = getAllMeals();
+
+      for (const act of actions) {
+        if (!act || !act.type) continue;
+        if (act.type === "add_water") {
+          const cups = Math.max(1, Math.min(8, Math.round(Number(act.cups) || 1)));
+          addWaterCup(cups);
+          executed.push(AL(`سجّلت ${cups === 1 ? "كوب ماء" : cups + " أكواب ماء"}`, `Logged ${cups} cup${cups > 1 ? "s" : ""} of water`));
+        } else if (act.type === "log_food" && act.name && Number(act.cal) > 0) {
+          const meal = {
+            id: "ai_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            name: String(act.name).slice(0, 80),
+            type: ["فطور", "غداء", "عشاء", "سناك"].includes(act.mealType) ? act.mealType : "غداء",
+            cal: Math.max(1, Math.round(Number(act.cal))),
+            prot: Math.max(0, Math.round(Number(act.prot) || 0)),
+            carbs: Math.max(0, Math.round(Number(act.carbs) || 0)),
+            fat: Math.max(0, Math.round(Number(act.fat) || 0))
+          };
+          getDayLog().meals.push(meal);
+          saveState();
+          if (activeTab === "dashboard") renderDashboard();
+          executed.push(AL(`سجّلت «${meal.name}» (${meal.cal} سعرة)`, `Logged "${meal.name}" (${meal.cal} kcal)`));
+        } else if (act.type === "suggest_meal_ids" && Array.isArray(act.ids)) {
+          for (const id of act.ids.slice(0, 3)) {
+            const found = all.find(m => m.id === id);
+            if (found) suggestedMeals.push(found);
+          }
+        } else if (act.type === "start_rest_timer") {
+          const sec = Math.max(15, Math.min(300, Math.round(Number(act.seconds) || 90)));
+          if (typeof setRestTimer === "function") setRestTimer(sec);
+          if (typeof toggleRestTimer === "function" && !restTimerInterval) toggleRestTimer();
+          executed.push(AL(`شغّلت مؤقت الراحة (${sec}ث)`, `Started ${sec}s rest timer`));
+        } else if (act.type === "navigate_tab" && ["dashboard", "meals", "gym", "calc", "tracker", "ai", "wellness"].includes(act.tab)) {
+          setTimeout(() => switchTab(act.tab), 350);
+          executed.push(AL(`فتح قسم ${act.tab}`, `Opened ${act.tab}`));
+        } else if (act.type === "open_scanner") {
+          setTimeout(() => openMealScannerModal(), 250);
+          executed.push(AL("فتح كاميرا تحليل الوجبة", "Opened Meal Scanner"));
+        } else if (act.type === "open_fridge") {
+          setTimeout(() => openFridgeModal(), 250);
+          executed.push(AL("فتح أداة الثلاجة AI", "Opened Fridge AI"));
+        } else if (act.type === "open_report") {
+          setTimeout(() => openWeeklyReportModal(), 250);
+          executed.push(AL("فتح التقرير الأسبوعي", "Opened Weekly Report"));
+        } else if (act.type === "open_tool" && typeof V18_TOOLS_CATALOG !== "undefined") {
+          const t = V18_TOOLS_CATALOG.find(x => x.id === act.toolId);
+          if (t) {
+            setTimeout(() => t.run(), 250);
+            executed.push(AL(`فتح أداة ${t.ar}`, `Opened ${t.en}`));
+          }
+        } else if (act.type === "log_caffeine" && Number(act.mg) > 0) {
+          try {
+            const dk = getLocalDateKey();
+            const caf = JSON.parse(localStorage.getItem("liqaty_v18_caffeine") || "{}");
+            if (!Array.isArray(caf[dk])) caf[dk] = [];
+            caf[dk].push({ name: String(act.name || AL("قهوة", "Coffee")).slice(0, 40), mg: Math.max(5, Math.min(400, Math.round(Number(act.mg)))), ts: Date.now() });
+            localStorage.setItem("liqaty_v18_caffeine", JSON.stringify(caf));
+            executed.push(AL(`سجّلت كافيين (${Math.round(Number(act.mg))} ملجم)`, `Logged ${Math.round(Number(act.mg))}mg caffeine`));
+          } catch (_) {}
+        } else if (act.type === "log_tracker" && act.name && typeof v20LoadStudio === "function") {
+          const st = v20LoadStudio();
+          const nd = String(act.name).toLowerCase().trim();
+          const tr = (st.customTrackers || []).find(x => x.name.toLowerCase().includes(nd) || nd.includes(x.name.toLowerCase()));
+          if (tr) {
+            v20IncrementTracker(tr.id);
+            executed.push(AL(`+1 في «${tr.name}»`, `+1 on "${tr.name}"`));
+          }
+        } else if (act.type === "set_theme" && (act.theme === "dark" || act.theme === "light")) {
+          state.theme = act.theme;
+          saveState();
+          applyTheme();
+          executed.push(AL(act.theme === "dark" ? "تفعيل الوضع الداكن" : "تفعيل الوضع الفاتح", `Switched to ${act.theme} mode`));
+        }
+      }
+      return { executed, suggestedMeals };
+    };
+
+    getAIChatHistory = function() {
+      if (!Array.isArray(state.aiChat) || state.aiChat.length === 0) {
+        const fn = (currentUser && !currentUser.isGuest) ? currentUser.name.split(" ")[0] : "";
+        state.aiChat = [{
+          role: "ai",
+          ts: Date.now(),
+          provider: "coach",
+          text: currentSiteLang === "en"
+            ? `Hey${fn ? " " + fn : ""}! Ready when you are. Ask about macros, workouts, meals, or say "drank 2 cups of water" / "log espresso" and I'll handle it live.`
+            : `هلا${fn ? " يا " + fn : ""}! جاهز معك الحين. اسألني عن وجباتك أو تمرينك أو سعراتك، أو قل «شربت كوبين ماء» / «سجّل إسبريسو» وأنا أنفّذها فوراً.`
+        }];
+      } else if (state.aiChat.length === 1 && state.aiChat[0].role === "ai" && state.aiChat[0].provider === "coach") {
+        const fn = (currentUser && !currentUser.isGuest) ? currentUser.name.split(" ")[0] : "";
+        const txt = String(state.aiChat[0].text || "");
+        if (currentSiteLang === "en" && /[\u0600-\u06FF]/.test(txt)) {
+          return [{
+            role: "ai", ts: state.aiChat[0].ts || Date.now(), provider: "coach",
+            text: `Hey${fn ? " " + fn : ""}! Ready when you are. Ask about macros, workouts, meals, or say "drank 2 cups of water" / "log espresso" and I'll handle it live.`
+          }];
+        }
+      }
+      return state.aiChat;
+    };
+
+    renderAIChat = function() {
+      const box = document.getElementById("ai-messages");
+      if (!box) return;
+      const msgs = getAIChatHistory();
+      updateAIBadges();
+      if (aiCloudAvailable === null) probeLiqatyApi();
+
+      const provLabel = p => {
+        if (!p || p === "coach") return "";
+        if (p === "workers-ai") return "Cloudflare AI";
+        if (String(p).includes("gemini")) return "Gemini";
+        if (p === "local") return AL("محلي سريع", "Local");
+        return String(p);
+      };
+
+      const html = msgs.map((m, idx) => {
+        const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString(currentSiteLang === "en" ? "en-US" : "ar-SA", { hour: "2-digit", minute: "2-digit" }) : "";
+        if (m.role === "user") {
+          return `<div class="msg msg-user">
+            <div>${escapeHtml(m.text)}</div>
+            <div class="msg-user-tools">
+              ${timeStr ? `<span style="font-size:0.64rem;opacity:0.78;">${timeStr}</span>` : ""}
+              <button type="button" onclick="editAndResendAI(${idx})">${AL("تعديل وإعادة", "Edit")}</button>
+            </div>
+          </div>`;
+        }
+        const mealsHtml = Array.isArray(m.meals) && m.meals.length > 0
+          ? m.meals.map(ml => `
+              <div class="ai-meal-mini">
+                <div>
+                  <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(_v21MealDisplayName(ml))}</div>
+                  <div class="muted tabular" style="font-size:0.75rem;">${ml.cal} ${AL("سعرة", "kcal")} • ${AL("بروتين", "Protein")} ${ml.prot}g</div>
+                </div>
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="logMealById('${escapeHtml(ml.id)}', 1)">${AL("+ أضف لليوم", "+ Add")}</button>
+                  <button type="button" class="btn btn-surface btn-sm" onclick="openMealDetail('${escapeHtml(ml.id)}')">${AL("المقادير", "Details")}</button>
+                </div>
+              </div>`).join("")
+          : "";
+        const actionsHtml = Array.isArray(m.executedActions) && m.executedActions.length > 0
+          ? `<div style="margin-top:4px;">${m.executedActions.map(a => `<span class="action-chip">✓ ${escapeHtml(a)}</span>`).join("")}</div>`
+          : "";
+        const pLbl = provLabel(m.provider);
+        const retryBtn = (idx === msgs.length - 1 && m.provider === "local")
+          ? `<button type="button" class="ai-chip-btn" onclick="retryLastAIMessage()">${AL("إعادة المحاولة حياً", "Retry Live")}</button>`
+          : "";
+        return `
+          <div class="msg msg-ai">
+            <div>${escapeHtml(m.text).replace(/\n/g, "<br>")}</div>
+            ${actionsHtml}
+            ${mealsHtml}
+            <div class="msg-meta">
+              ${pLbl ? `<span class="msg-provider-badge">${escapeHtml(pLbl)}</span>` : ""}
+              ${timeStr ? `<span>${timeStr}</span>` : ""}
+            </div>
+            <div class="msg-ai-tools">
+              <button type="button" class="ai-chip-btn" onclick="speakMsgIndex(${idx})">${AL("استمع", "Listen")}</button>
+              <button type="button" class="ai-chip-btn" onclick="stopSpeaking()">${AL("إيقاف", "Stop")}</button>
+              <button type="button" class="ai-chip-btn" onclick="copyAIMsg(${idx})">${AL("نسخ", "Copy")}</button>
+              ${retryBtn}
+            </div>
+          </div>`;
+      }).join("");
+
+      const typingHtml = aiSending ? `<div class="v21-typing" aria-label="typing"><i></i><i></i><i></i></div>` : "";
+      box.innerHTML = html + typingHtml;
+      box.scrollTop = box.scrollHeight;
+    };
+
+    function copyAIMsg(idx) {
+      const m = getAIChatHistory()[idx];
+      if (!m || !m.text) return;
+      navigator.clipboard?.writeText(m.text).then(() => showToast(AL("تم نسخ الرد ✓", "Copied ✓"))).catch(() => {});
+    }
+
+    function editAndResendAI(idx) {
+      const m = getAIChatHistory()[idx];
+      const inp = document.getElementById("ai-input");
+      if (!m || !inp) return;
+      inp.value = m.text;
+      inp.focus();
+    }
+
+    function retryLastAIMessage() {
+      const hist = getAIChatHistory();
+      if (hist.length < 2) return;
+      const lastUser = [...hist].reverse().find(x => x.role === "user");
+      if (!lastUser) return;
+      if (hist[hist.length - 1].role === "ai") hist.pop();
+      if (hist[hist.length - 1] && hist[hist.length - 1].role === "user") hist.pop();
+      saveState();
+      const inp = document.getElementById("ai-input");
+      if (inp) inp.value = lastUser.text;
+      aiCloudAvailable = null;
+      sendAIMessage();
+    }
+
+    function exportAIChat() {
+      const hist = getAIChatHistory();
+      const lines = hist.map(m => `[${m.role === "user" ? AL("أنت", "You") : AL("المدرب AI", "AI Coach")}] ${m.text}`);
+      const blob = new Blob([lines.join("\n\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `liqaty-coach-${getLocalDateKey()}.txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showToast(AL("تم تصدير المحادثة ✓", "Chat exported ✓"));
+    }
+
+    clearAIChat = function() {
+      if (getAIChatHistory().length > 1 && !confirm(AL("هل تريد بدء محادثة جديدة ومسح الرسائل الحالية؟", "Start a fresh chat and clear current messages?"))) return;
+      stopSpeaking();
+      state.aiChat = [];
+      getAIChatHistory();
+      saveState();
+      renderAIChat();
+      showToast(AL("بدأت محادثة جديدة ✓", "New chat started ✓"));
+    };
+
+    runLocalAICoach = function(raw) {
+      const q = String(raw || "").toLowerCase();
+      const en = currentSiteLang === "en" || (!/[\u0600-\u06FF]/.test(raw) && /[a-zA-Z]{3,}/.test(raw));
+      const ctx = buildRichAIContext();
+      const all = getAllMeals();
+      const lastAiText = ([...getAIChatHistory()].reverse().find(x => x.role === "ai") || {}).text || "";
+      const pickVar = arr => {
+        const diff = arr.filter(x => x !== lastAiText);
+        return (diff.length ? diff : arr)[Math.floor(Math.random() * (diff.length ? diff.length : arr.length))];
+      };
+
+      // Greetings
+      if (/^(هلا|السلام عليكم|اهلا|أهلا|صباح الخير|مساء الخير|مرحبا|hi|hello|hey|yo|salam)[\s!.]*$/i.test(q.trim())) {
+        return {
+          provider: "local",
+          text: en
+            ? pickVar(["Hey! What are we tackling today — calories, meals, or your workout?", "Hi! Tell me what you ate or ask for your next meal.", "Hey there! Need a quick macro check or a workout tip?"])
+            : pickVar(["هلا بك! وش ودك نشتغل عليه الحين — وجبة، تمرين، ولا متابعة سعراتك؟", "يا هلا! قول لي وش أكلت أو وش تحتاج اليوم وأبشر.", "أهلاً فيك! تبغى اقتراح وجبة تناسب سعراتك ولا نراجع تمرين اليوم؟"])
+        };
+      }
+      // Scanner
+      if (/(صور|صوّر|كاميرا|photo|scan|camera|snap)/.test(q)) {
+        setTimeout(() => openMealScannerModal(), 200);
+        return { provider: "local", text: en ? "Opened the meal scanner! Snap or upload your plate." : "فتحت لك كاميرا تحليل الوجبات! صوّر صحنك أو ارفع صورة.", executedActions: [AL("فتح كاميرا الوجبة", "Opened Meal Scanner")] };
+      }
+      // Fridge
+      if (/(ثلاجة|ثلاجتي|fridge|ingredients|مكونات عندي)/.test(q)) {
+        setTimeout(() => openFridgeModal(), 200);
+        return { provider: "local", text: en ? "Opened Fridge AI! Enter what you have and get 3 macro-friendly recipes." : "فتحت لك أداة الثلاجة AI — اكتب المكونات اللي عندك وبطلّع لك 3 وصفات جاهزة.", executedActions: [AL("فتح الثلاجة AI", "Opened Fridge AI")] };
+      }
+      // Weekly report
+      if (/(تقرير|أسبوع|اسبوع|weekly|report|summary)/.test(q)) {
+        setTimeout(() => openWeeklyReportModal(), 200);
+        return { provider: "local", text: en ? "Opened your smart weekly report!" : "فتحت لك تقرير الأسبوع الذكي!", executedActions: [AL("فتح التقرير الأسبوعي", "Opened Weekly Report")] };
+      }
+      // Rest timer
+      if (/(مؤقت|تايمر|راحة|timer|rest)/.test(q)) {
+        const sm = q.match(/(\d+)/);
+        const sec = sm ? Math.max(15, Math.min(300, parseInt(sm[1], 10))) : 90;
+        if (typeof setRestTimer === "function") setRestTimer(sec);
+        if (typeof toggleRestTimer === "function" && !restTimerInterval) toggleRestTimer();
+        return { provider: "local", text: en ? `Rest timer started for ${sec}s. Recover and hit the next set!` : `شغّلت مؤقت الراحة على ${sec} ثانية. استعد للجولة الجاية!`, executedActions: [AL(`مؤقت الراحة (${sec}ث)`, `${sec}s timer`)] };
+      }
+      // Caffeine logging
+      if (/(سجل|اضف|أضف|شربت|log|had|drank).*(قهوة|اسبريسو|إسبريسو|ماتشا|لاتيه|coffee|espresso|matcha|caffeine|latte)/.test(q)) {
+        const mg = /(ماتشا|matcha)/.test(q) ? 65 : /(لاتيه|latte)/.test(q) ? 75 : /(سعودية|arabic)/.test(q) ? 45 : 75;
+        const cname = /(ماتشا|matcha)/.test(q) ? AL("ماتشا", "Matcha") : /(لاتيه|latte)/.test(q) ? AL("لاتيه", "Latte") : AL("إسبريسو", "Espresso");
+        const { executed } = executeAIActions([{ type: "log_caffeine", name: cname, mg }]);
+        return { provider: "local", text: en ? `Logged ${cname} (${mg}mg caffeine). Total today: ${ctx.caffeineMgToday + mg}/400mg.` : `تم تسجيل ${cname} (${mg} ملجم كافيين). مجموعك اليوم: ${ctx.caffeineMgToday + mg} من 400 ملجم.`, executedActions: executed };
+      }
+      // Water logging
+      if (/(سجل|اضف|أضف|شربت|اخذت|زيد|زود|log|drank|had|add).*(ماء|موية|مويه|كوب|كاس|water|cup|glass)/.test(q)) {
+        const mNum = q.match(/(\d+)/);
+        const cups = mNum ? Math.max(1, Math.min(8, parseInt(mNum[1], 10))) : parseArabicCount(q);
+        addWaterCup(cups);
+        const w = getDayLog().water;
+        return {
+          provider: "local",
+          text: en ? `Logged ${cups} cup${cups > 1 ? "s" : ""} of water! You're at ${w}/${ctx.waterTarget} cups today.` : `كفو! سجّلت ${cups === 1 ? "كوب ماء" : cups + " أكواب ماء"}. مجموعك اليوم ${w} من ${ctx.waterTarget} أكواب.`,
+          executedActions: [AL(`+${cups} ماء`, `+${cups} water`)]
+        };
+      }
+      // Food logging
+      if (/(أكلت|اكلت|تغديت|تعشيت|فطرت|سجل وجبة|سجل لي|ate|had|log)/.test(q)) {
+        const dict = [
+          { re: /(شاورما|شورما|shawarma)/, name: AL("شاورما دجاج عربي", "Chicken Shawarma Wrap"), cal: 460, prot: 28, carbs: 44, fat: 18, type: "عشاء" },
+          { re: /(كبسة|كبسه|مندي|kabsa|mandi)/, name: AL("كبسة دجاج (صحن متوسط)", "Chicken Kabsa (med)"), cal: 610, prot: 34, carbs: 74, fat: 18, type: "غداء" },
+          { re: /(بيض.*توست|eggs.*toast)/, name: AL("بيضتان مع توست أسمر", "2 Boiled Eggs & Toast"), cal: 285, prot: 18, carbs: 26, fat: 12, type: "فطور" },
+          { re: /(بيض|egg)/, name: AL("بيضتان مسلوقتان", "2 Boiled Eggs"), cal: 155, prot: 13, carbs: 1, fat: 11, type: "فطور" },
+          { re: /(شكشوكة|shakshuka)/, name: AL("شكشوكة مع خبز بر", "Shakshuka & Bread"), cal: 390, prot: 22, carbs: 32, fat: 18, type: "فطور" },
+          { re: /(تونة|تونه|tuna)/, name: AL("تونة مع سلطة", "Tuna Salad"), cal: 230, prot: 30, carbs: 6, fat: 9, type: "عشاء" },
+          { re: /(زبادي|yogurt)/, name: AL("زبادي يوناني", "Greek Yogurt"), cal: 150, prot: 16, carbs: 8, fat: 6, type: "سناك" },
+          { re: /(شوفان|oats|oatmeal)/, name: AL("شوفان بالحليب", "Oatmeal & Milk"), cal: 320, prot: 14, carbs: 48, fat: 8, type: "فطور" },
+          { re: /(دجاج.*رز|chicken.*rice)/, name: AL("صدر دجاج مع أرز", "Grilled Chicken & Rice"), cal: 490, prot: 40, carbs: 56, fat: 10, type: "غداء" }
+        ];
+        const hit = dict.find(d => d.re.test(q));
+        if (hit) {
+          getDayLog().meals.push({ id: "loc_" + Date.now(), name: hit.name, type: hit.type, cal: hit.cal, prot: hit.prot, carbs: hit.carbs, fat: hit.fat });
+          saveState();
+          if (activeTab === "dashboard") renderDashboard();
+          const newRem = Math.max(0, Math.round(state.profile.targetCal - getTodayTotals().cal));
+          return {
+            provider: "local",
+            text: en ? `Logged "${hit.name}" (${hit.cal} kcal, ${hit.prot}g protein). About ${fmtNum(newRem)} kcal remaining today.` : `بالعافية! سجّلت «${hit.name}» (${hit.cal} سعرة، ${hit.prot} جم بروتين). المتبقي اليوم تقريباً ${fmtNum(newRem)} سعرة.`,
+            executedActions: [AL(`سجّلت ${hit.name}`, `Logged ${hit.name}`)]
+          };
+        }
+      }
+      // Macros / Summary
+      if (/(كم باقي|سعرات|سعره|سعرة|بروتين|ملخص|وضعي|ماكرو|left|macros|calories|protein|summary)/.test(q) && !/(اقترح|آكل|اكل|eat|suggest|meal)/.test(q)) {
+        return {
+          provider: "local",
+          text: en
+            ? `Today: ${fmtNum(ctx.eatenCal)}/${fmtNum(ctx.targetCal)} kcal (${fmtNum(Math.max(0, ctx.remCal))} left) • Protein: ${ctx.eatenProt}/${ctx.targetProt}g (${Math.max(0, ctx.remProt)}g left) • Water: ${ctx.water}/${ctx.waterTarget} cups • Caffeine: ${ctx.caffeineMgToday}/400mg • Workout: ${ctx.gymDone}/${ctx.todayGymExercises.length}.`
+            : `وضعك اليوم: أكلت ${fmtNum(ctx.eatenCal)} من ${fmtNum(ctx.targetCal)} سعرة (باقي ${fmtNum(Math.max(0, ctx.remCal))}) • البروتين ${ctx.eatenProt} من ${ctx.targetProt} جم • الماء ${ctx.water} من ${ctx.waterTarget} أكواب • الكافيين ${ctx.caffeineMgToday}/400 ملجم • التمرين: ${ctx.gymDone}/${ctx.todayGymExercises.length}.`
+        };
+      }
+      // Gym workout
+      if (/(تمرين|نادي|جدول|العب|ألعب|workout|gym|train|split)/.test(q)) {
+        if (!ctx.todayGymExercises.length) {
+          return { provider: "local", text: en ? `Today (${ctx.todayGymDay}) is ${ctx.todayGymTitle}. Aim for a 30-min walk, hydration, and 8h sleep!` : `اليوم ${ctx.todayGymDay} وهو يوم ${ctx.todayGymTitle}. أنصحك بمشي 30 دقيقة ونوم جيد للاستشفاء!` };
+        }
+        return {
+          provider: "local",
+          text: en
+            ? `Today (${ctx.todayGymTitle}) — ${ctx.gymDone}/${ctx.todayGymExercises.length} done:\n${ctx.todayGymExercises.map((x, i) => `${i + 1}. ${x}`).join("\n")}`
+            : `تمرين اليوم (${ctx.todayGymTitle}) — أنجزت ${ctx.gymDone}/${ctx.todayGymExercises.length}:\n${ctx.todayGymExercises.map((x, i) => `${i + 1}. ${x}`).join("\n")}`
+        };
+      }
+      // Meal suggestion
+      let cat = null;
+      if (/(فطور|صباح|breakfast)/.test(q)) cat = "فطور";
+      else if (/(غداء|غدا|lunch)/.test(q)) cat = "غداء";
+      else if (/(عشاء|عشا|dinner)/.test(q)) cat = "عشاء";
+      else if (/(سناك|خفيف|جوعان|snack)/.test(q)) cat = "سناك";
+      if (cat || /(آكل|اكل|وجبه|وجبة|اقترح|جوع|eat|suggest|meal|food)/.test(q)) {
+        const candidates = selectMatchingMealsForAI(raw, ctx.remCal).slice(0, 8);
+        const picked = candidates.sort(() => Math.random() - 0.5).slice(0, 2).map(x => all.find(m => m.id === x.id)).filter(Boolean);
+        return {
+          provider: "local",
+          text: en
+            ? `Picked 2 meals fitting your remaining ${fmtNum(Math.max(0, ctx.remCal))} kcal & ${Math.max(0, ctx.remProt)}g protein:`
+            : `اخترت لك وجبتين تناسب المتبقي اليوم (${fmtNum(Math.max(0, ctx.remCal))} سعرة و${Math.max(0, ctx.remProt)} جم بروتين):`,
+          meals: picked
+        };
+      }
+      // BMI
+      if (/(وزن|bmi|كتلة|طول|weight|height)/.test(q)) {
+        return {
+          provider: "local",
+          text: en ? `Current weight: ${ctx.weight} kg • Height: ${ctx.height} cm • BMI: ${ctx.bmi}.` : `وزنك الحالي ${ctx.weight} كجم • طولك ${ctx.height} سم • مؤشر BMI: ${ctx.bmi}.`
+        };
+      }
+      return {
+        provider: "local",
+        text: en
+          ? pickVar(["Ask me for meal ideas, macro totals, today's workout, or say 'drank 2 cups of water' / 'log espresso'!", "Tell me what you're craving or what you ate and I'll calculate or log it right away."])
+          : pickVar(["جرّب تقول لي: «وش آكل الحين؟»، «كم باقي لي سعرات؟»، «شربت كوبين ماء»، «سجّل إسبريسو»، أو «افتح الثلاجة AI»!", "قول لي وش أكلت أو وش ودك تاكل الحين وبضبطها لك على سعراتك."])
+      };
+    };
+
+    sendAIMessage = async function(e) {
+      if (e) e.preventDefault();
+      if (aiSending) return;
+      unlockAudioPlayback();
+      const inp = document.getElementById("ai-input");
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      inp.value = "";
+
+      const hist = getAIChatHistory();
+      hist.push({ role: "user", text, ts: Date.now() });
+      aiSending = true;
+      saveState();
+      renderAIChat();
+      setAIOrbState("speaking", AL("يفكّر في رد مخصص لك...", "Thinking..."));
+
+      let reply = null;
+      const canTryCloud = aiCloudAvailable !== false || (Date.now() - aiCloudLastFailAt > 25000);
+      if (canTryCloud) {
+        try {
+          const ctx = buildRichAIContext();
+          const catalogSample = selectMatchingMealsForAI(text, ctx.remCal);
+          const avoidReplies = hist.filter(h => h.role === "ai").slice(-5).map(h => String(h.text || "").slice(0, 160));
+          const res = await fetch(`${LIQATY_API_BASE}/api/chat`, {
+            method: "POST",
+            headers: getApiHeaders(),
+            body: JSON.stringify({
+              message: text,
+              lang: currentSiteLang,
+              coachStyle: aiCoachStyle,
+              context: ctx,
+              history: hist.slice(-12).map(h => ({ role: h.role, text: h.text })),
+              avoidReplies,
+              catalogSample
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.reply) {
+              aiCloudAvailable = true;
+              const { executed, suggestedMeals } = executeAIActions(data.actions);
+              reply = {
+                text: data.reply,
+                voiceText: data.voiceText || data.reply,
+                meals: suggestedMeals,
+                executedActions: executed,
+                provider: data.provider || "workers-ai"
+              };
+            }
+          } else {
+            aiCloudLastFailAt = Date.now();
+          }
+        } catch (_) {
+          aiCloudAvailable = false;
+          aiCloudLastFailAt = Date.now();
+        }
+      }
+
+      if (!reply) reply = runLocalAICoach(text);
+      aiSending = false;
+
+      hist.push({
+        role: "ai",
+        ts: Date.now(),
+        text: reply.text,
+        voiceText: reply.voiceText || reply.text,
+        meals: reply.meals || [],
+        executedActions: reply.executedActions || [],
+        provider: reply.provider || "local"
+      });
+      if (hist.length > 60) state.aiChat = hist.slice(-60);
+      saveState();
+      renderAIChat();
+      if (aiVoiceAutoSpeak) speakText(reply.voiceText || reply.text);
+      else setAIOrbState("idle", AL("جاهز للاستماع", "Ready to listen"));
+    };
+
+    // Upgrade openAISettingsModal to be bilingual & include Live Voice Test button!
+    openAISettingsModal = async function() {
+      const savedKey = getByokKey();
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.2rem;">${AL("إعدادات مدرب لياقتي الذكي", "Liqaty AI Coach Settings")}</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.82rem;">${AL("الخادم:", "Worker:")} <code>liqaty-api.maher55m88m.workers.dev</code></p>
+          </div>
+          <button type="button" class="icon-btn" onclick="closeModal()" aria-label="${AL("إغلاق", "Close")}">✕</button>
+        </div>
+
+        <div class="card card-tight mb-2">
+          <div style="font-size:0.86rem;line-height:1.9;">
+            <div>${AL("حالة الخادم:", "Server Status:")} <strong id="set-worker-status">${AL("جاري الفحص...", "Checking...")}</strong></div>
+            <div>${AL("محرك المحادثة:", "Chat Engine:")} <strong id="set-chat-prov">—</strong></div>
+            <div>${AL("محرك الصوت:", "Voice Engine:")} <strong id="set-tts-prov">—</strong></div>
+            <div>${AL("مفتاح Gemini:", "Gemini Key:")} <strong id="set-gem-status">—</strong></div>
+          </div>
+          <div class="flex-gap" style="margin-top:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="refreshWorkerStatusUI()">${AL("تحديث الحالة", "Refresh")}</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="speakText(AL('أهلاً بك في لياقتي! صوت المدرب جاهز معك الآن.', 'Welcome to Liqaty! Your coach voice is ready now.'))">${AL("اختبر الصوت الآن", "Test Voice")}</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="byok-key-input">${AL("مفتاح Gemini الشخصي (اختياري — يُحفظ في جهازك فقط)", "Personal Gemini API Key (optional — stored locally)")}</label>
+          <input class="input" type="password" id="byok-key-input" placeholder="AIza..." value="${escapeHtml(savedKey)}" dir="ltr" />
+          <div class="muted" style="font-size:0.74rem;margin-top:4px;">${AL("يفعّل الصوت الاستوديوي وتصوير الوجبات فوراً داخل متصفحك حتى قبل إضافته في Cloudflare Secrets.", "Enables studio voice & meal vision immediately in this browser.")}</div>
+        </div>
+
+        <div class="flex-gap">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveByokKey()">${AL("حفظ المفتاح", "Save Key")}</button>
+          <button type="button" class="btn btn-surface btn-sm" onclick="clearByokKey()">${AL("مسح المفتاح المحلي", "Clear Local Key")}</button>
+        </div>
+      `);
+      refreshWorkerStatusUI();
+    };
+
+    refreshWorkerStatusUI = async function() {
+      await probeLiqatyApi(true);
+      const ws = document.getElementById("set-worker-status");
+      const gs = document.getElementById("set-gem-status");
+      const cp = document.getElementById("set-chat-prov");
+      const tp = document.getElementById("set-tts-prov");
+      if (ws) ws.textContent = aiCloudAvailable ? AL("متصل ويعمل (v7.0)", "Online (v7.0)") : AL("الوضع المحلي", "Local fallback");
+      if (cp) cp.textContent = hasLiveGeminiCap() ? "Gemini Flash" : (aiWorkersAiBound ? "Cloudflare Llama 3.3 70B" : AL("محلي سريع", "Local"));
+      if (tp) tp.textContent = hasLiveGeminiCap() ? `Gemini Studio (${aiGeminiVoice})` : (aiAzureConfigured ? "Azure Neural" : AL("صوت المتصفح الذكي", "Smart Device Voice"));
+      if (gs) gs.textContent = aiGeminiConfigured ? AL("مفعّل على Cloudflare ✓", "Configured on Cloudflare ✓") : (getByokKey() ? AL("مفعّل من متصفحك ✓", "Active locally ✓") : AL("غير مضاف (مجاناً عبر Cloudflare AI)", "Not added (Cloudflare AI active)"));
+    };
+
+    const _origLangV21 = applySiteLang;
+    applySiteLang = function(lang) {
+      _origLangV21(lang);
+      v21SyncCoachLang();
+      if (activeTab === "ai") renderAIChat();
+    };
+    setTimeout(() => { v21SyncCoachLang(); updateAIBadges(); }, 320);
+
+    const _origSyncNavV211 = v201SyncNavLang;
+    v201SyncNavLang = function() {
+      _origSyncNavV211();
+      const mobAi = document.querySelector('.mob-btn[data-tab="ai"] span');
+      if (mobAi) mobAi.textContent = "AI";
+    };
+    setTimeout(() => {
+      const mobAi = document.querySelector('.mob-btn[data-tab="ai"] span');
+      if (mobAi) mobAi.textContent = "AI";
+    }, 340);
+
+    const _origSwitchV212 = switchTab;
+    switchTab = function(tabId) {
+      _origSwitchV212(tabId);
+      document.body.classList.toggle("v21-on-ai", tabId === "ai");
+    };
+    const _origSyncCoachV212 = v21SyncCoachLang;
+    v21SyncCoachLang = function() {
+      _origSyncCoachV212();
+      const vMap = {
+        Puck: ["Puck — حماسي وودود", "Puck — Energetic & Friendly"],
+        Charon: ["Charon — عميق وهادئ", "Charon — Deep & Calm"],
+        Fenrir: ["Fenrir — قوي ونشيط", "Fenrir — Strong & Bold"],
+        Kore: ["Kore — ناعمة وواضحة", "Kore — Clear & Gentle"],
+        Aoede: ["Aoede — دافئة وطبيعية", "Aoede — Warm & Natural"]
+      };
+      const rMap = {
+        "0.9": ["هادئ (0.9×)", "Calm (0.9×)"],
+        "1": ["طبيعي (1.0×)", "Normal (1.0×)"],
+        "1.15": ["سريع (1.15×)", "Fast (1.15×)"],
+        "1.25": ["أسرع (1.25×)", "Faster (1.25×)"]
+      };
+      const vs = document.getElementById("ai-voice-select");
+      if (vs) [...vs.options].forEach(o => { if (vMap[o.value]) o.textContent = AL(vMap[o.value][0], vMap[o.value][1]); });
+      const rs = document.getElementById("ai-rate-select");
+      if (rs) [...rs.options].forEach(o => { if (rMap[o.value]) o.textContent = AL(rMap[o.value][0], rMap[o.value][1]); });
+    };
+    setTimeout(() => {
+      document.body.classList.toggle("v21-on-ai", activeTab === "ai");
+      v21SyncCoachLang();
+    }, 360);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
