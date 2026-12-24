@@ -1,5 +1,5 @@
-const CACHE_NAME = "liqaty-v9-2-cache";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "liqaty-v9-3-cache";
+const ASSETS = ["./manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -15,11 +15,24 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Network-first for HTML & app shell so updates go live INSTANTLY for every visitor!
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET" || event.request.url.includes("/api/") || event.request.url.includes("workers.dev") || event.request.url.includes("openfoodfacts.org")) return;
+  const req = event.request;
+  if (req.method !== "GET" || req.url.includes("/api/") || req.url.includes("workers.dev") || req.url.includes("openfoodfacts.org")) return;
+  const isNav = req.mode === "navigate" || req.url.endsWith("/") || req.url.includes("index.html");
+  if (isNav) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put("./index.html", clone));
+        }
+        return res;
+      }).catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached || fetch(event.request).catch(() => caches.match("./index.html"))
-    )
+    caches.match(req).then((cached) => cached || fetch(req))
   );
 });
