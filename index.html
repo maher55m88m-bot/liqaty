@@ -6024,7 +6024,7 @@
 
       if (query) {
         list = list.filter(m =>
-          m.name.toLowerCase().includes(query) ||
+          m.name.toLowerCase().includes(query) || (typeof V15_MEAL_ID_NAMES !== "undefined" && (V15_MEAL_ID_NAMES[m.id] || "").toLowerCase().includes(query)) ||
           (m.desc || "").toLowerCase().includes(query) ||
           (m.ingredients || []).some(ing => ing.toLowerCase().includes(query))
         );
@@ -12367,7 +12367,7 @@
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
         const s = Math.floor((diff % 60000) / 1000);
-        if (titleEl) titleEl.textContent = "العدّ التنازلي لرمضان 1448 هـ";
+        if (titleEl) titleEl.textContent = (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? "Ramadan 1448 AH Countdown" : "العدّ التنازلي لرمضان 1448 هـ";
         dEl.textContent = String(d);
         hEl.textContent = String(h).padStart(2, "0");
         mEl.textContent = String(m).padStart(2, "0");
@@ -12376,10 +12376,10 @@
         const dayNum = Math.floor((now - RAMADAN_1448_START_MS) / 86400000) + 1;
         const boxes = document.getElementById("ram-countdown-boxes");
         if (dayNum <= RAMADAN_1448_DAYS) {
-          if (titleEl) titleEl.textContent = `رمضان مبارك — اليوم ${dayNum} من رمضان 1448 هـ`;
-          if (boxes) boxes.innerHTML = `<div class="ram-unit"><strong>${dayNum}</strong><span>يوم رمضان</span></div><div class="ram-unit"><strong>${RAMADAN_1448_DAYS - dayNum}</strong><span>متبقٍ</span></div>`;
+          if (titleEl) titleEl.textContent = (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? `Ramadan Mubarak — Day ${dayNum}` : `رمضان مبارك — اليوم ${dayNum} من رمضان 1448 هـ`;
+          if (boxes) boxes.innerHTML = (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? `<div class="ram-unit"><strong>${dayNum}</strong><span>Day</span></div><div class="ram-unit"><strong>${RAMADAN_1448_DAYS - dayNum}</strong><span>Left</span></div>` : `<div class="ram-unit"><strong>${dayNum}</strong><span>يوم رمضان</span></div><div class="ram-unit"><strong>${RAMADAN_1448_DAYS - dayNum}</strong><span>متبقٍ</span></div>`;
         } else {
-          if (titleEl) titleEl.textContent = "تقبّل الله طاعتكم — خطة ما بعد رمضان";
+          if (titleEl) titleEl.textContent = (typeof currentSiteLang !== "undefined" && currentSiteLang === "en") ? "May Allah accept your fasting — Post-Ramadan Plan" : "تقبّل الله طاعتكم — خطة ما بعد رمضان";
         }
       }
     }
@@ -12859,13 +12859,13 @@
     const _rawRenderDashV13 = renderDashboard;
     renderDashboard = function() {
       _rawRenderDashV13();
-      if (currentSiteLang === "en") setTimeout(() => applyFullBilingualDOM("en"), 10);
+      /* v15.0 scoped */
     };
 
     const _rawSwitchTabV13 = switchTab;
     switchTab = function(tabId) {
       _rawSwitchTabV13(tabId);
-      if (currentSiteLang === "en") setTimeout(() => applyFullBilingualDOM("en"), 10);
+      /* v15.0 scoped */
     };
 
     const _rawTickRamV13 = tickRamadanCountdown;
@@ -12878,7 +12878,7 @@
     };
 
     // Apply immediately on boot
-    setTimeout(() => applySiteLang(currentSiteLang), 500);
+    /* v15.0 single fast boot */
 
   
     /* ============================================================
@@ -13295,10 +13295,10 @@
         if (currentSiteLang !== "en" || _isApplyingI18n) return;
         clearTimeout(_i18nDebounce);
         _i18nDebounce = setTimeout(() => {
-          if (currentSiteLang === "en") runV14DomTranslate("en");
+          /* v15.0 scoped */
         }, 45);
       });
-      _i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+      /* v15.0: continuous MutationObserver disabled to eliminate lag */
     }
 
     // Replace applyFullBilingualDOM with our rock-solid v14 engine + auto MutationObserver!
@@ -13321,14 +13321,542 @@
     const _rawOpenModalV14 = openModal;
     openModal = function(content) {
       _rawOpenModalV14(content);
-      if (currentSiteLang === "en") setTimeout(() => runV14DomTranslate("en"), 25);
+      /* v15.0 scoped */
     };
 
     // Re-apply immediately when already saved as EN
-    setTimeout(() => {
-      ensureI18nObserver();
-      if (currentSiteLang === "en") runV14DomTranslate("en");
-    }, 650);
+    /* v15.0 single fast boot */
+
+    /* ============================================================
+       v15.0: ZERO-LAG, 100% BILINGUAL AR ↔ EN ENGINE
+              (NO MutationObserver! Scoped <3ms rendering + all 200 meals)
+       ============================================================ */
+    if (typeof _i18nObserver !== "undefined" && _i18nObserver) {
+      try { _i18nObserver.disconnect(); } catch (_) {}
+      _i18nObserver = null;
+    }
+    if (typeof _i18nDebounce !== "undefined" && _i18nDebounce) {
+      clearTimeout(_i18nDebounce);
+      _i18nDebounce = null;
+    }
+    // Completely disable heavy continuous observer (was freezing on 1s clocks!)
+    ensureI18nObserver = function() {};
+
+    const V15_MEAL_NAMES = {"بيض مسلوق مع توست أسمر وأفوكادو":"Boiled Eggs with Whole-Wheat Toast & Avocado","شوفان البروتين بالموز وزبدة الفول السوداني":"Protein Oats with Banana & Peanut Butter","شكشوكة شرقية بالفيتا وخبز البر":"Oriental Shakshuka with Feta & Whole-Wheat Bread","بان كيك الشوفان والموز (بدون سكر)":"Oat & Banana Pancakes (No Added Sugar)","فول بزيت الزيتون والكمون مع تميس بر":"Foul Medames with Olive Oil, Cumin & Wheat Tamees","أومليت بياض البيض والسبانخ والمشروم":"Egg-White, Spinach & Mushroom Omelette","بودينغ الشيا بحليب اللوز والتوت":"Almond Milk Chia Pudding with Berries","توست أسمر باللبنة والزعتر والخضار":"Whole-Wheat Toast with Labneh, Za'atar & Veggies","عجة شوفان مالحة بالخضار والجبن اللايت":"Savory Veggie Oat Frittata with Light Cheese","سموثي بول التوت والزبادي اليوناني":"Berry & Greek Yogurt Smoothie Bowl","حمسة بيض بالبصل والفلفل الحلو":"Scrambled Eggs with Onion & Bell Pepper","ساندويتش حلوم مشوي بالجرجير والطماطم":"Grilled Halloumi Sandwich with Arugula & Tomato","عصيدة شوفان بالقرفة والتفاح والجوز":"Warm Cinnamon Apple & Walnut Oatmeal","تورتيلا الفطور بالبيض والأفوكادو":"Breakfast Egg & Avocado Tortilla Wrap","صدر دجاج مشوي مع أرز بسمتي وسلطة":"Grilled Chicken Breast with Basmati Rice & Salad","سمك سلمون مشوي مع بطاطا حلوة وهليون":"Grilled Salmon with Sweet Potato & Asparagus","ستيك لحم مشوي مع بطاطس وخضار سوتيه":"Grilled Beef Steak with Potatoes & Sautéed Veggies","كبسة دجاج صحية بصدور بدون جلد":"Healthy Skinless Chicken Kabsa","مكرونة قمح كامل بالتونة وصلصة الطماطم":"Whole-Wheat Tuna & Tomato Pasta","شاورما دجاج بيتي بتورتيلا أسمر":"Homemade Chicken Shawarma in Wheat Tortilla","فيليه سمك أبيض مشوي مع كينوا وخضار":"Grilled White Fish Fillet with Quinoa & Veggies","مقلوبة دجاج صحية بالفرن":"Oven-Baked Healthy Chicken Maqluba","بول الدجاج المكسيكي (بوريتو بول)":"Mexican Chicken Burrito Bowl","أوصال دجاج مشوية بالزبادي مع برغل":"Yogurt-Marinated Chicken Skewers with Bulgur","كفتة لحم مشوية مع حمص وتبولة":"Grilled Beef Kofta with Hummus & Tabbouleh","جمبري مشوي بالثوم والليمون مع أرز":"Garlic Lemon Grilled Shrimp with Rice","ملوخية صحية بصدور الدجاج مع أرز قليل":"Healthy Chicken Molokhia with Light Rice","دجاج ترياكي منزلي مع بروكلي وأرز ياسمين":"Homemade Chicken Teriyaki with Broccoli & Rice","سلطة سيزر مشوية بالدجاج بصوص زبادي خفيف":"Grilled Chicken Caesar Salad (Light Yogurt Dressing)","صينية خضار بالفرن مع لحم مفروم قليل الدسم":"Baked Veggie Tray with Lean Ground Beef","تونة بالماء والليمون مع سلطة خس وخيار":"Water-Packed Tuna with Lemon, Lettuce & Cucumber","زبادي يوناني بالتوت وملعقة عسل طبيعي":"Greek Yogurt with Berries & Natural Honey","جبنة قريش بالخيار والطماطم والزعتر":"Cottage Cheese with Cucumber, Tomato & Za'atar","برجر دجاج مشوي بيتي في خبز بر":"Homemade Grilled Chicken Burger (Whole-Wheat Bun)","شوربة عدس أو خضار مع صدر دجاج مقطع":"Lentil or Veggie Soup with Diced Chicken Breast","ساندويتش ديك رومي مدخن بالتوست الأسمر":"Smoked Turkey Sandwich on Whole-Wheat Toast","فيليه دجاج مقرمش بالقلاية الهوائية مع سلطة":"Air-Fried Crispy Chicken Fillet with Salad","عجة بيض بالجبنة القريش والبقدونس":"Cottage Cheese & Parsley Egg Omelette","سلطة كينوا بالحمص والرمان":"Quinoa Salad with Chickpeas & Pomegranate","ستيك تونة أو سلمون خفيف مع خضار مشوية":"Light Tuna or Salmon Steak with Grilled Veggies","راب تورتيلا أسمر بالتونة والأفوكادو":"Whole-Wheat Tuna & Avocado Tortilla Wrap","شوربة شوفان بالدجاج والخضار":"Chicken & Vegetable Oat Soup","صحن حمص بيتي مع دجاج مشوي وخضار":"Homemade Hummus Bowl with Grilled Chicken & Veggies","فتوش صحي بالدجاج المشوي وخبز بر محمص":"Healthy Chicken Fattoush with Toasted Wheat Bread","حفنة لوز نيء مع تفاحة خضراء":"Raw Almonds & Green Apple","شيك بروتين مع موزة وقهوة سوداء":"Protein Shake with Banana & Black Coffee","فشار محضر بالهواء بدون زبدة":"Air-Popped Popcorn (No Butter)","3 تمرات مع قهوة عربية ولوز":"3 Dates with Arabic Coffee & Almonds","زبادي يوناني بزبدة الفول السوداني والقرفة":"Greek Yogurt with Peanut Butter & Cinnamon","أصابع خيار وجزر مع حمص أو لبنة لايت":"Cucumber & Carrot Sticks with Light Hummus/Labneh","رايس كيك بالأفوكادو ورشة ملح بحري":"Avocado Rice Cake with Sea Salt","مكسرات نيئة غير مملحة مع حبة كيوي":"Unsalted Raw Nuts & Fresh Kiwi","كرات الطاقة (شوفان + تمر + كاكاو خام)":"Energy Balls (Oats, Dates & Raw Cacao)","سموثي أخضر منعش بالسبانخ والزنجبيل":"Refreshing Spinach & Ginger Green Smoothie","إيدامامي مسلوق مع ملح بحري وليمون":"Boiled Edamame with Sea Salt & Lemon","دارك شوكليت 70% مع فراولة طازجة":"70% Dark Chocolate with Fresh Strawberries","مطبق خضار وبيض صحي بالرقاق الأسمر":"Healthy Veggie & Egg Mutabbaq (Whole-Wheat)","عريكة البروتين الصحية بالتمر والشوفان":"Healthy Protein Areeka with Dates & Oats","أوفـرنايت أوتس بالتوت الأزرق والشيا":"Blueberry Chia Overnight Oats","بيض بيندكت صحي على توست أسمر":"Healthy Eggs Benedict on Whole-Wheat Toast","مفروكة بيض وطماطم بزيت الزيتون مع جبن فيتا":"Sautéed Egg & Tomato with Olive Oil & Feta","فرنش توست البروتين بالقرفة والفراولة":"Cinnamon Strawberry Protein French Toast","قلاية بندورة بالبيض والنعناع":"Tomato Skillet (Qalayet Bandora) with Eggs & Mint","مناقيش زعتر ولبنة صحية بتورتيلا الشوفان":"Oat Tortilla Za'atar & Labneh Manakeesh","أرز بالحليب البروتين بالهيل والمكسرات":"Protein Rice Pudding with Cardamom & Nuts","كريب الشوفان المحشو بالديك الرومي والجبن اللايت":"Oat Crepe with Smoked Turkey & Light Cheese","بيض مسلوق مع حمص بيتي وخضار مشوية":"Boiled Eggs with Homemade Hummus & Roasted Veggies","مندي دجاج صحي بالفرن مع أرز بسمتي قليل":"Healthy Oven Chicken Mandi with Light Basmati Rice","كبسة لحم لايت بقطع هبرة قليلة الدهن":"Light Lean-Cut Beef Kabsa","صيادية سمك مشوي مع أرز بني بالبصل":"Grilled Fish Sayadiah with Brown Onion Rice","برياني دجاج صحي بالزبادي والزعفران":"Healthy Yogurt & Saffron Chicken Biryani","رولز مسخن دجاج صحي بخبز الصاج الأسمر":"Healthy Chicken Musakhan Rolls (Wheat Saj)","جريش صحي بالدجاج المهروس (بدون زبدة زائدة)":"Healthy Chicken Jareesh (No Extra Butter)","قرصان صحي بالخضار وصدور الدجاج":"Healthy Qursan with Veggies & Chicken Breast","فاهيتا دجاج ملونة مع تورتيلا أسمر":"Colorful Chicken Fajitas with Wheat Tortilla","مكرونة بشاميل لايت بالدجاج (بصوص حليب خفيف)":"Light Chicken Béchamel Pasta (Skim Milk Sauce)","كاري العدس والحمص الصحي (نباتي عالي الألياف)":"Healthy Vegan Lentil & Chickpea Curry","سمك تونة ستيك مشوي مع بطاطس مهروسة خفيفة":"Grilled Tuna Steak with Light Mashed Potatoes","فريك مصري مفلفل مع أوصال لحم مشوي":"Fluffy Egyptian Freekeh with Grilled Beef Skewers","بيتزا التورتيلا السمراء بالدجاج والجبن اللايت":"Whole-Wheat Tortilla Pizza (Chicken & Light Cheese)","تاكو سمك مشوي بصوص زبادي وملفوف بنفسجي":"Grilled Fish Tacos with Yogurt Sauce & Red Cabbage","سلطة التونة والفاصوليا الحمراء بالليمون":"Lemon Tuna & Red Kidney Bean Salad","كفتة دجاج بالخضار في القلاية الهوائية":"Air-Fried Chicken & Veggie Kofta","قوارب الكوسا المحشوة باللحم المفروم اللايت":"Stuffed Zucchini Boats with Lean Ground Beef","فلافل مخبوزة بالفرن مع سلطة طحينة خفيفة":"Oven-Baked Falafel with Light Tahini Salad","نودلز الكوسا بالجمبري والثوم والليمون":"Garlic Lemon Shrimp Zucchini Noodles","حلوم مشوي مع سلطة بطيخ أو فراولة وجرجير":"Grilled Halloumi with Watermelon/Berry Arugula Salad","بيض مسلوق مع تبولة الكينوا":"Boiled Eggs with Quinoa Tabbouleh","شوربة الطماطم المشوية مع جبن قريش محمّص":"Roasted Tomato Soup with Toasted Cottage Cheese","صحن دجاج تندوري بارد مع خيار ولبن لايت":"Cold Tandoori Chicken Plate with Cucumber & Laban","بودينغ البروتين بالشوكولاتة (صحي وكريمي)":"Creamy Healthy Chocolate Protein Pudding","ترمس مسلوق مع ليمون وكمون":"Boiled Lupini Beans (Termes) with Lemon & Cumin","بيضتان مسلوقتان مع رشة سماق وفلفل":"2 Boiled Eggs with Sumac & Pepper","سموثي المانجو والزبادي اليوناني":"Mango & Greek Yogurt Smoothie","شرائح تفاح مع زبدة فول سوداني وقرفة":"Apple Slices with Peanut Butter & Cinnamon","كوب قهوة مثلجة بالبروتين (آيس لاتيه بروتين)":"Iced Protein Latte","حمص محمّص مقرمش بالبابريكا بالفرن":"Crispy Oven-Roasted Paprika Chickpeas","بار شوفان منزلي بالتمر والمكسرات":"Homemade Date & Nut Oat Bar","خس محشو بالتونة والذرة الخفيفة (كوب سريع)":"Tuna & Light Corn Lettuce Cups","رمان طازج مع جبن قريش ونعناع":"Fresh Pomegranate with Cottage Cheese & Mint","حمص متبل بالبيض المسلوق والخبز البر":"Spiced Hummus with Boiled Eggs & Whole-Wheat Bread","توست أسمر باللبنة والزعتر وزيت الزيتون":"Whole-Wheat Toast with Labneh, Za'atar & Olive Oil","عجة السبانخ والمشروم والجبن اللايت":"Spinach, Mushroom & Light Cheese Omelette","شوفان بارد بالتمر والمكسرات والقرفة":"Cold Overnight Oats with Dates, Nuts & Cinnamon","مناقيش زعتر بر مع خيار وطماطم ونعناع":"Whole-Wheat Za'atar Manakeesh with Veggies & Mint","ساندويتش ديك رومي مدخن وأفوكادو":"Smoked Turkey & Avocado Sandwich","سموذي التوت الأزرق والزبادي اليوناني":"Blueberry Greek Yogurt Smoothie","بيض عيون على طبقة بطاطس حلوة محمصة":"Sunny-Side-Up Eggs on Roasted Sweet Potato","بان كيك البروتين بالقرفة والتفاح المبشور":"Cinnamon Grated-Apple Protein Pancakes","جبنة قريش بالعسل الجبلي والجوز":"Cottage Cheese with Mountain Honey & Walnuts","عصيدة الشوفان بالتين المجفف وبذور الشيا":"Oat Porridge with Dried Figs & Chia Seeds","تورتيلا بر بالبيض المخفوق والفلفل الملون":"Whole-Wheat Scrambled Egg & Bell Pepper Wrap","قرصان بر بالحليب قليل الدسم والعسل":"Whole-Wheat Qursan with Low-Fat Milk & Honey","حلوم مشوي مع توست بر وطماطم كرزية":"Grilled Halloumi with Wheat Toast & Cherry Tomatoes","كريب الشوفان بالجبنة والزعتر":"Oat Crepe with Cheese & Za'atar","فطيرة سبانخ بر مخبوزة خفيفة":"Light Baked Whole-Wheat Spinach Fatayer","سموذي المانجو بالبروتين وحليب اللوز":"Mango Protein Smoothie with Almond Milk","بيض بالبطاطس المسلوقة والبقدونس والكمون":"Eggs with Boiled Potato, Parsley & Cumin","جرانولا بيتية بالشوفان والزبادي والفراولة":"Homemade Oat Granola with Yogurt & Strawberries","توست فرنسي بالبروتين والقرفة بدون سكر":"Sugar-Free Cinnamon Protein French Toast","مسبحة حمص بالليمون مع خضار ورقية":"Lemon Msabbaha Hummus with Leafy Greens","شوفان مالح بالبيض المسلوق والفلفل الأسود":"Savory Oats with Boiled Eggs & Black Pepper","ساندويتش بيض مسلوق بخردل ديجون وخس":"Boiled Egg Sandwich with Dijon Mustard & Lettuce","بودينغ الشيا بحليب جوز الهند والتوت":"Coconut Milk Chia Pudding with Berries","مندي دجاج لايت بالفرن مع أرز بسمتي":"Light Oven Chicken Mandi with Basmati Rice","مظبي دجاج مشوي مع سلطة جرجير وليمون":"Grilled Chicken Madhbi with Arugula & Lemon Salad","أوصال لحم مشوية مع بطاطس مشوية بالفرن":"Grilled Beef Skewers with Oven-Roasted Potatoes","شيش طاووق مع برغل بالطماطم وسلطة":"Shish Tawook with Tomato Bulgur & Salad","كبسة روبيان خفيفة بالكمون واللومي":"Light Shrimp Kabsa with Cumin & Dried Lime","سمك هامور مشوي بالليمون مع أرز صيادية":"Grilled Hamour Fish with Lemon & Sayadiah Rice","ستيك دجاج متبل بالأعشاب مع أرز أبيض":"Herb-Seasoned Chicken Steak with White Rice","كفتة دجاج مشوية مع حمص وسلطة خضراء":"Grilled Chicken Kofta with Hummus & Green Salad","مكرونة بيني بر مع دجاج بصلصة طماطم طبيعية":"Whole-Wheat Penne with Chicken & Tomato Sauce","برياني دجاج لايت بالزبادي قليل الدسم":"Light Chicken Biryani with Low-Fat Yogurt","فيليه دجاج بالزبدة الخفيفة والثوم وبروكلي":"Light Garlic-Butter Chicken Fillet & Broccoli","بول الكينوا بالدجاج المشوي والأفوكادو":"Quinoa Bowl with Grilled Chicken & Avocado","مسقعة باذنجان لايت باللحم المفروم قليل الدهن":"Light Eggplant Moussaka with Lean Ground Beef","فاصوليا خضراء باللحم مع أرز بني":"Green Beans with Beef & Brown Rice","مرقوق بر لايت بالخضار والدجاج":"Light Whole-Wheat Margoog with Chicken & Veggies","مضغوط دجاج بدون جلد مع سلطة حارة":"Skinless Chicken Madghout with Spicy Salad","تاكو الدجاج المشوي بالخبز الأسمر والصلصة":"Grilled Chicken Tacos (Whole-Wheat & Salsa)","سلمون بالفرن بالعسل والخردل مع هليون":"Honey-Mustard Baked Salmon with Asparagus","دجاج تندوري بالزبادي مع أرز بسمتي":"Yogurt Tandoori Chicken with Basmati Rice","ستير فراي اللحم مع الفلفل والرز الأسمر":"Beef & Bell Pepper Stir-Fry with Brown Rice","عدس هندي (دال) مع أرز بسمتي وخضار":"Indian Lentil Dal with Basmati Rice & Veggies","لازانيا الكوسة باللحم المفروم والجبن اللايت":"Zucchini Lasagna with Lean Beef & Light Cheese","برغل بالخضار مع صدور دجاج متبلة":"Vegetable Bulgur with Seasoned Chicken Breast","كاري الدجاج الخفيف بحليب جوز الهند لايت":"Light Coconut-Milk Chicken Curry","بوول التونة مع الأرز الياباني والخيار والأفوكادو":"Tuna Poke Bowl with Rice, Cucumber & Avocado","جمبري بالثوم والكزبرة مع مكرونة سمراء":"Garlic Cilantro Shrimp with Whole-Wheat Pasta","كبسة لحم هبرة قليلة الدهن مع سلطة طحينة":"Lean Beef Kabsa with Light Tahini Salad","صدور دجاج بالليمون والزعتر مع خس وخيار":"Lemon Za'atar Chicken Breast with Lettuce & Cucumber","شوربة بروكلي كريمية لايت مع قطع دجاج":"Light Creamy Broccoli Soup with Chicken","سلطة قيصر لايت بالدجاج المشوي وصوص زبادي":"Light Grilled Chicken Caesar Salad (Yogurt Dressing)","أومليت بياض البيض بالتونة والبقدونس":"Egg-White Tuna & Parsley Omelette","فيليه سمك قاروص مشوي مع خضار سوتيه":"Grilled Sea Bass Fillet with Sautéed Veggies","شاورما لحم لايت في خبز تورتيلا بر":"Light Beef Shawarma in Whole-Wheat Tortilla","شوربة دجاج بالشوفان والخضار":"Chicken, Oat & Vegetable Soup","جمبري مشوي بالبابريكا مع سلطة أفوكادو":"Paprika Grilled Shrimp with Avocado Salad","كباب دجاج مشوي مع تبولة برغل خفيفة":"Grilled Chicken Kebab with Light Bulgur Tabbouleh","سلطة الحمص والخيار والطماطم مع جبن فيتا":"Chickpea, Cucumber, Tomato & Feta Salad","ساندويتش تونة لايت بالتوست الأسمر والجرجير":"Light Tuna Sandwich (Wheat Toast & Arugula)","كوسة محشوة برز قليل ولحم مفروم لايت":"Stuffed Zucchini with Light Rice & Lean Beef","سلطة السلمون المدخن مع الكبر والخس والليمون":"Smoked Salmon Salad with Capers, Lettuce & Lemon","فول أخضر بالثوم والكمون مع لبن رائب":"Garlic Cumin Green Fava Beans with Buttermilk","ستيك ديك رومي مع فاصوليا خضراء بالثوم":"Turkey Steak with Garlic Green Beans","شوربة طماطم مشوية مع جبنة قريش وتوست بر":"Roasted Tomato Soup with Cottage Cheese & Toast","مقلاة الخضار المشكلة مع البيض والكمون":"Mixed Veggie & Cumin Egg Skillet","برغر تونة مشوي في خبز بر مع خس":"Grilled Tuna Burger in Whole-Wheat Bun","راب الدجاج المكسيكي لايت بالفاصوليا الحمراء":"Light Mexican Chicken & Red Bean Wrap","ملفوف محشي لايت باللحم والأرز البني":"Light Stuffed Cabbage with Beef & Brown Rice","سلطة الدجاج المشوي بالرمان والجوز":"Grilled Chicken, Pomegranate & Walnut Salad","فيليه هامور بالكمون والطماطم داخل ورق زبدة":"Parchment-Baked Hamour with Cumin & Tomato","كبة مشوية خفيفة بالفرن مع سلطة خيار بالزبادي":"Light Oven-Baked Kibbeh with Cucumber Yogurt Salad","توست أسمر بالجبنة القريش والطماطم والزعتر":"Whole-Wheat Toast with Cottage Cheese, Tomato & Za'atar","شوربة شوفان بالعدس والكمون":"Oat, Lentil & Cumin Soup","شرائح تفاح أخضر مع زبدة اللوز":"Green Apple Slices with Almond Butter","إدامامي مسلوق مع رشة ملح بحري":"Boiled Edamame with Sea Salt","مكعبات بطيخ بارد مع جبنة فيتا خفيفة":"Chilled Watermelon Cubes with Light Feta","كرات الطاقة بالتمر والشوفان والكاكاو (حبتين)":"Date, Oat & Cacao Energy Balls (2 pcs)","عصير أخضر منعش بالخيار والسبانخ والتفاح":"Cucumber, Spinach & Apple Green Juice","لبن عيران بارد مع خيار ونعناع":"Cold Ayran Laban with Cucumber & Mint","قبضة فستق محمص غير مملح":"Unsalted Roasted Pistachios (Handful)","موزة متوسطة مع رشة قرفة وقهوة سوداء":"Medium Banana with Cinnamon & Black Coffee","بار بروتين منخفض السكر":"Low-Sugar Protein Bar","بطاطس حلوة صغيرة مشوية بالبابريكا":"Small Paprika-Roasted Sweet Potato","أصابع خيار وجزر مع حمص (3 ملاعق)":"Cucumber & Carrot Sticks with Hummus (3 tbsp)","شوكولاتة داكنة 80% (مربعين) مع لوز":"80% Dark Chocolate (2 squares) with Almonds","قهوة مثلجة بحليب البروتين (آيس لاتيه لايت)":"Iced Protein Milk Latte (Light)","ذرة مسلوقة مع ليمون وكمون":"Boiled Corn with Lemon & Cumin","زبادي يوناني مع توت أسود وبذور الكتان":"Greek Yogurt with Blackberries & Flaxseed","بيضتين مسلوقتين برشة ملح وفلفل":"2 Boiled Eggs with Salt & Pepper","شرائح كمثرى مع جبنة ريكوتا وقرفة":"Pear Slices with Ricotta Cheese & Cinnamon","فشار منزلي بالهواء بدون زبدة (3 أكواب)":"Homemade Air-Popped Popcorn (3 cups)","حليب بالشوكولاتة الداكنة قليل الدسم (بعد التمرين)":"Low-Fat Dark Chocolate Milk (Post-Workout)","كيوي طازج (حبتين) مع حفنة جوز":"2 Fresh Kiwis with Handful of Walnuts","توست أرز منتفخ بزبدة الفول السوداني وموز":"Rice Cake with Peanut Butter & Banana","سموذي الفراولة والسبانخ والواي بروتين":"Strawberry, Spinach & Whey Protein Smoothie","ترمس مسلوق متبل بالكمون والليمون":"Boiled Lupini Beans with Cumin & Lemon"};
+    const V15_MEAL_ID_NAMES = {"b1":"Boiled Eggs with Whole-Wheat Toast & Avocado","b2":"Protein Oats with Banana & Peanut Butter","b3":"Oriental Shakshuka with Feta & Whole-Wheat Bread","b4":"Oat & Banana Pancakes (No Added Sugar)","b5":"Foul Medames with Olive Oil, Cumin & Wheat Tamees","b6":"Egg-White, Spinach & Mushroom Omelette","b7":"Almond Milk Chia Pudding with Berries","b8":"Whole-Wheat Toast with Labneh, Za'atar & Veggies","b9":"Savory Veggie Oat Frittata with Light Cheese","b10":"Berry & Greek Yogurt Smoothie Bowl","b11":"Scrambled Eggs with Onion & Bell Pepper","b12":"Grilled Halloumi Sandwich with Arugula & Tomato","b13":"Warm Cinnamon Apple & Walnut Oatmeal","b14":"Breakfast Egg & Avocado Tortilla Wrap","b15":"Healthy Veggie & Egg Mutabbaq (Whole-Wheat)","b16":"Healthy Protein Areeka with Dates & Oats","b17":"Blueberry Chia Overnight Oats","b18":"Healthy Eggs Benedict on Whole-Wheat Toast","b19":"Sautéed Egg & Tomato with Olive Oil & Feta","b20":"Cinnamon Strawberry Protein French Toast","b21":"Tomato Skillet (Qalayet Bandora) with Eggs & Mint","b22":"Oat Tortilla Za'atar & Labneh Manakeesh","b23":"Protein Rice Pudding with Cardamom & Nuts","b24":"Oat Crepe with Smoked Turkey & Light Cheese","b25":"Boiled Eggs with Homemade Hummus & Roasted Veggies","b26":"Spiced Hummus with Boiled Eggs & Whole-Wheat Bread","b27":"Whole-Wheat Toast with Labneh, Za'atar & Olive Oil","b28":"Spinach, Mushroom & Light Cheese Omelette","b29":"Cold Overnight Oats with Dates, Nuts & Cinnamon","b30":"Whole-Wheat Za'atar Manakeesh with Veggies & Mint","b31":"Smoked Turkey & Avocado Sandwich","b32":"Blueberry Greek Yogurt Smoothie","b33":"Oven-Baked Falafel with Light Tahini Salad","b34":"Sunny-Side-Up Eggs on Roasted Sweet Potato","b35":"Cinnamon Grated-Apple Protein Pancakes","b36":"Cottage Cheese with Mountain Honey & Walnuts","b37":"Oat Porridge with Dried Figs & Chia Seeds","b38":"Whole-Wheat Scrambled Egg & Bell Pepper Wrap","b39":"Whole-Wheat Qursan with Low-Fat Milk & Honey","b40":"Grilled Halloumi with Wheat Toast & Cherry Tomatoes","b41":"Oat Crepe with Cheese & Za'atar","b42":"Light Baked Whole-Wheat Spinach Fatayer","b43":"Mango Protein Smoothie with Almond Milk","b44":"Eggs with Boiled Potato, Parsley & Cumin","b45":"Homemade Oat Granola with Yogurt & Strawberries","b46":"Sugar-Free Cinnamon Protein French Toast","b47":"Lemon Msabbaha Hummus with Leafy Greens","b48":"Savory Oats with Boiled Eggs & Black Pepper","b49":"Boiled Egg Sandwich with Dijon Mustard & Lettuce","b50":"Coconut Milk Chia Pudding with Berries","l1":"Grilled Chicken Breast with Basmati Rice & Salad","l2":"Grilled Salmon with Sweet Potato & Asparagus","l3":"Grilled Beef Steak with Potatoes & Sautéed Veggies","l4":"Healthy Skinless Chicken Kabsa","l5":"Whole-Wheat Tuna & Tomato Pasta","l6":"Homemade Chicken Shawarma in Wheat Tortilla","l7":"Grilled White Fish Fillet with Quinoa & Veggies","l8":"Oven-Baked Healthy Chicken Maqluba","l9":"Mexican Chicken Burrito Bowl","l10":"Yogurt-Marinated Chicken Skewers with Bulgur","l11":"Grilled Beef Kofta with Hummus & Tabbouleh","l12":"Garlic Lemon Grilled Shrimp with Rice","l13":"Healthy Chicken Molokhia with Light Rice","l14":"Homemade Chicken Teriyaki with Broccoli & Rice","l15":"Grilled Chicken Caesar Salad (Light Yogurt Dressing)","l16":"Baked Veggie Tray with Lean Ground Beef","l17":"Healthy Oven Chicken Mandi with Light Basmati Rice","l18":"Light Lean-Cut Beef Kabsa","l19":"Grilled Fish Sayadiah with Brown Onion Rice","l20":"Healthy Yogurt & Saffron Chicken Biryani","l21":"Healthy Chicken Musakhan Rolls (Wheat Saj)","l22":"Healthy Chicken Jareesh (No Extra Butter)","l23":"Healthy Qursan with Veggies & Chicken Breast","l24":"Colorful Chicken Fajitas with Wheat Tortilla","l25":"Light Chicken Béchamel Pasta (Skim Milk Sauce)","l26":"Healthy Vegan Lentil & Chickpea Curry","l27":"Grilled Tuna Steak with Light Mashed Potatoes","l28":"Fluffy Egyptian Freekeh with Grilled Beef Skewers","l29":"Light Oven Chicken Mandi with Basmati Rice","l30":"Grilled Chicken Madhbi with Arugula & Lemon Salad","l31":"Grilled Beef Skewers with Oven-Roasted Potatoes","l32":"Shish Tawook with Tomato Bulgur & Salad","l33":"Light Shrimp Kabsa with Cumin & Dried Lime","l34":"Grilled Hamour Fish with Lemon & Sayadiah Rice","l35":"Herb-Seasoned Chicken Steak with White Rice","l36":"Grilled Chicken Kofta with Hummus & Green Salad","l37":"Whole-Wheat Penne with Chicken & Tomato Sauce","l38":"Light Chicken Biryani with Low-Fat Yogurt","l39":"Light Garlic-Butter Chicken Fillet & Broccoli","l40":"Quinoa Bowl with Grilled Chicken & Avocado","l41":"Light Eggplant Moussaka with Lean Ground Beef","l42":"Green Beans with Beef & Brown Rice","l43":"Light Whole-Wheat Margoog with Chicken & Veggies","l44":"Skinless Chicken Madghout with Spicy Salad","l45":"Grilled Chicken Tacos (Whole-Wheat & Salsa)","l46":"Honey-Mustard Baked Salmon with Asparagus","l47":"Yogurt Tandoori Chicken with Basmati Rice","l48":"Beef & Bell Pepper Stir-Fry with Brown Rice","l49":"Indian Lentil Dal with Basmati Rice & Veggies","l50":"Zucchini Lasagna with Lean Beef & Light Cheese","l51":"Vegetable Bulgur with Seasoned Chicken Breast","l52":"Light Coconut-Milk Chicken Curry","l53":"Tuna Poke Bowl with Rice, Cucumber & Avocado","l54":"Garlic Cilantro Shrimp with Whole-Wheat Pasta","l55":"Lean Beef Kabsa with Light Tahini Salad","d1":"Water-Packed Tuna with Lemon, Lettuce & Cucumber","d2":"Greek Yogurt with Berries & Natural Honey","d3":"Cottage Cheese with Cucumber, Tomato & Za'atar","d4":"Homemade Grilled Chicken Burger (Whole-Wheat Bun)","d5":"Lentil or Veggie Soup with Diced Chicken Breast","d6":"Smoked Turkey Sandwich on Whole-Wheat Toast","d7":"Air-Fried Crispy Chicken Fillet with Salad","d8":"Cottage Cheese & Parsley Egg Omelette","d9":"Quinoa Salad with Chickpeas & Pomegranate","d10":"Light Tuna or Salmon Steak with Grilled Veggies","d11":"Whole-Wheat Tuna & Avocado Tortilla Wrap","d12":"Chicken & Vegetable Oat Soup","d13":"Homemade Hummus Bowl with Grilled Chicken & Veggies","d14":"Healthy Chicken Fattoush with Toasted Wheat Bread","d15":"Whole-Wheat Tortilla Pizza (Chicken & Light Cheese)","d16":"Grilled Fish Tacos with Yogurt Sauce & Red Cabbage","d17":"Lemon Tuna & Red Kidney Bean Salad","d18":"Air-Fried Chicken & Veggie Kofta","d19":"Stuffed Zucchini Boats with Lean Ground Beef","d20":"Oven-Baked Falafel with Light Tahini Salad","d21":"Garlic Lemon Shrimp Zucchini Noodles","d22":"Grilled Halloumi with Watermelon/Berry Arugula Salad","d23":"Boiled Eggs with Quinoa Tabbouleh","d24":"Roasted Tomato Soup with Toasted Cottage Cheese","d25":"Cold Tandoori Chicken Plate with Cucumber & Laban","d26":"Lemon Za'atar Chicken Breast with Lettuce & Cucumber","d27":"Light Creamy Broccoli Soup with Chicken","d28":"Light Grilled Chicken Caesar Salad (Yogurt Dressing)","d29":"Egg-White Tuna & Parsley Omelette","d30":"Grilled Sea Bass Fillet with Sautéed Veggies","d31":"Light Beef Shawarma in Whole-Wheat Tortilla","d32":"Chicken, Oat & Vegetable Soup","d33":"Paprika Grilled Shrimp with Avocado Salad","d34":"Grilled Chicken Kebab with Light Bulgur Tabbouleh","d35":"Chickpea, Cucumber, Tomato & Feta Salad","d36":"Light Tuna Sandwich (Wheat Toast & Arugula)","d37":"Stuffed Zucchini with Light Rice & Lean Beef","d38":"Smoked Salmon Salad with Capers, Lettuce & Lemon","d39":"Garlic Cumin Green Fava Beans with Buttermilk","d40":"Turkey Steak with Garlic Green Beans","d41":"Roasted Tomato Soup with Cottage Cheese & Toast","d42":"Mixed Veggie & Cumin Egg Skillet","d43":"Grilled Tuna Burger in Whole-Wheat Bun","d44":"Light Mexican Chicken & Red Bean Wrap","d45":"Light Stuffed Cabbage with Beef & Brown Rice","d46":"Grilled Chicken, Pomegranate & Walnut Salad","d47":"Parchment-Baked Hamour with Cumin & Tomato","d48":"Light Oven-Baked Kibbeh with Cucumber Yogurt Salad","d49":"Whole-Wheat Toast with Cottage Cheese, Tomato & Za'atar","d50":"Oat, Lentil & Cumin Soup","s1":"Raw Almonds & Green Apple","s2":"Protein Shake with Banana & Black Coffee","s3":"Air-Popped Popcorn (No Butter)","s4":"3 Dates with Arabic Coffee & Almonds","s5":"Greek Yogurt with Peanut Butter & Cinnamon","s6":"Cucumber & Carrot Sticks with Light Hummus/Labneh","s7":"Avocado Rice Cake with Sea Salt","s8":"Unsalted Raw Nuts & Fresh Kiwi","s9":"Energy Balls (Oats, Dates & Raw Cacao)","s10":"Refreshing Spinach & Ginger Green Smoothie","s11":"Boiled Edamame with Sea Salt & Lemon","s12":"70% Dark Chocolate with Fresh Strawberries","s13":"Creamy Healthy Chocolate Protein Pudding","s14":"Boiled Lupini Beans (Termes) with Lemon & Cumin","s15":"2 Boiled Eggs with Sumac & Pepper","s16":"Mango & Greek Yogurt Smoothie","s17":"Apple Slices with Peanut Butter & Cinnamon","s18":"Iced Protein Latte","s19":"Crispy Oven-Roasted Paprika Chickpeas","s20":"Homemade Date & Nut Oat Bar","s21":"Tuna & Light Corn Lettuce Cups","s22":"Fresh Pomegranate with Cottage Cheese & Mint","s23":"Green Apple Slices with Almond Butter","s24":"Boiled Edamame with Sea Salt","s25":"Chilled Watermelon Cubes with Light Feta","s26":"Date, Oat & Cacao Energy Balls (2 pcs)","s27":"Cucumber, Spinach & Apple Green Juice","s28":"Cold Ayran Laban with Cucumber & Mint","s29":"Unsalted Roasted Pistachios (Handful)","s30":"Medium Banana with Cinnamon & Black Coffee","s31":"Low-Sugar Protein Bar","s32":"Small Paprika-Roasted Sweet Potato","s33":"Cucumber & Carrot Sticks with Hummus (3 tbsp)","s34":"80% Dark Chocolate (2 squares) with Almonds","s35":"Iced Protein Milk Latte (Light)","s36":"Boiled Corn with Lemon & Cumin","s37":"Greek Yogurt with Blackberries & Flaxseed","s38":"2 Boiled Eggs with Salt & Pepper","s39":"Pear Slices with Ricotta Cheese & Cinnamon","s40":"Homemade Air-Popped Popcorn (3 cups)","s41":"Low-Fat Dark Chocolate Milk (Post-Workout)","s42":"2 Fresh Kiwis with Handful of Walnuts","s43":"Rice Cake with Peanut Butter & Banana","s44":"Strawberry, Spinach & Whey Protein Smoothie","s45":"Boiled Lupini Beans with Cumin & Lemon"};
+    const V15_EXACT = {"الإصدار الجديد • 200 وجبة صحية + مدرب صوتي AI":"New Release • 200 Healthy Meals + AI Voice Coach","صحتك ولياقتك…":"Your health & fitness…","بتجربة فاخرة وذكية":"refined & intelligent","منصة عربية متكاملة تجمع لك 200 وجبة صحية بالمقادير والماكروز، خطط يوم كامل، جدول النادي مع حفظ الأوزان ومؤقت الراحة، ومدرب ذكاء اصطناعي يسمعك ويرد عليك بالصوت.":"An all-in-one fitness platform combining 200 macro-tracked meals with recipes, full-day plans, a gym log with weight history & rest timer, and an interactive voice AI coach.","أنشئ حسابك مجاناً":"Create Free Account","تجرّب بدون حساب":"Try as Guest","حفظ بيانات كل حساب بشكل مستقل":"Isolated cloud-synced accounts","يعمل على الجوال والكمبيوتر":"Works on mobile & desktop","وضع داكن وفاتح":"Dark & light themes","مدرب AI صوتي":"AI Voice Coach","\"خذ سناك بروتين الآن\"":"\"Have a protein snack now\"","ملخص يومك المباشر":"Live Daily Summary","مباشر":"LIVE","من 2,400 سعرة":"of 2,400 kcal","الماء":"Water","8 من 10 أكواب":"8 of 10 cups","باقي لك 680 سعرة":"680 kcal remaining","— أنصحك بستيك مشوي":"— Try grilled steak","سلسلة الالتزام":"Active Streak","14 يوم متواصل 🔥":"14-day streak","وجبة صحية محسوبة الماكروز":"Macro-balanced healthy meals","مطاعم سعودية + ماسح باركود":"Saudi restaurants + barcode scanner","مدرب صوتي عربي تفاعلي":"Interactive voice AI coach","جداول تمارين جاهزة وقابلة للتعديل":"Ready & editable gym splits","كل اللي تحتاجه في منصة واحدة":"Everything you need in one place","مصممة لتكون بسيطة في الاستخدام اليومي وفخمة في التفاصيل والتجربة.":"Built to be effortless daily and refined in every detail.","200 وجبة صحية ووصفات":"200 Healthy Meals & Recipes","أطباق سعودية وخليجية وعالمية مع السعرات والماكروز الدقيقة، المكونات، خطوات التحضير، وتعديل حجم الحصة.":"Saudi, Gulf & global dishes with exact calories, macros, ingredients, steps & serving scaling.","مدرب AI يسمعك ويتكلم":"Voice AI Coach","تكلّم بالمايك أو اكتب سؤالك ويرد عليك بصوت عربي واضح، مع قراءة سعراتك وتمرينك واقتراح وجبات فورية.":"Speak or type to get real-time advice tailored to your calories, workout & instant meal picks.","جدول نادي + مؤقت راحة":"Gym Split + Rest Timer","سجّل أوزانك وملاحظاتك لكل تمرين، أضف تمارينك الخاصة، واستخدم مؤقت الراحة المدمج مع تنبيه صوتي.":"Log sets, weights & notes, customize exercises & use the built-in chime rest timer.","حاسبة أهداف ذكية":"Smart Goal Calculator","يحسب BMR وTDEE وBMI وهدف الماء تلقائياً، ويربطها بلوحة اليوم ومقترحات الوجبات والمدرب الذكي.":"Auto-calculates BMR, TDEE, BMI & water targets and syncs them across your entire app.","متابعة الماء والوزن والعادات":"Water, Weight & Habits","تصفير تلقائي يومي للماء والمهام مع حفظ سلسلة الالتزام ورسم بياني أنيق لتغيّر وزنك مع الوقت.":"Daily auto-reset for water & habits while preserving streaks and your weight trend chart.","حسابات مستقلة + جاهز للويب":"Independent Cloud Accounts","نظام تسجيل دخول وإنشاء حساب متحرك يعزل بيانات كل مستخدم، مع ربط حيّ بوكيل":"Animated auth & signup isolating every user's data, powered live by","للصوت الواقعي وتصوير الوجبات.":"for realistic voice & meal scanning.","لمحة من قائمة الـ 200 وجبة":"Preview from our 200 Meals","أكل لذيذ ومشبع بطابعنا العربي والعالمي بدون حرمان.":"Filling Saudi & global dishes with zero deprivation.","سجّل الآن وافتح جميع الـ 200 وجبة":"Sign Up & Unlock All 200 Meals","ذكاء اصطناعي صوتي وتفاعلي":"Interactive Voice AI","تكلّم مع مدرب لياقتي بالصوت":"Talk to Liqaty AI Coach","اسأله: \"وش آكل الحين؟\" أو \"كم باقي لي بروتين؟\" أو \"سجل كوب ماء\" أو \"وش تمريني اليوم؟\" — يقرأ أرقامك الحقيقية داخل التطبيق، ينفّذ طلباتك، ويقرأ الرد بصوت عربي واضح.":"Ask: \"What should I eat?\", \"Protein left?\", \"Log a cup of water\" or \"Today's workout?\" — reads your live stats, executes actions & speaks back naturally.","جرّب المدرب الصوتي الآن":"Try Voice Coach Now","أنشئ حسابك واحفظ محادثاتك":"Sign Up & Save Chats","يدعم صوت Gemini الواقعي وتحليل صور الوجبات بالكاميرا (مدعوم بوكيل Cloudflare live)":"Supports Gemini Studio Voice & camera meal scanning (live Cloudflare agent)","افتح الموقع في Edge أو Chrome":"Open site in Edge or Chrome","اضغط على أيقونة التثبيت الصغيرة (شاشة بسهم) الموجودة يمين شريط العنوان فوق.":"Click the small Install icon (screen with arrow) in the top address bar.","اضغط «تثبيت / Install»":"Click \"Install\"","بينحفظ تطبيق لياقتي على سطح المكتب وقائمة ابدأ ويفتح بنافذة مستقلة.":"Liqaty installs to your desktop & Start menu in a standalone app window.","هل بيانات حسابي محفوظة بشكل مستقل؟":"Is my account data private & isolated?","كيف يشتغل المدرب الذكي الصوتي AI؟":"How does the AI Voice Coach work?","هل أقدر أستخدم الموقع على جوالي؟":"Can I use Liqaty on my phone?","جاهز تبدأ رحلتك اليوم؟":"Ready to start today?","أنشئ حسابك في ثوانٍ وابدأ متابعة تغذيتك وتمرينك مع مدربك الصوتي.":"Create your account in seconds and track nutrition, workouts & AI coaching.","ابدأ الآن مجاناً":"Start Free Now","لدي حساب بالفعل":"I Have an Account","— منصة التغذية واللياقة الشخصية • مصممة بحب وتعمل محلياً وعلى الويب":"— Personal Nutrition & Fitness Studio • Protected by Cloudflare Edge","لياقـتي (Liqaty)":"Liqaty","— جميع الحقوق محفوظة • محمي بـ Cloudflare Edge":"— All rights reserved • Protected by Cloudflare Edge","نعم! كل حساب يُحفظ مشفراً بكلمة مرور PBKDF2 في سحابة Cloudflare KV مع مزامنة تلقائية بين جوالك والكمبيوتر، ولا يطلع أي مستخدم على بياناتك.":"Yes! Every account is PBKDF2-encrypted in Cloudflare KV and auto-syncs across your phone and desktop.","مدعوم بوكيل liqaty-api الحي على Cloudflare — يقرأ سعراتك المتبقية وتمرينك اليوم، ينفّذ أوامرك، ويدعم صوت Gemini الواقعي وتحليل صور الوجبات بالكاميرا.":"Powered by our live liqaty-api agent on Cloudflare — reads your remaining calories & workout, executes actions, and supports realistic voice & meal scanning.","نعم، الموقع متوافق 100% مع الجوال ويمكن تثبيته كتطبيق على الشاشة الرئيسية (PWA) في iPhone وAndroid وPC مجاناً خلال 10 ثوانٍ.":"Yes! 100% mobile-friendly and installable as a PWA on iPhone, Android & PC free in 10 seconds.","تشفير سحابي PBKDF2 ومزامنة فورية لكل أجهزتك • مدعوم بوكيل Cloudflare Workers (liqaty)":"PBKDF2 encrypted cloud sync across all devices • Powered by Cloudflare Workers (liqaty)","تصفح محلي":"Local browsing","ض":"G","من":"of","جم":"g","نشاط آخر 7 أيام":"Last 7 Days Activity","ج":"F","س":"S","ح":"S","ن":"M","ث":"T","ر":"W","خ":"T","جمعة":"Fri","سبت":"Sat","أحد":"Sun","اثنين":"Mon","ثلاثاء":"Tue","أربعاء":"Wed","خميس":"Thu","تجاوزت الهدف":"Over goal","أول قراءة مسجلة":"First weight entry","يوم راحة واستشفاء":"Rest & Recovery Day","مكتمل! عرض الجدول":"Done! View Split","وجبة":"Meal","حذف":"Delete","200 وجبة صحية متوازنة (مع المقادير وطريقة التحضير وخطط يوم كامل).":"200 balanced healthy meals (with ingredients, recipes & full-day plans).","🧊 وش في ثلاجتك؟":"Fridge AI","+ أضف لليوم":"+ Add Today","99 وجبة حصرية في Pro":"99 exclusive Pro meals","99 وجبة حصرية في":"99 exclusive meals in","افتح مع Pro":"Unlock Pro","مناسبة لسعراتك المتبقية":"Fits remaining calories","اقتراحنا العشوائي":"Random suggestion","حجم الحصة:":"Serving Size:","المكونات":"Ingredients","طريقة التحضير":"Preparation","إلغاء المفضلة":"Remove Favorite","حفظ بالمفضلة":"Save Favorite","الماء والمهام تُصفّر تلقائياً كل يوم جديد، مع حفظ تاريخ وزنك وسلسلة التزامك.":"Water & habits auto-reset daily while keeping your weight history & streak.","ملخص آخر 7 أيام (السعرات والالتزام)":"Last 7 Days Summary (Calories & Adherence)","متوسط السعرات":"Avg. Calories","متوسط البروتين":"Avg. Protein","سلسلة الأيام":"Day Streak","حرق خطوات/كارديو":"Steps / Cardio Burn","متابع شرب الماء":"Water Tracker","الهدف:":"Goal:","العادات والمهام اليومية":"Daily Habits & Tasks","مشي أو كارديو لمدة 30 دقيقة":"30-min walk or cardio","إنجاز تمرين المقاومة / النادي":"Complete gym / resistance workout","تحقيق هدف البروتين اليومي":"Hit daily protein target","الالتزام بشرب الماء الكافي":"Stay hydrated all day","تجنب السكريات والمشروبات الغازية":"Skip added sugar & soda","نوم 7–8 ساعات متواصلة":"Sleep 7–8 uninterrupted hours","سجل الوزن وتطورك":"Weight Log & Trend","سجّل وزنك مرتين أو أكثر لعرض الرسم البياني لتطورك.":"Log your weight 2+ times to see your trend chart.","إدارة البيانات والنسخ الاحتياطي":"Data Management & Backup","جميع بياناتك (السجلات، الوجبات الخاصة، الأوزان، وجدول النادي) محفوظة محلياً داخل متصفحك بدون الحاجة لحساب أو إنترنت.":"All your data (logs, custom meals, weight & gym schedule) is saved securely and synced to your account.","تحميل نسخة احتياطية (JSON)":"Download Backup (JSON)","إعادة ضبط التطبيق بالكامل":"Reset Entire App","قسم متكامل ومخصّص يجمع دليل العزايم السعودية، النوم ورادار الكافيين، ساعة التنبيه الذكية، مبدّل الوجبات، الصيام، وتحدّيات الأصدقاء.":"Dedicated hub for Saudi feast math, sleep cycles & caffeine radar, smart health alarms, meal swaps, fasting & friend challenges.","فعّل منبّهاتك للماء وآخر قهوة والتمرين والنوم — بنغمة هادئة مدمجة بدون ملفات خارجية.":"Enable water, coffee-cutoff, workout & bedtime alarms with a calm built-in Web Audio chime.","احسب صحنك بالملاعق أو الحبات (كبسة لحم/دجاج، مندي، بخاري، جريش، قرصان، هريس، سمبوسة، لقيمات، تمر، كنافة) مع خطة مشي وتعويض ذكية.":"Estimate servings by spoons or pieces (kabsa, mandi, jareesh, samosa, luqaimat, dates, kunafa) with smart walk recovery.","حاسبة دورات النوم (90 دقيقة) عشان تصحى بنشاط + تسجيل القهوة وحساب متبقي الكافيين وقت نومك وآخر موعد آمن للقهوة.":"90-minute REM sleep cycle planner + coffee tracker calculating remaining caffeine at bedtime & safe cutoff.","مشتهي شاورما، بروستد، برجر، باستا أو كراميل لاتيه؟ اضغط وخذ بديلها بنفس الجو بتوفير 250–670 سعرة وبروتين أعلى.":"Craving shawarma, broast, burger, pasta or caramel latte? Swap for 250–670 fewer calories & higher protein.","نافس أصدقاءك في تحدّي الماء اليومي، الخطوات، أو سلسلة الالتزام — لوحة صدارة حية ومباشرة عبر Cloudflare.":"Compete with friends in daily water, steps & streak challenges — live leaderboard powered by Cloudflare.","مؤقّت صيام حي يحسب ساعاتك المتبقية تلقائياً ويعرض شريطاً واضحاً أعلى يومك حتى موعد الإفطار.":"Live fasting timer tracking elapsed & remaining hours with a sleek bar at the top of your day.","إرشادات الصحة والترطيب اليومي":"Daily Wellness & Hydration Guide","35 مل ماء لكل كجم من وزنك • 7–8 ساعات نوم • 8,000+ خطوة يومياً • 1.8–2.2 جم بروتين/كجم لبناء وحفظ العضل.":"35 ml water per kg • 7–8h sleep • 8,000+ daily steps • 1.8–2.2g protein/kg to build & preserve muscle.","مدعوم بوكيل":"Powered by","على Cloudflare — صوت بشري واقعي، تصوير الوجبات لحساب السعرات، وتنفيذ الأوامر تلقائياً داخل يومك.":"on Cloudflare — realistic voice, meal photo calorie scanning & instant action execution.","متصل بوكيل Cloudflare AI":"Connected to Cloudflare AI","متصل بـ Gemini + الوكيل الحي":"Connected: Gemini + Live Agent","الوضع الذكي المحلي (فوري)":"Local Smart Mode (Instant)","جاري فحص الوكيل...":"Checking AI agent...","جاري الاتصال بالوكيل...":"Connecting to agent...","📊 تقرير الأسبوع الذكي":"Weekly AI Report","⚠️ صوت المتصفح المؤقت — أضف مفتاح Gemini للصوت الواقعي":"Browser voice active — add Gemini key for studio voice","صدر + كتف + ترايسبس":"Chest + Shoulders + Triceps","ظهر + بايسبس":"Back + Biceps","أرجل + بطن":"Legs + Abs","استشفاء / راحة":"Recovery / Rest","صدر + ظهر":"Chest + Back","راحة تامة":"Full Rest","مشي خفيف 30 دقيقة، إطالات، وترطيب ممتاز لتسريع الاستشفاء.":"30-min light walk, stretching & hydration for fast recovery.","يوم راحة واستشفاء عضلي كامل — اهتم بالنوم الجيد والوجبات النظيفة.":"Full muscle recovery day — prioritize sleep & clean meals.","يوم راحة واستشفاء عضلي":"Rest & Recovery Day","استمتع براحتك وجهّز لتمرين الغد.":"Enjoy your rest & prep for tomorrow's session.","Plank: 3 جولات":"Plank: 3 rounds","خطة التنشيف الذكية":"Smart Cut Plan","تنشيف عالي البروتين":"High-Protein Cut","بروتين مرتفع للحفاظ على العضل مع سعرات مضبوطة وشبع عالٍ طوال اليوم.":"High protein to keep muscle with controlled calories & full satiety.","خطة اللياقة والثبات":"Balanced Fitness Plan","ثبات ولياقة متوازنة":"Balanced Maintenance","تشكيلة عربية وعالمية متوازنة تناسب أيام الدوام والتمرين المعتدل.":"Balanced Arab & global mix ideal for workdays & moderate training.","خطة التضخيم النظيف":"Clean Bulk Plan","تضخيم نظيف وبناء عضل":"Clean Muscle Gain","كارب معقد وبروتين وفير لدعم البناء العضلي وأداء قوي داخل النادي.":"Complex carbs & high protein to fuel strength & lean muscle gain.","خطة اليوم السريع":"Express Day Plan","عملي وسريع التحضير":"Quick & Practical","لأيامك المزدحمة: وجبات مشبعة، سريعة التحضير وبأقل جهد.":"For busy days: filling, fast-prep meals with minimal effort.","خطة بطابع سعودي صحي":"Healthy Saudi Plan","نكهة محلية محسوبة":"Tracked Local Flavors","فول وتميس بر، مندي دجاج صحي، شوربة شوفان، وتمر مع قهوة عربية وترمس.":"Foul & wheat tamees, healthy mandi, oat soup, dates, coffee & termes.","خطة نباتية متوازنة":"Balanced Vegan Plan","نباتية وغنية بالألياف":"Plant-Based & Fiber-Rich","تشكيلة نباتية مشبعة وغنية بالبروتين النباتي ومضادات الأكسدة طوال اليوم.":"Satisfying plant-based meals rich in protein & antioxidants.","كبسة لحم (بالملعقة)":"Beef Kabsa (by spoon)","كبسة دجاج (بالملعقة)":"Chicken Kabsa (by spoon)","مندي دجاج (بالملعقة)":"Chicken Mandi (by spoon)","رز بخاري (بالملعقة)":"Bukhari Rice (by spoon)","جريش (بالملعقة)":"Jareesh (by spoon)","قرصان بالخضار":"Vegetable Qursan","هريس باللحم":"Beef Harees","سمبوسة مقلية":"Fried Samosa","سمبوسة بالقلاية الهوائية":"Air-Fried Samosa","لقيمات بالدبس":"Luqaimat with Syrup","تمر مع قهوة سعودية":"Dates with Saudi Coffee","كنافة بالقشطة":"Cream Kunafa","البيك":"Al Baik","شاورمر":"Shawarmer","هرفي":"Herfy","ماك":"McDonald's","صب واي":"Subway","كنتاكي":"KFC","كودو":"Kudu","ستاربكس":"Starbucks","بارنز":"Barn's","جان برجر":"Jan Burger","شاورما عربي دبل بالمايونيز":"Double Arabic Shawarma w/ Mayo","بروستد 4 قطع مع بطاطس وثوم":"4-pc Broasted Chicken w/ Fries","برجر دبل بالجبن والصوص":"Double Cheeseburger w/ Sauce","باستا ألفريدو بالكريمة":"Creamy Fettuccine Alfredo","آيس كراميل لاتيه كبير":"Large Iced Caramel Latte","قطعة كيك شوكولاتة أو دونات":"Chocolate Cake Slice or Donut","كبسة رز كبير جداً مع جلد الدجاج":"Jumbo Kabsa Rice w/ Chicken Skin","3 شرائح بيتزا بيبروني":"3 Pepperoni Pizza Slices","فطور كلاسيكي مشبع يجمع بين البروتين الكامل والدهون الصحية لبداية ثابتة.":"Classic filling breakfast pairing complete protein with healthy fats.","وقود ممتاز قبل التمرين بطاقة تدريجية وطعم كريمي مشبع.":"Great pre-workout fuel with steady energy and a creamy texture.","نكهة الفطور الشرقي الأصيلة بتوزيع ممتاز للبروتين والألياف.":"Authentic Middle Eastern breakfast balanced in protein & fiber.","خيار حلو ونظيف بدون سكر مضاف يعطيك نشاطاً بدون خمول.":"Sweet, clean, no-added-sugar option for steady energy.","غني بالألياف والبروتين النباتي ويبقيك شبعاناً لساعات طويلة.":"High in fiber & plant protein to keep you full for hours.","فطور خفيف جداً بالسعرات وضخم بالبروتين، مثالي لفترات التنشيف.":"Ultra-light in calories and packed with protein — ideal for cutting.","وجبة باردة تحضّرها من الليل وتكون جاهزة فوراً صباحاً.":"Prep at night for a chilled grab-and-go morning meal.","فطور متوسطي خفيف ومنعش جاهز في أقل من 5 دقائق.":"Light Mediterranean breakfast ready in under 5 minutes.","تشبه البيتزا الصحية بطعم مالح شهي ومغذٍ للغاية.":"Savory, nutritious, pizza-inspired breakfast frittata.","فطور بارد ومليء بمضادات الأكسدة مع قرمشة الجرانولا الخفيفة.":"Antioxidant-rich chilled bowl topped with crisp granola.","بديل خليجي شهي ومرتب للبيض المقلي التقليدي بدهون محسوبة.":"Flavorful Gulf-style scrambled eggs with controlled fats.","طعم مقاهي فخم بتكلفة سعرات مضبوطة وغني بالكالسيوم والبروتين.":"Café-style flavor with smart calories, calcium & protein.","دافئة ومريحة للمعدة وتمنحك طاقة نظيفة قبل يوم عمل طويل.":"Warm, gentle & clean-energy start for a long workday.","راب عملي تقدر تاخذه معك للشغل أو الجامعة بدون فوضى.":"Portable wrap built for work or campus with zero mess.","الوجبة الذهبية للرياضيين: بروتين صافي وكارب نظيف لبناء العضل.":"The athlete's gold standard: lean protein & clean carbs.","وجبة فاخرة غنية بأوميغا 3 لصحة القلب والمفاصل والاستشفاء.":"Rich in Omega-3s to support heart, joints & muscle recovery.","غني بالحديد والكرياتين الطبيعي والزن لاستشفاء عضلي مثالي.":"Loaded with iron, natural creatine & zinc for recovery.","طعم الكبسة الأصيل بالبهارات الصحيحة لكن بدون زيت زائد أو جلد.":"Authentic Kabsa spices without excess oil or skin.","وجبة عملية وسريعة جداً وغنية بالكارب المعقد والبروتين.":"Fast, practical meal packed with complex carbs & protein.","نكهة الشاورما المحبوبة مع صوص ثوم بالزبادي اليوناني الخفيف.":"Classic shawarma flavor with light Greek-yogurt garlic sauce.","غداء خفيف الهضم ومنخفض الدهون وممتاز في أيام التنشيف.":"Light, easy-to-digest, low-fat lunch perfect for cutting.","باذنجان مشوي بالفرن بدل القلي لتستمتع بالمقلوبة بسعرات أقل بكثير.":"Oven-roasted eggplant instead of fried for lighter Maqluba.","صحن ملوّن مليء بالألياف والبروتين والطعم المكسيكي الجريء.":"Colorful bowl packed with fiber, protein & bold Mexican spice.","تتبيلة الزبادي تجعل الدجاج طرياً جداً مع كارب خفيف من البرغل.":"Yogurt marinade keeps chicken tender beside light bulgur.","صحن مشويات لبناني راقٍ ومشبع بدون زيوت ثقيلة.":"Refined Lebanese grill plate, filling without heavy oils.","سريع الاستواء وخفيف جداً وغني بالبروتين واليود.":"Quick-cooking, light & rich in lean protein and iodine.","غداء بيتي أصيل غني بالفيتامينات وخفيف على المعدة.":"Homestyle classic rich in vitamins and gentle on digestion.","نكهة آسيوية فاخرة بصوص خفيف منزلي بدون سكريات المطاعم العالية.":"Homemade light teriyaki glaze without restaurant sugar.","استبدلنا المايونيز بصوص زبادي يوناني كريمي يخفض السعرات للنصف.":"Greek yogurt Caesar dressing cuts calories in half.","وجبة بيتية مريحة وغنية بالألياف والبروتين، ممتازة لتحضير الوجبات (Meal Prep).":"Comforting high-protein tray — ideal for weekly meal prep.","عشاء خفيف جداً وسريع الهضم وممتاز لإنهاء اليوم ببروتين عالٍ.":"Ultra-light, fast-digesting, high-protein way to end the day.","مريح جداً للمعدة قبل النوم ويزوّد الجسم ببروتين هادئ.":"Light before bed while delivering gentle overnight protein.","بروتين الكازين بطيء الامتصاص يحافظ على عضلاتك أثناء النوم.":"Slow-digesting casein protein protects muscle while you sleep.","يشبع رغبتك بالبرجر بمكونات نظيفة وبأقل من نصف سعرات المطاعم.":"Clean burger craving fix with under half the restaurant calories.","وجبة دافئة مشبعة ومريحة للمعدة ليلاً وغنية بالبروتين والألياف.":"Warm, soothing night meal loaded with protein & fiber.","خيار مسائي سريع جداً وعملي بدون أي طبخ.":"No-cook, ultra-fast evening protein option.","قرمشة لذيذة بملعقة شوفان مطحون وبدون زيت عميق.":"Crispy oat-crust crunch without deep frying.","عشاء منخفض الكارب غني بالبروتين وخفيف تماماً قبل النوم.":"Low-carb, high-protein dinner that feels light at bedtime.","سلطة فاخرة منعشة بألوان زاهية ونكهة الليمون والنعناع.":"Fresh, vibrant salad with bright lemon & mint notes.","طبق مطاعم راقٍ وسهل التحضير يدعم الاستشفاء الليلي.":"Restaurant-level easy dish supporting overnight recovery.","بديل عصري ولذيذ للمايونيز باستخدام الأفوكادو المهروس.":"Fresh avocado mash swaps out mayo with healthy fats.","مشبعة ومهدئة للمعدة وتناسب ليالي الشتاء أو بعد التمارين المسائية.":"Cozy & filling — great on cool nights or post-workout.","صحن مشبّع يقدم الدجاج المشوي الدافئ فوق حمص كريمي خفيف.":"Warm grilled chicken served over light, creamy hummus.","نكهة الفتوش المنعشة بالسماق ودبس الرمان الخفيف مع بروتين مشبع.":"Zesty sumac & pomegranate fattoush boosted with protein.","يكسر الجوع بين الوجبات بثبات ممتاز لمستوى السكر في الدم.":"Curbs cravings while keeping blood sugar steady.","أفضل خيار عملي قبل أو بعد التمرين مباشرة بامتصاص سريع.":"Fast-absorbing fuel ideal right before or after training.","حجم كبير يشعرك بالتسلية والشبع بأقل سعرات ممكنة.":"High-volume crunchy snack for minimal calories.","طاقة سريعة بطابع سعودي أصيل وممتازة قبل التمرين بـ 30 دقيقة.":"Authentic Saudi energy boost — ideal 30 min pre-workout.","بديل فاخر للحلويات يكبح الرغبة في السكر تماماً.":"Dessert-like treat that crushes sugar cravings cleanly.","سناك مقرمش ومنعش للعمل أو السهرة بدون تأنيب ضمير.":"Crisp, guilt-free snack for desk hours or evenings.","قرمشة خفيفة مع دهون صحية سريعة التجهيز.":"Light crunch with healthy fats ready in seconds.","غني بفيتامين C والماغنيسيوم والدهون الصحية للدماغ والعضلات.":"Packed with Vitamin C, magnesium & brain-healthy fats.","حبة أو حبتين تكفيان لطاقة ممتازة قبل التمرين مع القهوة.":"1–2 bites deliver quick pre-workout energy with coffee.","مشروب ترطيب ومنشّط طبيعي غني بالمعادن ومضادات الأكسدة.":"Hydrating natural refresher full of minerals & antioxidants.","أقوى سناك نباتي بالبروتين الكامل والألياف.":"Powerhouse vegan snack with complete protein & fiber.","متعة فاخرة للمساء بمضادات أكسدة عالية وسكر منخفض جداً.":"Antioxidant-rich evening treat very low in sugar.","لمسة حجازية صحية بمقلاة غير لاصقة بدل الزيت الغزير وغني بالخضار والبروتين.":"Hejaz-inspired healthy pan mutabbaq packed with veggies & protein.","طعم العريكة الجنوبية الفاخرة بقيم غذائية ممتازة لطاقة عالية قبل التمرين.":"Southern Areeka flavor upgraded for clean pre-workout energy.","فطور بارد يُحضّر خلال دقائق في المساء ليمنحك بداية سريعة بلا مجهود.":"Prepped in minutes at night for an effortless morning.","فطور فنادق فاخر بصوص زبادي يوناني بالليمون والخردل بدل الصوص الثقيل.":"Hotel-style brunch using light lemon-mustard yogurt sauce.","فطور عربي بسيط وملوّن غني بمضادات الأكسدة والدهون المفيدة.":"Colorful Arabic breakfast rich in antioxidants & good fats.","مذاق فطور الويكند الفاخر بمكونات صحية وبروتين مرتفع.":"Weekend brunch indulgence packed with clean protein.","طبق شامي محبوب وخفيف يمنحك نكهة طبيعية طازجة بسعرات مدروسة.":"Beloved Levantine skillet with fresh herbs & smart calories.","بديل خفيف وسريع للمناقيش التقليدية بنصف السعرات وألياف أعلى.":"Light, quick manakeesh swap with half the calories & more fiber.","وجبة عربية دافئة غنية بالكارب النظيف لطاقة مستمرة قبل التمرين.":"Warm Arabic comfort dish fueling steady pre-workout energy.","مالح ومقرمش ومليء بالبروتين الصافي لفطور عمل متوازن.":"Savory, crisp & protein-packed for busy work mornings.","فطور متوسطي مشبع يجمع بين الألياف والدهون الصحية والبروتين الكامل.":"Filling Mediterranean plate combining fiber, fats & protein.","نكهة المندي المدخّن الأصيل باستخدام صدور دجاج بدون جلد وطهي بالفرن.":"Smoky mandi flavor with oven-baked skinless chicken breast.","استمتع بالكبسة السعودية بلحم هبرة خالٍ من الشحم ومقدار أرز محسوب.":"Classic Saudi kabsa with lean beef & measured rice.","صيادية بحرية فاخرة بالسمك المشوي بدل المقلي مع بصل محمّر خفيف.":"Grilled coastal sayadiah with lightly caramelized onion rice.","طبق هندي غني بالبهارات العطرية مع تتبيلة زبادي خفيفة وبدون سمن زائد.":"Aromatic Indian spices with light yogurt marinade, no heavy ghee.","نكهة المسخن بالسماق والبصل المكرمل داخل خبز بر محمّص بالفرن.":"Sumac & caramelized-onion musakhan baked in wheat saj.","وجبة تراثية دافئة غنية بالألياف والبروتين وخفيفة على المعدة.":"Warm heritage dish rich in fiber & protein, easy on digestion.","نسخة متوازنة من القرصان النجدي غنية بالخضار والألياف والبروتين.":"Balanced Najdi qursan loaded with veggies, fiber & protein.","غداء ملوّن ومليء بالحيوية بنكهات مكسيكية خفيفة وجاهز بسرعة.":"Vibrant, quick lunch bursting with light Mexican spices.","بشاميل كريمي منزلي بحليب خالي الدسم ودقيق شوفان يرضي شهيتك بدون ثقل.":"Light homemade skim-milk & oat béchamel without the heaviness.","غداء نباتي مشبّع وغني جداً بالحديد والألياف والنكهات الهندية الدافئة.":"Hearty vegan curry packed with iron, fiber & warm spices.","بروتين بحري فاخر ونقي جداً مع كارب مريح للاستشفاء.":"Pure seafood protein paired with easy-recovery carbs.","الفريك من أفضل مصادر الكارب الغني بالألياف والمؤشر الجلايسيمي المنخفض.":"Low-GI, fiber-rich freekeh paired with tender grilled skewers.","عشاء ممتع بمذاق البيتزا المقرمشة بأقل من ثلث سعرات التوصيل.":"Crispy pizza satisfaction under a third of delivery calories.","عشاء خفيف ومنعش بلمسة ساحلية ومذاق لايم رائع.":"Fresh coastal fish tacos brightened with lime yogurt.","عشاء مشبع جداً بدون طبخ وغني بالألياف والبروتين الصافي.":"Zero-cook filling dinner rich in fiber & lean protein.","طرية ومليئة بالبروتين ومنخفضة الكارب، مثالية بعد تمرين مسائي.":"Juicy, high-protein, low-carb — perfect post-workout.","وجبة عشاء أنيقة وخفيفة الكارب ومليئة بالخضار والبروتين.":"Elegant low-carb dinner packed with veggies & lean beef.","متعة الفلافل المقرمشة بدون زيت القلي الثقيل وبسعرات معقولة.":"Crispy baked falafel crunch without heavy frying oil.","عشاء فاخر بأقل من 250 سعرة ومشبع جداً بفضل حجمه الكبير.":"Under 250 kcal gourmet dinner that feels huge & filling.","مزيج صيفي فاخر بين ملوحة الحلوم المشوي وانتعاش الفاكهة والجرجير.":"Summer contrast of salty halloumi, sweet fruit & peppery arugula.","بديل صحي للتبولة بالبرغل يرفع محتوى البروتين والألياف.":"Protein-packed quinoa upgrade to classic tabbouleh.","شوربة مخملية دافئة ومريحة جداً مع بروتين عالٍ من الجبنة القريش.":"Velvety roasted tomato soup boosted with cottage cheese.","بروتين صافٍ بنكهة هندية رائعة يغنيك عن الأكل الجاهز في وقت متأخر.":"Clean spiced chicken plate that beats late-night takeout.","حلى فاخر بدون سكر مضاف يعالج شغف الشوكولاتة بجرعة بروتين عالية.":"No-sugar chocolate dessert hit packed with protein.","أرخص وأقوى سناك عربي بالبروتين النباتي والألياف المشبعة.":"Classic high-protein, high-fiber Arab savory snack.","أبسط سناك مشبّع يمنع الجوع المفاجئ لساعات.":"Simple, ultra-filling protein snack that stops sudden hunger.","انتعاش استوائي غني بفيتامين A والبروتين قبل أو بعد التمرين.":"Tropical Vitamin-A & protein boost before or after training.","قرمشة التفاح مع كريمة الفول السوداني تمنحك طاقة لذيذة ومتوازنة.":"Crisp apple & creamy peanut butter for balanced energy.","بديل فاخر لقهوة المقاهي المحلاة بـ 24 جم بروتين وسكر قريب من الصفر.":"24g protein café latte swap with near-zero sugar.","بديل رائع للشيبس والتسالي بقرمشة قوية وألياف عالية.":"Crunchy, high-fiber savory swap for potato chips.","بديل نظيف لبارات الطاقة التجارية بدون مواد حافظة أو زيوت مهدرجة.":"Clean homemade energy bar free of preservatives or seed oils.","سناك مالح مقرمش يرفع البروتين اليومي بسهولة بدون سعرات تذكر.":"Crunchy savory cups that boost protein for minimal calories.","تناغم رائع بين حلاوة الرمان وطراوة الجبن القريش الغني بالبروتين.":"Sweet pomegranate paired with creamy high-protein cottage cheese."};
+    Object.assign(AR_EN_EXACT, V15_EXACT, V15_MEAL_NAMES);
+    Object.assign(V14_PLACEHOLDERS, {"اكتب اسمك هنا":"Enter your name","6 أحرف فأكثر":"6+ characters","ابحث باسم الوجبة أو مكوّن (مثل: دجاج، شوفان، سلمون)...":"Search meal or ingredient (e.g. chicken, oats, salmon)...","أضف عادة جديدة (مثل: كرياتين 5 جم)...":"Add a new habit (e.g. 5g creatine)...","وزن اليوم (كجم)":"Today's weight (kg)","اسأل مدربك أو قل له: شربت كوبين ماء / أكلت شاورما...":"Ask your coach or say: drank 2 cups / ate shawarma...","مثال: سندويتش تونة بالجبنة اللايت":"e.g. Tuna & light cheese sandwich","ملاحظة قصيرة أو المكونات...":"Short note or ingredients...","مثال: قهوة لاتيه + كرواسون":"e.g. Café latte + croissant","الوزن (كجم)":"Weight (kg)","ملاحظة أو عدّات (مثال: 10×40 كجم)":"Notes / reps (e.g. 40kg × 10)","مثال: Dumbbell Curl: 3 × 12":"e.g. Dumbbell Curl: 3 × 12","مثال: بدون مايونيز، أو أرز بسمتي قليل الزيت...":"e.g. no mayo, or light-oil basmati rice...","مثال: بيض، دجاج، بطاطس، طماطم، زبادي، شوفان...":"e.g. eggs, chicken, potato, tomato, yogurt, oats...","AIza... (اختياري إذا كان المفتاح مضافاً على Cloudflare)":"AIza... (optional if set on Cloudflare)","ابحث عن مطعم أو طلب...":"Search restaurants or items...","مثال: 6281007042214 أو 3017620422003":"e.g. 6281007042214 or 3017620422003","ملاحظة اختيارية (مثال: عميل انستقرام)":"Optional note (e.g. Instagram client)","مثال: 🔥 تحديث جديد! احصل على كود Pro بسعر رمزي":"e.g. New update! Unlock Pro for a small fee","رابط اختياري (https://...)":"Optional link (https://...)","رسالة الصيانة للزوار...":"Maintenance message for visitors...","إيميل حسابك في لياقتي":"Your Liqaty email","اسم المحوّل (اختياري)":"Sender name (optional)","رقم العملية / المرجع أو إيميل PayPal المحوّل منه":"Transfer ref or sender PayPal email","رابط PayPal.me (مثال: https://paypal.me/اسمك)":"PayPal.me link (e.g. https://paypal.me/name)","اسم المستفيد (مصرف الراجحي)":"Beneficiary name (Al Rajhi)","رقم الآيبان (SA...)":"IBAN (SA...)","اسمك":"Your name","بريدك الإلكتروني":"Your email","اشرح المشكلة أو سؤالك بوضوح...":"Describe your issue or question clearly...","اكتب ردك للعميل...":"Write your reply to the customer...","رقم التذكرة (مثال: SUP-XXXXX-XXX)":"Ticket ID (e.g. SUP-XXXXX-XXX)","إيميل التذكرة":"Ticket email","اسم التنبيه (مثال: أخذ الكرياتين)":"Alarm name (e.g. Take creatine)","ابحث عن أي أداة أو وجبة أو ميزة... (مثال: رمضان، نوم، الراجحي)":"Search any tool, meal or feature... (e.g. ramadan, sleep, pay)"});
+    Object.assign(AR_EN_EXACT, {"Puck — حماسي وودود (مقترح)":"Puck — Energetic & Friendly (Recommended)","Charon — عميق وفخم":"Charon — Deep & Premium","Fenrir — قوي ونشيط":"Fenrir — Bold & Dynamic","Kore — هادئة وواضحة":"Kore — Calm & Clear","Aoede — دافئة وطبيعية":"Aoede — Warm & Natural","هادئ (0.9×)":"Slow (0.9×)","طبيعي (1.0×)":"Normal (1.0×)","سريع (1.15×)":"Fast (1.15×)","أسرع (1.25×)":"Faster (1.25×)","إيقاف التذكير":"Off","كل ساعة":"Every 1 hour","كل ساعتين":"Every 2 hours","كل 3 ساعات":"Every 3 hours","مشي سريع (خفيف)":"Brisk Walk (Light)","مشي مائل / Incline":"Incline Walk","جري متوسط":"Moderate Jog","دراجة ثابتة":"Stationary Bike","نط حبل / HIIT":"Jump Rope / HIIT","أخضر":"Emerald","ذهبي":"Gold","أزرق":"Sky Blue","شهري (30 يوم)":"Monthly (30 days)","سنوي (365 يوم)":"Yearly (365 days)","شهر (30 يوم)":"1 Month (30 days)","شهرين (60 يوم)":"2 Months (60 days)","3 شهور (90 يوم)":"3 Months (90 days)","سنة (365 يوم)":"1 Year (365 days)","حفظ في المفضلة":"Save to Favorites","حذف التمرين":"Delete Exercise","إتمام التمرين":"Complete Exercise","اضغط للتحدث بالصوت":"Tap to speak","إعدادات الوكيل ومفتاح Gemini":"AI Agent & Gemini Settings"});
+
+    function v15LatinDigits(s) {
+      return String(s).replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\u060C/g, ",");
+    }
+
+    function v15TranslateStr(raw) {
+      if (!raw) return raw;
+      const t = raw.trim();
+      if (!t) return raw;
+      if (AR_EN_EXACT[t]) return raw.replace(t, AR_EN_EXACT[t]);
+
+      let m;
+      // Templated 200 meal descriptions (b26..b50, l29..l55, d26..d50, s23..s45)
+      if ((m = t.match(/^(فطور|غداء|عشاء|سناك) صحي متوازن \((\d+) سعرة،\s*(\d+) جم بروتين\) مختار بعناية ليدعم هدفك بدون حرمان\.?$/))) {
+        const typeEn = { "فطور": "breakfast", "غداء": "lunch", "عشاء": "dinner", "سناك": "snack" }[m[1]] || "meal";
+        return `Balanced healthy ${typeEn} (${m[2]} kcal, ${m[3]}g protein), crafted to support your goal.`;
+      }
+      // Smart pick / dynamic meal desc
+      if ((m = t.match(/^(فطور|غداء|عشاء|سناك) صحي متوازن \((\d+) سعرة،\s*(\d+) جم بروتين\)/))) {
+        const typeEn = { "فطور": "breakfast", "غداء": "lunch", "عشاء": "dinner", "سناك": "snack" }[m[1]] || "meal";
+        return `Balanced healthy ${typeEn} (${m[2]} kcal, ${m[3]}g protein).`;
+      }
+      // Chart goal line & tooltips
+      if ((m = t.match(/^الهدف\s+([\d,]+)$/))) return `Goal ${m[1]}`;
+      if ((m = t.match(/^([\d,]+)\s+سعرة$/))) return `${m[1]} kcal`;
+      if ((m = t.match(/^([\d.]+)\s*\(وزن مثالي\)$/))) return `${m[1]} (Healthy)`;
+      if ((m = t.match(/^([\d.]+)\s*\(زيادة وزن\)$/))) return `${m[1]} (Overweight)`;
+      if ((m = t.match(/^([\d.]+)\s*\(نحافة\)$/))) return `${m[1]} (Underweight)`;
+      if ((m = t.match(/^([\d.]+)\s*\(سمنة\)$/))) return `${m[1]} (Obese)`;
+      if ((m = t.match(/^(\d+)\s+تمرين مكتمل هذا الأسبوع$/))) return `${m[1]} workouts completed`;
+      if ((m = t.match(/^تمرين مكتمل هذا الأسبوع\s+(\d+)$/))) return `${m[1]} workouts completed`;
+      if ((m = t.match(/^(\d+)\s+تمرين هذا الأسبوع$/))) return `${m[1]} workouts this week`;
+      if ((m = t.match(/^أنجزت\s+(\d+)\s+من\s+(\d+)\s+تمارين\s+\((\d+)%\)$/))) return `${m[1]} of ${m[2]} exercises done (${m[3]}%)`;
+      if ((m = t.match(/^أنجزت\s+(\d+)\/(\d+)$/))) return `Done ${m[1]}/${m[2]}`;
+      if ((m = t.match(/^(\d+)\s+من\s+(\d+)$/))) return `${m[1]} of ${m[2]}`;
+      if ((m = t.match(/^(\d+)\s+من\s+(\d+)\s+جم$/))) return `${m[1]} / ${m[2]} g`;
+      if ((m = t.match(/^من\s+([\d,]+)\s+جم$/))) return `/ ${m[1]} g`;
+      if ((m = t.match(/^من\s+([\d,]+)\s+سعرة$/))) return `of ${m[1]} kcal`;
+      if ((m = t.match(/^([\d.]+)\s+من\s+([\d.]+)\s+لتر$/))) return `${m[1]} / ${m[2]} L`;
+      if ((m = t.match(/^(\d+(?:\.\d+)?)\s+كجم$/))) return `${m[1]} kg`;
+      if ((m = t.match(/^التغير عن البداية:\s*([+-]?[\d.]+)\s+كجم$/))) return `Change from start: ${m[1]} kg`;
+      if ((m = t.match(/^(\d+)\s+د$/))) return `${m[1]} min`;
+      if ((m = t.match(/^(\d+)\s+دقائق تحضير$/))) return `${m[1]} min prep`;
+      if ((m = t.match(/^(\d+)\s+أكواب\s*\(([\d.]+)\s*لتر\)$/))) return `${m[1]} cups (${m[2]} L)`;
+      if ((m = t.match(/^(\d+)\s+أكواب$/))) return `${m[1]} cups`;
+      if ((m = t.match(/^(\d+)\s+وجبة مجانية \(بيتا\)$/))) return `${m[1]} free meals (Beta)`;
+      if ((m = t.match(/^(\d+)\s+وجبة حصرية في Pro$/))) return `${m[1]} exclusive Pro meals`;
+      if ((m = t.match(/^(\d+)\s+وجبة حصرية في$/))) return `${m[1]} exclusive meals in`;
+      if ((m = t.match(/^(\d+)\s+وجبة صحية متوازنة\s*\((.*)\)\.?$/))) {
+        return `${m[1]} balanced healthy meals (with ingredients, recipes & full-day plans).`;
+      }
+      if ((m = t.match(/^أضف لسجل اليوم\s*\((\d+)\s+سعرة\)$/))) return `Add to Today (${m[1]} kcal)`;
+      if ((m = t.match(/^(\d+)\s+سعرة\s*•\s*بروتين\s+(\d+)g\s*•\s*كارب\s+(\d+)g\s*•\s*دهون\s+(\d+)g$/))) {
+        return `${m[1]} kcal • Protein ${m[2]}g • Carbs ${m[3]}g • Fat ${m[4]}g`;
+      }
+      if ((m = t.match(/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة):\s*(.+)$/))) {
+        const dEn = AR_EN_EXACT[m[1]] || m[1];
+        const tEn = AR_EN_EXACT[m[2].trim()] || m[2].trim();
+        return `${dEn}: ${tEn}`;
+      }
+      if ((m = t.match(/^🔒 افتح (.+) مع Pro$/))) {
+        const pEn = AR_EN_EXACT[m[1].trim()] || m[1].trim();
+        return `🔒 Unlock ${pEn} with Pro`;
+      }
+      if ((m = t.match(/^([\u0600-\u06FF\s]+?)\s*\((\d+)\)$/))) {
+        const k = m[1].trim();
+        if (AR_EN_EXACT[k]) return `${AR_EN_EXACT[k]} (${m[2]})`;
+      }
+      if ((m = t.match(/^سلسلة الالتزام:\s*(\d+)\s*أيام?$/))) return `Streak: ${m[1]} days`;
+      if ((m = t.match(/^المنبّه:\s*(\d+)\s*نشط$/))) return `Alarms: ${m[1]} active`;
+      if ((m = t.match(/^متبقي\s+(\d+)\s+يوم تقريباً.*$/))) return `~${m[1]} days left (Mon, Feb 8, 2027 — Umm al-Qura calendar)`;
+      if ((m = t.match(/^رمضان مبارك — اليوم\s*(\d+)\s*من رمضان 1448 هـ$/))) return `Ramadan Mubarak — Day ${m[1]}`;
+      if ((m = t.match(/^وضع الصيام نشط:\s*مضى\s*(\d+)س\s*(\d+)د\s*•\s*متبقي لهدف 16 ساعة:\s*(\d+)س\s*(\d+)د$/))) {
+        return `Fasting: ${m[1]}h ${m[2]}m elapsed • ${m[3]}h ${m[4]}m left (16h)`;
+      }
+      if ((m = t.match(/^([\d.]+)k\s*خطوة$/))) return `${m[1]}k steps`;
+      if (t.includes("افتح كامل مكتبة الـ 200 وجبة")) return "Unlock all 200 meals + AI photo scanner + voice coach via Al Rajhi, PayPal or activation code.";
+      if (t.includes("العدّ التنازلي لرمضان 1448")) return "Ramadan 1448 AH Countdown";
+      if (t.includes("كل المطاعم ظاهرة بالكامل")) return t.replace(/كل المطاعم ظاهرة بالكامل \((\d+) مطعم\) — اختر مطعمك أو فلتر حسب سعراتك المتبقية\./, "All $1 restaurants visible — filter by brand or remaining kcal.");
+      if (t.includes("تم الدخول كضيف")) return "Signed in as Guest — create an account anytime";
+      if (t.startsWith("مرحباً ")) return t.replace("مرحباً ", "Welcome ");
+      if (t === "مرحباً بك") return "Welcome";
+
+      // Convert any leftover Eastern Arabic numerals in English mode
+      const out = v15LatinDigits(v14TranslateStr(raw));
+      return out;
+    }
+
+    function translateScope(root, lang) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          if (p.id === "app-lang-btn" || p.id === "land-lang-btn") return NodeFilter.FILTER_REJECT;
+          const tag = p.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "TEXTAREA") return NodeFilter.FILTER_REJECT;
+          return (node.nodeValue && node.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        if (lang === "en") {
+          const cur = n.nodeValue;
+          if (!_arTextMemory.has(n) && /[\u0600-\u06FF\u0660-\u0669]/.test(cur)) {
+            _arTextMemory.set(n, cur);
+          }
+          const src = _arTextMemory.get(n);
+          if (src) {
+            const tr = v15TranslateStr(src);
+            if (tr !== cur) n.nodeValue = tr;
+          } else if (/[\u0660-\u0669]/.test(cur)) {
+            n.nodeValue = v15LatinDigits(cur);
+          }
+        } else if (_arTextMemory.has(n)) {
+          const orig = _arTextMemory.get(n);
+          if (n.nodeValue !== orig) n.nodeValue = orig;
+        }
+      }
+
+      if (root.querySelectorAll) {
+        root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+          if (!_origPhMem.has(el)) _origPhMem.set(el, el.getAttribute("placeholder") || "");
+          const orig = _origPhMem.get(el);
+          el.setAttribute("placeholder", lang === "en" ? (V14_PLACEHOLDERS[orig] || AR_EN_EXACT[orig] || orig) : orig);
+        });
+        root.querySelectorAll("[title]").forEach(el => {
+          if (!_origTitleMem.has(el)) _origTitleMem.set(el, el.getAttribute("title") || "");
+          const orig = _origTitleMem.get(el);
+          if (lang === "en" && AR_EN_EXACT[orig]) el.setAttribute("title", AR_EN_EXACT[orig]);
+          else if (lang === "en") el.setAttribute("title", v15TranslateStr(orig));
+          else el.setAttribute("title", orig);
+        });
+      }
+    }
+
+    function translateChromeAndActive(lang) {
+      if (_isApplyingI18n) return;
+      _isApplyingI18n = true;
+      try {
+        // Translate lightweight chrome
+        for (const sel of ["header", ".topbar", ".app-header", ".land-nav", "footer", ".land-footer", ".app-footer", "#support-fab", "#cmdk-backdrop", ".mob-nav"]) {
+          document.querySelectorAll(sel).forEach(el => translateScope(el, lang));
+        }
+        // Translate ONLY the active visible top-level view / section (fast!)
+        const land = document.getElementById("landing-view");
+        const auth = document.getElementById("auth-view");
+        const app = document.getElementById("app-shell");
+        if (land && getComputedStyle(land).display !== "none") {
+          translateScope(land, lang);
+        } else if (auth && getComputedStyle(auth).display !== "none") {
+          translateScope(auth, lang);
+        } else if (app) {
+          const sec = document.querySelector(".section.active");
+          if (sec) translateScope(sec, lang);
+          // Also translate header/footer inside app-shell
+          const hdr = app.querySelector("header");
+          if (hdr) translateScope(hdr, lang);
+        } else {
+          translateScope(document.body, lang);
+        }
+        const dateEl = document.getElementById("header-date");
+        if (dateEl) {
+          dateEl.textContent = lang === "en"
+            ? new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
+            : formatArabicDate();
+        }
+        const av = document.getElementById("header-avatar");
+        if (av && lang === "en" && av.textContent.trim() === "ض") av.textContent = "G";
+        // Ensure any visible modal is translated too
+        const mb = document.getElementById("modal-backdrop");
+        if (mb && mb.classList.contains("open")) {
+          const mc = document.getElementById("modal-content");
+          if (mc) translateScope(mc, lang);
+        }
+      } finally {
+        _isApplyingI18n = false;
+      }
+    }
+
+    // Override core v13/v14 hooks to eliminate ALL continuous full-DOM scans
+    runV14DomTranslate = translateChromeAndActive;
+    applyFullBilingualDOM = translateChromeAndActive;
+
+    // Direct language-aware date & greeting
+    const _rawFmtArDateV15 = formatArabicDate;
+    formatArabicDate = function() {
+      if (currentSiteLang === "en") {
+        try { return new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+        catch (_) { return getLocalDateKey(); }
+      }
+      return _rawFmtArDateV15();
+    };
+    const _rawGreetingV15 = getGreeting;
+    getGreeting = function() {
+      const ar = _rawGreetingV15();
+      return currentSiteLang === "en" ? (AR_EN_EXACT[ar] || ar) : ar;
+    };
+
+    // Direct language-aware Ramadan 1s tick (zero DOM walking!)
+    const _rawTickRamV15 = tickRamadanCountdown;
+    tickRamadanCountdown = function() {
+      _rawTickRamV15();
+      if (currentSiteLang === "en") {
+        const titleEl = document.getElementById("ram-banner-title");
+        if (titleEl) {
+          const txt = titleEl.textContent || "";
+          if (txt.includes("العدّ التنازلي")) titleEl.textContent = "Ramadan 1448 AH Countdown";
+          else if (txt.includes("رمضان مبارك")) titleEl.textContent = v15TranslateStr(txt);
+          else if (txt.includes("تقبّل الله")) titleEl.textContent = "May Allah accept your fasting — Post-Ramadan Plan";
+        }
+        const boxes = document.getElementById("ram-countdown-boxes");
+        if (boxes) {
+          boxes.querySelectorAll(".ram-unit span").forEach(sp => {
+            const k = sp.textContent.trim();
+            if (k === "يوم") sp.textContent = "Days";
+            else if (k === "ساعة") sp.textContent = "Hours";
+            else if (k === "دقيقة") sp.textContent = "Min";
+            else if (k === "ثانية") sp.textContent = "Sec";
+            else if (k === "يوم رمضان") sp.textContent = "Day";
+            else if (k === "متبقٍ") sp.textContent = "Left";
+          });
+        }
+      }
+    };
+
+    // Direct language-aware applySiteLang (fast!)
+    const _rawApplySiteLangV15 = applySiteLang;
+    applySiteLang = function(lang) {
+      currentSiteLang = lang === "en" ? "en" : "ar";
+      try { localStorage.setItem("liqaty_lang", currentSiteLang); } catch (_) {}
+      const t = I18N_MAP[currentSiteLang];
+      document.documentElement.lang = currentSiteLang;
+      document.documentElement.dir = currentSiteLang === "en" ? "ltr" : "rtl";
+      for (const id of ["app-lang-btn", "land-lang-btn"]) {
+        const b = document.getElementById(id);
+        if (b) b.textContent = t.langBtn;
+      }
+      Object.entries(t.nav).forEach(([tab, label]) => {
+        document.querySelectorAll(`.nav-btn[data-tab="${tab}"]`).forEach(btn => {
+          const nodes = [...btn.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+          if (nodes.length) nodes[0].textContent = " " + label + " ";
+        });
+        document.querySelectorAll(`.mob-btn[data-tab="${tab}"] span`).forEach(sp => {
+          sp.textContent = label;
+        });
+      });
+      const fabSp = document.querySelector("#support-fab span");
+      if (fabSp) fabSp.textContent = t.support;
+      const tgl = document.getElementById("toggle-tools-btn");
+      const drw = document.getElementById("extra-tools-drawer");
+      if (tgl) tgl.textContent = (drw && drw.classList.contains("open")) ? t.toolsOpen : t.toolsClosed;
+      const cmdInp = document.getElementById("cmdk-input");
+      if (cmdInp) cmdInp.placeholder = t.searchPh;
+      const qEl = document.getElementById("daily-quote-text");
+      if (qEl) {
+        const pool = currentSiteLang === "en" ? QUOTES_EN : QUOTES_AR;
+        qEl.textContent = pool[new Date().getDate() % pool.length];
+      }
+      document.querySelectorAll(".clean-action-bar .clean-pill-btn").forEach(btn => {
+        const oc = btn.getAttribute("onclick") || "";
+        if (oc.includes("openCmdK")) btn.textContent = t.cmdBtn;
+        else if (oc.includes("openRamadanModal")) btn.textContent = t.ramBtn;
+        else if (oc.includes("openLiqatyPayModal")) btn.textContent = t.payBtn;
+        else if (oc.includes("openInstallAppModal")) btn.textContent = t.instBtn;
+      });
+
+      // Restore Arabic cleanly when switching back to AR
+      if (currentSiteLang === "ar") {
+        translateScope(document.body, "ar");
+        const rb = document.getElementById("ram-countdown-boxes");
+        if (rb) {
+          const labelsAr = ["يوم", "ساعة", "دقيقة", "ثانية"];
+          rb.querySelectorAll(".ram-unit span").forEach((sp, idx) => { if (labelsAr[idx] && ["Days","Hours","Min","Sec"].includes(sp.textContent.trim())) sp.textContent = labelsAr[idx]; });
+        }
+      }
+      // Refresh dynamic renders for active view only
+      try { updateAccountHeader(); } catch (_) {}
+      try { updateAIBadges(); } catch (_) {}
+      try { tickRamadanCountdown(); } catch (_) {}
+      try {
+        const land = document.getElementById("landing-view");
+        if (land && getComputedStyle(land).display !== "none") {
+          renderLandingShowcase();
+          translateScope(land, currentSiteLang);
+        } else if (activeTab === "dashboard") {
+          renderDashboard();
+          renderWeeklyCalChart();
+        } else if (activeTab === "meals") {
+          renderMealControls(); renderMeals(); renderPlans();
+        } else if (activeTab === "gym") {
+          renderGymDays(); renderGymExercises();
+        } else if (activeTab === "calc") {
+          renderCalc();
+        } else if (activeTab === "tracker") {
+          renderTracker();
+        } else if (activeTab === "ai") {
+          translateScope(document.getElementById("ai"), currentSiteLang);
+        } else if (activeTab === "wellness") {
+          translateScope(document.getElementById("wellness"), currentSiteLang);
+        }
+      } catch (_) {}
+      translateChromeAndActive(currentSiteLang);
+    };
+
+    // Fast targeted render wrappers (each only scopes its own container!)
+    const _v15Wrap = (fnName, scopeId) => {
+      const orig = window[fnName];
+      if (typeof orig !== "function") return;
+      window[fnName] = function(...args) {
+        const r = orig.apply(this, args);
+        if (currentSiteLang === "en") {
+          const el = scopeId ? document.getElementById(scopeId) : null;
+          if (el) translateScope(el, "en");
+        }
+        return r;
+      };
+    };
+
+    const _origRenderWeekStripV15 = renderWeekStrip;
+    renderWeekStrip = function() {
+      _origRenderWeekStripV15();
+      if (currentSiteLang === "en") translateScope(document.getElementById("dash-week-strip"), "en");
+    };
+
+    const _origRenderWeeklyCalChartV15 = renderWeeklyCalChart;
+    renderWeeklyCalChart = function() {
+      _origRenderWeeklyCalChartV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("weekly-kpi-row"), "en");
+        translateScope(document.getElementById("weekly-cal-svg-wrap"), "en");
+      }
+    };
+
+    const _origUpdateAccountHeaderV15 = updateAccountHeader;
+    updateAccountHeader = function() {
+      _origUpdateAccountHeaderV15();
+      if (currentSiteLang === "en") {
+        const av = document.getElementById("header-avatar");
+        if (av && av.textContent.trim() === "ض") av.textContent = "G";
+        const nm = document.getElementById("header-user-name");
+        if (nm && nm.textContent.trim() === "ضيف") nm.textContent = "Guest";
+        const mn = document.getElementById("menu-user-name");
+        if (mn && mn.textContent.trim() === "ضيف") mn.textContent = "Guest";
+        const me = document.getElementById("menu-user-email");
+        if (me && me.textContent.trim() === "تصفح محلي") me.textContent = "Local Guest";
+      }
+    };
+
+    const _origUpdateAIBadgesV15 = updateAIBadges;
+    updateAIBadges = function() {
+      _origUpdateAIBadgesV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("ai-mode-badge"), "en");
+        translateScope(document.getElementById("ai-voice-engine-tag"), "en");
+        translateScope(document.getElementById("ai-setup-warn"), "en");
+      }
+    };
+
+    const _origRenderDashV15 = renderDashboard;
+    renderDashboard = function() {
+      _origRenderDashV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("dashboard"), "en");
+        const dateEl = document.getElementById("header-date");
+        if (dateEl) dateEl.textContent = formatArabicDate();
+      }
+    };
+
+    const _origRenderMealsV15 = renderMeals;
+    renderMeals = function() {
+      _origRenderMealsV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("meals-pro-counter-banner"), "en");
+        translateScope(document.getElementById("meals-grid"), "en");
+      }
+    };
+
+    const _origRenderMealControlsV15 = renderMealControls;
+    renderMealControls = function() {
+      _origRenderMealControlsV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("meals-count-sub"), "en");
+        translateScope(document.getElementById("meals-category-tabs"), "en");
+        translateScope(document.getElementById("meals-tag-tabs"), "en");
+      }
+    };
+
+    const _origRenderPlansV15 = renderPlans;
+    renderPlans = function() {
+      _origRenderPlansV15();
+      if (currentSiteLang === "en") translateScope(document.getElementById("plans-grid"), "en");
+    };
+
+    const _origRenderGymDaysV15 = renderGymDays;
+    renderGymDays = function() {
+      _origRenderGymDaysV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("gym-days-tabs"), "en");
+        translateScope(document.getElementById("gym-week-badge"), "en");
+      }
+    };
+
+    const _origRenderGymExV15 = renderGymExercises;
+    renderGymExercises = function() {
+      _origRenderGymExV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("gym-day-title"), "en");
+        translateScope(document.getElementById("gym-day-sub"), "en");
+        translateScope(document.getElementById("gym-exercises-list"), "en");
+      }
+    };
+
+    const _origRenderCalcV15 = renderCalc;
+    renderCalc = function() {
+      _origRenderCalcV15();
+      if (currentSiteLang === "en") translateScope(document.getElementById("calc"), "en");
+    };
+
+    const _origRenderTrackerV15 = renderTracker;
+    renderTracker = function() {
+      _origRenderTrackerV15();
+      if (currentSiteLang === "en") translateScope(document.getElementById("tracker"), "en");
+    };
+
+    const _origRenderWaterV15 = renderWater;
+    renderWater = function() {
+      _origRenderWaterV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("water-liters-lbl"), "en");
+        translateScope(document.getElementById("water-cups"), "en");
+      }
+    };
+
+    const _origRenderHabitsV15 = renderHabits;
+    renderHabits = function() {
+      _origRenderHabitsV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("habits-progress-lbl"), "en");
+        translateScope(document.getElementById("habits-list"), "en");
+      }
+    };
+
+    const _origRenderWeightV15 = renderWeightTracker;
+    renderWeightTracker = function() {
+      _origRenderWeightV15();
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("wt-start"), "en");
+        translateScope(document.getElementById("wt-current"), "en");
+        translateScope(document.getElementById("wt-change"), "en");
+        translateScope(document.getElementById("weight-chart-box"), "en");
+      }
+    };
+
+    const _origRenderSmartPickV15 = renderSmartPick;
+    renderSmartPick = function() {
+      _origRenderSmartPickV15();
+      if (currentSiteLang === "en") translateScope(document.getElementById("dash-smart-pick"), "en");
+    };
+
+    const _origRenderLandingShowV15 = renderLandingShowcase;
+    renderLandingShowcase = function() {
+      _origRenderLandingShowV15();
+      if (currentSiteLang === "en") translateScope(document.getElementById("land-meals-preview"), "en");
+    };
+
+    const _origSwitchTabV15 = switchTab;
+    switchTab = function(tabId) {
+      _origSwitchTabV15(tabId);
+      if (currentSiteLang === "en") {
+        const sec = document.getElementById(tabId);
+        if (sec) translateScope(sec, "en");
+      }
+    };
+
+    const _origShowViewV15 = showView;
+    showView = function(v) {
+      _origShowViewV15(v);
+      if (currentSiteLang === "en") {
+        setTimeout(() => translateChromeAndActive("en"), 10);
+      }
+    };
+
+    const _origOpenAuthViewV15 = openAuthView;
+    openAuthView = function(mode) {
+      _origOpenAuthViewV15(mode);
+      if (currentSiteLang === "en") {
+        setTimeout(() => translateScope(document.getElementById("auth-view"), "en"), 10);
+      }
+    };
+
+    const _origOpenModalV15 = openModal;
+    openModal = function(content) {
+      _origOpenModalV15(content);
+      if (currentSiteLang === "en") {
+        translateScope(document.getElementById("modal-content"), "en");
+      }
+    };
+
+    const _origSetModalMultV15 = setModalMult;
+    setModalMult = function(id, v) {
+      _origSetModalMultV15(id, v);
+      if (currentSiteLang === "en") translateScope(document.getElementById("modal-content"), "en");
+    };
+
+    // Boot v15 cleanly on already-saved EN preference
+    if (currentSiteLang === "en") {
+      setTimeout(() => applySiteLang("en"), 80);
+    }
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
