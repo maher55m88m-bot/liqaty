@@ -2766,6 +2766,27 @@
     @media (max-width: 900px) {
       .desktop-nav { display: none !important; }
     }
+
+    /* ================= v11.2: RAMADAN 1448 STATUS & PLANNER ================= */
+    .ramadan-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 14px 18px; border-radius: 18px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(234,179,8,0.14), rgba(5,46,28,0.88), rgba(16,185,129,0.10));
+      border: 1.5px solid rgba(250,204,21,0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+    .ram-countdown-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .ram-unit {
+      min-width: 56px; text-align: center; padding: 6px 8px; border-radius: 12px;
+      background: rgba(0,0,0,0.32); border: 1px solid rgba(250,204,21,0.3);
+    }
+    .ram-unit strong { display: block; font-size: 1.08rem; font-weight: 900; color: var(--gold); line-height: 1.1; }
+    .ram-unit span { font-size: 0.64rem; color: var(--muted); }
+    .ram-slot-card {
+      padding: 12px 14px; border-radius: 14px; background: var(--surface-soft);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px;
+    }
+    .ram-slot-card.gold-b { border-color: rgba(250,204,21,0.38); }
   </style>
 </head>
 <body>
@@ -3420,6 +3441,23 @@
           <span id="fasting-live-text">وضع الصيام نشط</span>
         </div>
         <button type="button" class="btn btn-surface btn-sm" onclick="toggleFastingMode()">إنهاء الصيام</button>
+      </div>
+
+      <div class="ramadan-banner" id="ramadan-dash-banner">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="sig-ico" style="color:var(--gold);background:rgba(234,179,8,0.16);border-color:rgba(250,204,21,0.4);"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <div>
+            <div id="ram-banner-title" style="font-weight:900;font-size:0.95rem;color:var(--gold);">العدّ التنازلي لرمضان 1448 هـ</div>
+            <div class="muted" style="font-size:0.74rem;">الإثنين 8 فبراير 2027 (تقويم أم القرى) • جدول غذائي ورياضي رمضاني جاهز</div>
+          </div>
+        </div>
+        <div class="ram-countdown-pills tabular" id="ram-countdown-boxes">
+          <div class="ram-unit"><strong id="ram-d">--</strong><span>يوم</span></div>
+          <div class="ram-unit"><strong id="ram-h">--</strong><span>ساعة</span></div>
+          <div class="ram-unit"><strong id="ram-m">--</strong><span>دقيقة</span></div>
+          <div class="ram-unit"><strong id="ram-s">--</strong><span>ثانية</span></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="openRamadanModal()">افتح الجدول الرمضاني</button>
       </div>
 
       <div class="sig-section-head">
@@ -4220,7 +4258,7 @@
         <div class="card" style="display:flex;flex-direction:column;gap:8px;">
           <strong style="font-size:1rem;color:var(--primary-bright);">وضع الصيام / رمضان (16/8)</strong>
           <p class="muted" style="margin:0;font-size:0.82rem;line-height:1.65;">مؤقّت صيام حي يحسب ساعاتك المتبقية تلقائياً ويعرض شريطاً واضحاً أعلى يومك حتى موعد الإفطار.</p>
-          <button type="button" class="btn btn-surface btn-sm" style="margin-top:auto;" onclick="toggleFastingMode()">تشغيل / إنهاء الصيام</button>
+          <div class="flex-gap" style="margin-top:auto;flex-wrap:wrap;"><button type="button" class="btn btn-gold btn-sm" onclick="openRamadanModal()">الجدول والعدّاد</button><button type="button" class="btn btn-surface btn-sm" onclick="toggleFastingMode()">مؤقّت الصيام</button></div>
         </div>
 
         <div class="card" style="display:flex;flex-direction:column;gap:8px;">
@@ -12212,6 +12250,122 @@
 
   
     setInterval(() => { const wc = document.getElementById("wellness-big-clock"); if (wc) wc.textContent = new Date().toLocaleTimeString("en-GB"); }, 1000);
+  
+    /* ============================================================
+       v11.2: RAMADAN 1448 AH LIVE COUNTDOWN & SMART RAMADAN SCHEDULE
+       (Official Umm al-Qura calculated start: Monday Feb 8, 2027)
+       ============================================================ */
+    const RAMADAN_1448_START_MS = new Date("2027-02-08T00:00:00+03:00").getTime();
+    const RAMADAN_1448_DAYS = 30;
+
+    function tickRamadanCountdown() {
+      const now = Date.now();
+      const diff = RAMADAN_1448_START_MS - now;
+      const titleEl = document.getElementById("ram-banner-title");
+      const dEl = document.getElementById("ram-d");
+      const hEl = document.getElementById("ram-h");
+      const mEl = document.getElementById("ram-m");
+      const sEl = document.getElementById("ram-s");
+      if (!dEl) return;
+
+      if (diff > 0) {
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        if (titleEl) titleEl.textContent = "العدّ التنازلي لرمضان 1448 هـ";
+        dEl.textContent = String(d);
+        hEl.textContent = String(h).padStart(2, "0");
+        mEl.textContent = String(m).padStart(2, "0");
+        sEl.textContent = String(s).padStart(2, "0");
+      } else {
+        const dayNum = Math.floor((now - RAMADAN_1448_START_MS) / 86400000) + 1;
+        const boxes = document.getElementById("ram-countdown-boxes");
+        if (dayNum <= RAMADAN_1448_DAYS) {
+          if (titleEl) titleEl.textContent = `رمضان مبارك — اليوم ${dayNum} من رمضان 1448 هـ`;
+          if (boxes) boxes.innerHTML = `<div class="ram-unit"><strong>${dayNum}</strong><span>يوم رمضان</span></div><div class="ram-unit"><strong>${RAMADAN_1448_DAYS - dayNum}</strong><span>متبقٍ</span></div>`;
+        } else {
+          if (titleEl) titleEl.textContent = "تقبّل الله طاعتكم — خطة ما بعد رمضان";
+        }
+      }
+    }
+
+    function openRamadanModal() {
+      const p = state.profile || { targetCal: 2000, targetProt: 140, waterTarget: 10 };
+      const cal = Math.round(p.targetCal || 2000);
+      const prot = Math.round(p.targetProt || 140);
+      const water = Math.max(8, Math.round(p.waterTarget || 10));
+      const iftarCal = Math.round(cal * 0.35);
+      const dinnerCal = Math.round(cal * 0.40);
+      const suhoorCal = Math.max(300, cal - iftarCal - dinnerCal);
+      const diff = RAMADAN_1448_START_MS - Date.now();
+      const daysLeft = diff > 0 ? Math.ceil(diff / 86400000) : 0;
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.22rem;display:flex;align-items:center;gap:8px;color:var(--gold);"><svg class="lx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>حالة وجدول رمضان 1448 هـ</span></h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">${daysLeft > 0 ? `متبقي ${daysLeft} يوم تقريباً (الإثنين 8 فبراير 2027 وفق تقويم أم القرى — بانتظار رؤية الهلال)` : "رمضان مبارك — تقبّل الله صيامكم وقيامكم!"}</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="scan-macro-grid tabular" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px;">
+          <div class="scan-macro-box"><strong style="color:var(--gold);">${fmtNum(cal)}</strong><span>سعرة موزّعة</span></div>
+          <div class="scan-macro-box"><strong class="text-primary">${prot}g</strong><span>بروتين يومي</span></div>
+          <div class="scan-macro-box"><strong>${water} أكواب</strong><span>ماء بين المغرب والفجر</span></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+          <div class="ram-slot-card gold-b">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>1. الإفطار (وقت الأذان) — 35%</strong><span class="score-badge tabular">${iftarCal} سعرة</span></div>
+            <div class="muted" style="font-size:0.78rem;line-height:1.6;">3 تمرات + كوبين ماء + شوربة خفيفة + 3 حبات سمبوسة بالقلاية الهوائية أو صدر دجاج مشوي وسلطة.</div>
+          </div>
+          <div class="ram-slot-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>2. بعد التراويح / العشاء — 40%</strong><span class="score-badge tabular">${dinnerCal} سعرة</span></div>
+            <div class="muted" style="font-size:0.78rem;line-height:1.6;">وجبة رئيسية غنية بالبروتين (دجاج أو سمك أو لحم مشوي + رز أو بطاطس مشوية) + كوبين ماء.</div>
+          </div>
+          <div class="ram-slot-card gold-b">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>3. السحور (قبل الفجر) — 25%</strong><span class="score-badge tabular">${suhoorCal} سعرة</span></div>
+            <div class="muted" style="font-size:0.78rem;line-height:1.6;">بروتين بطيء الامتصاص (زبادي يوناني، بيض مسلوق أو فول بزيت زيتون) + توست أسمر أو شوفان + موزة + كوبين ماء.</div>
+          </div>
+          <div class="ram-slot-card">
+            <strong style="font-size:0.86rem;">جدول التمرين الرمضاني المثالي</strong>
+            <div class="muted" style="font-size:0.77rem;line-height:1.6;">• <strong>للتنشيف:</strong> مشي خفيف 35–45 دقيقة قبل الإفطار مباشرة.<br/>• <strong>لبناء العضل:</strong> تمرين المقاومة والحديد بعد التراويح بساعة (مع ترطيب كافٍ ووجبة بروتين بعده).</div>
+          </div>
+          <div class="ram-slot-card">
+            <strong style="font-size:0.86rem;">توزيع الماء (${water} أكواب بدون عطش)</strong>
+            <div class="muted" style="font-size:0.77rem;line-height:1.6;">كوبين عند الإفطار • كوبين بعد الصلاة • كوبين أثناء وبعد التراويح • كوبين في السحور • كوب قبل الأذان.</div>
+          </div>
+        </div>
+
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" style="flex:1;" onclick="applyRamadanDayLog()">تفعيل وجبات رمضان ليومي</button>
+          <button type="button" class="btn btn-surface" onclick="closeModal();toggleFastingMode()">تشغيل مؤقّت الصيام</button>
+        </div>
+      `);
+    }
+
+    function applyRamadanDayLog() {
+      const p = state.profile || { targetCal: 2000, targetProt: 140 };
+      const cal = Math.round(p.targetCal || 2000);
+      const prot = Math.round(p.targetProt || 140);
+      const log = getDayLog();
+      if (log.meals.length > 0 && !confirm("هل تريد استبدال وجبات اليوم بخطة رمضان الغذائية؟")) return;
+      log.meals = [
+        { id: "ram_iftar", name: "إفطار رمضان (3 تمرات + شوربة + سمبوسة هوائية وبروتين)", type: "فطور", cal: Math.round(cal * 0.35), prot: Math.round(prot * 0.35), carbs: Math.round((cal * 0.35 * 0.45) / 4), fat: Math.round((cal * 0.35 * 0.25) / 9) },
+        { id: "ram_tarawih", name: "عشاء بعد التراويح (دجاج/سمك مشوي + رز وسلطة)", type: "غداء", cal: Math.round(cal * 0.40), prot: Math.round(prot * 0.40), carbs: Math.round((cal * 0.40 * 0.45) / 4), fat: Math.round((cal * 0.40 * 0.25) / 9) },
+        { id: "ram_suhoor", name: "سحور رمضان (زبادي يوناني + بيض/فول + توست أسمر)", type: "عشاء", cal: Math.round(cal * 0.25), prot: Math.round(prot * 0.25), carbs: Math.round((cal * 0.25 * 0.40) / 4), fat: Math.round((cal * 0.25 * 0.30) / 9) }
+      ];
+      saveState();
+      if (activeTab === "dashboard") renderDashboard();
+      closeModal();
+      showToast("تم تطبيق الجدول الرمضاني على يومك بنجاح!");
+    }
+
+    setTimeout(tickRamadanCountdown, 250);
+    setInterval(tickRamadanCountdown, 1000);
+
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
 </body>
