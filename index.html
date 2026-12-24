@@ -2566,6 +2566,29 @@
       border: 1px solid rgba(52,211,153,0.38);
     }
     @media (max-width: 820px) { .install-home-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ================= v9.7: LIVE SUPPORT CENTER & TICKETS ================= */
+    #support-fab {
+      position: fixed; left: 16px; bottom: 82px; z-index: 85;
+      height: 44px; padding: 0 14px; border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150d; border: 1.5px solid rgba(255,255,255,0.28);
+      font-family: inherit; font-weight: 900; font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; box-shadow: 0 10px 26px rgba(16,185,129,0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    #support-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(16,185,129,0.45); }
+    .ticket-card {
+      padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .ticket-reply-box {
+      padding: 9px 11px; border-radius: 11px; font-size: 0.82rem; line-height: 1.65;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(52,211,153,0.35);
+    }
+    @media (max-width: 600px) { #support-fab { bottom: 76px; left: 12px; height: 40px; padding: 0 11px; font-size: 0.78rem; } }
   </style>
 </head>
 <body>
@@ -3969,7 +3992,7 @@
       <button type="button" onclick="openLegalModal('privacy')">سياسة الخصوصية</button>
       <button type="button" onclick="openLegalModal('terms')">شروط الاستخدام</button>
       <button type="button" onclick="openLegalModal('medical')">إخلاء المسؤولية الطبية</button>
-      <button type="button" onclick="openLegalModal('contact')">الدعم والتواصل</button>
+      <button type="button" onclick="openSupportModal()">🎧 الدعم الفني</button>
       <a href="mailto:contact.liqaty@gmail.com" style="color:var(--primary-bright);font-weight:700;text-decoration:none;font-size:0.8rem;" dir="ltr">contact.liqaty@gmail.com</a>
     </div>
   </footer>
@@ -10989,6 +11012,186 @@
       }
     }, 300);
 
+  
+    /* ============================================================
+       v9.7: LIVE SUPPORT CENTER (TICKETS + OWNER REPLIES)
+       ============================================================ */
+    let supportActiveTab = "new";
+
+    function openSupportModal(tab = "new") {
+      supportActiveTab = tab;
+      const uEmail = (currentUser && !currentUser.isGuest && currentUser.email) ? currentUser.email : "";
+      const uName = (currentUser && !currentUser.isGuest && currentUser.name) ? currentUser.name : "";
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">🎧 الدعم الفني — لياقتي</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:0.8rem;">أرسل مشكلتك أو سؤالك وتابع رد فريق الإدارة مباشرة هنا.</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="admin-tab-row">
+          <button type="button" class="pill ${supportActiveTab === "new" ? "active" : ""}" onclick="switchSupportTab('new',this)">➕ تذكرة جديدة</button>
+          <button type="button" class="pill ${supportActiveTab === "mine" ? "active" : ""}" onclick="switchSupportTab('mine',this)">📨 تذاكري وردود الدعم</button>
+        </div>
+        <div id="support-modal-body"></div>
+        <div class="card card-tight" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="muted" style="font-size:0.78rem;">أو راسلنا مباشرة بالإيميل:</span>
+          <a href="mailto:contact.liqaty@gmail.com" dir="ltr" style="color:var(--primary-bright);font-weight:800;font-size:0.82rem;text-decoration:none;">contact.liqaty@gmail.com</a>
+        </div>
+      `);
+      renderSupportTab(uName, uEmail);
+    }
+
+    function switchSupportTab(tab, btn) {
+      supportActiveTab = tab;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const uEmail = (currentUser && !currentUser.isGuest && currentUser.email) ? currentUser.email : "";
+      const uName = (currentUser && !currentUser.isGuest && currentUser.name) ? currentUser.name : "";
+      renderSupportTab(uName, uEmail);
+    }
+
+    async function renderSupportTab(uName, uEmail) {
+      const box = document.getElementById("support-modal-body");
+      if (!box) return;
+      if (supportActiveTab === "new") {
+        box.innerHTML = `
+          <form onsubmit="submitSupportTicket(event)" style="display:flex;flex-direction:column;gap:9px;">
+            <div class="form-grid">
+              <input class="input" id="sup-name" placeholder="اسمك" value="${escapeHtml(uName)}" required />
+              <input class="input" type="email" id="sup-email" placeholder="بريدك الإلكتروني" value="${escapeHtml(uEmail)}" dir="ltr" style="text-align:right;" required />
+            </div>
+            <select class="select" id="sup-cat">
+              <option value="مشكلة تقنية">🔧 مشكلة تقنية</option>
+              <option value="اشتراك أو دفع">💳 اشتراك أو دفع</option>
+              <option value="اقتراح تطوير">💡 اقتراح تطوير</option>
+              <option value="حسابي">👤 مشكلة في حسابي</option>
+              <option value="أخرى">📝 أخرى</option>
+            </select>
+            <textarea class="input" id="sup-msg" rows="4" placeholder="اشرح المشكلة أو سؤالك بوضوح..." required minlength="5" style="resize:vertical;"></textarea>
+            <button type="submit" class="btn btn-primary btn-block">إرسال تذكرة الدعم ✓</button>
+            <div id="sup-result-msg" class="muted" style="font-size:0.78rem;text-align:center;"></div>
+          </form>`;
+        return;
+      }
+
+      const tok = getCloudToken();
+      if (!tok) {
+        box.innerHTML = '<div class="card card-tight" style="text-align:center;">سجّل الدخول بحسابك لعرض تذاكرك وردود فريق الدعم.</div>';
+        return;
+      }
+      box.innerHTML = '<div class="muted" style="text-align:center;padding:16px;">جاري تحميل تذاكرك...</div>';
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/support/my-tickets`, { headers: { "Authorization": `Bearer ${tok}` } });
+        const data = await res.json();
+        const list = Array.isArray(data.tickets) ? data.tickets : [];
+        box.innerHTML = list.map(t => `
+          <div class="ticket-card" style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;">${escapeHtml(t.category)} • <code>${escapeHtml(t.id)}</code></strong>
+              <span class="pay-status-pill ${t.status === "replied" ? "pay-status-approved" : t.status === "closed" ? "pay-status-rejected" : "pay-status-pending"}">${t.status === "replied" ? "تم الرد ✓" : t.status === "closed" ? "مغلقة" : "قيد المراجعة"}</span>
+            </div>
+            <div style="font-size:0.82rem;line-height:1.6;">${escapeHtml(t.message)}</div>
+            ${t.reply ? `<div class="ticket-reply-box"><strong>💬 رد الدعم:</strong> ${escapeHtml(t.reply)}</div>` : ""}
+          </div>`).join("") || '<div class="muted" style="text-align:center;padding:16px;">ما عندك تذاكر مفتوحة حالياً.</div>';
+      } catch (_) {
+        box.innerHTML = '<div class="card card-tight">تعذر تحميل التذاكر الآن.</div>';
+      }
+    }
+
+    async function submitSupportTicket(e) {
+      e.preventDefault();
+      const name = (document.getElementById("sup-name")?.value || "").trim();
+      const email = (document.getElementById("sup-email")?.value || "").trim().toLowerCase();
+      const category = document.getElementById("sup-cat")?.value || "أخرى";
+      const message = (document.getElementById("sup-msg")?.value || "").trim();
+      const tok = getCloudToken();
+      const headers = { "Content-Type": "application/json" };
+      if (tok) headers["Authorization"] = `Bearer ${tok}`;
+      try {
+        const res = await fetch(`${LIQATY_API_BASE}/api/support/ticket`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ name, email, category, message })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.error || "تعذر إرسال التذكرة", true);
+        showToast(data.message || "تم استلام تذكرتك ✓");
+        const msgBox = document.getElementById("sup-result-msg");
+        if (msgBox) msgBox.innerHTML = `<strong style="color:var(--primary-bright);">✓ رقم تذكرتك: ${escapeHtml(data.id)}</strong> — سنرد عليك قريباً في تبويب «تذاكري» وعبر الإيميل.`;
+        e.target.reset();
+      } catch (_) {
+        showToast("تعذر الاتصال بالخادم", true);
+      }
+    }
+
+    // Add 5th tab "🎧 تذاكر الدعم" inside Owner Control Center
+    const _rawOpenAdminV97 = openAdminPanelModal;
+    openAdminPanelModal = async function() {
+      await _rawOpenAdminV97();
+      const row = document.querySelector("#modal-content .admin-tab-row");
+      if (row && !document.getElementById("admin-tab-tickets-btn")) {
+        const b = document.createElement("button");
+        b.id = "admin-tab-tickets-btn";
+        b.type = "button";
+        b.className = "pill";
+        b.textContent = "🎧 الدعم";
+        b.onclick = function() { switchAdminTab("tickets", this); };
+        row.appendChild(b);
+      }
+    };
+
+    const _rawLoadAdminV97 = loadAdminTab;
+    loadAdminTab = async function() {
+      if (adminActiveTab !== "tickets") return _rawLoadAdminV97();
+      const box = document.getElementById("admin-panel-body");
+      if (!box) return;
+      const tok = getCloudToken();
+      if (!tok) { box.innerHTML = '<div class="card card-tight">سجّل الدخول بحساب المالك أولاً.</div>'; return; }
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/tickets`, { headers: { "Authorization": `Bearer ${tok}` } });
+      const data = await res.json().catch(() => ({}));
+      const list = Array.isArray(data.tickets) ? data.tickets : [];
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.86rem;">🎧 تذاكر الدعم الفني (${list.length})</strong>
+          <button type="button" class="btn btn-surface btn-sm" onclick="loadAdminTab()">🔄 تحديث</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;">
+          ${list.map(t => `
+            <div class="ticket-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:0.83rem;">${escapeHtml(t.name)} • ${escapeHtml(t.category)} (<code>${escapeHtml(t.id)}</code>)</strong>
+                <span class="pay-status-pill ${t.status === "replied" ? "pay-status-approved" : t.status === "closed" ? "pay-status-rejected" : "pay-status-pending"}">${t.status === "replied" ? "تم الرد ✓" : t.status === "closed" ? "مغلقة" : "مفتوحة"}</span>
+              </div>
+              <div class="muted" dir="ltr" style="font-size:0.72rem;text-align:right;">${escapeHtml(t.email)}</div>
+              <div style="font-size:0.81rem;line-height:1.55;">${escapeHtml(t.message)}</div>
+              ${t.reply ? `<div class="ticket-reply-box"><strong>ردك:</strong> ${escapeHtml(t.reply)}</div>` : ""}
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <input class="input" id="trep-${escapeHtml(t.id)}" placeholder="اكتب ردك للعميل..." value="${escapeHtml(t.reply || "")}" style="flex:1;min-width:170px;" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="adminReplyTicket('${escapeHtml(t.id)}')">إرسال الرد</button>
+                <a class="btn btn-surface btn-sm" style="text-decoration:none;" href="mailto:${encodeURIComponent(t.email)}?subject=${encodeURIComponent("رد دعم لياقتي — " + t.id)}">📧 إيميل</a>
+              </div>
+            </div>`).join("") || '<div class="muted" style="text-align:center;padding:16px;">لا توجد تذاكر دعم حالياً ✓</div>'}
+        </div>`;
+    };
+
+    async function adminReplyTicket(id) {
+      const tok = getCloudToken();
+      const reply = (document.getElementById("trep-" + id)?.value || "").trim();
+      if (!reply) return showToast("اكتب الرد أولاً", true);
+      const res = await fetch(`${LIQATY_API_BASE}/api/admin/reply-ticket`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+        body: JSON.stringify({ id, reply, status: "replied" })
+      });
+      if (res.ok) { showToast("تم حفظ الرد وإرساله للعميل ✓"); loadAdminTab(); }
+      else showToast("تعذر إرسال الرد", true);
+    }
+
   </script>
+  <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني">🎧 <span>الدعم</span></button>
 </body>
 </html>
