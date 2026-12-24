@@ -2988,6 +2988,124 @@
     #toast-wrap { bottom: 68px !important; }
     /* #15: Ensure AI labels align naturally in both RTL & LTR */
     #lbl-ai-voice, #lbl-ai-rate { text-align: start !important; }
+    /* ================= v17.0: MOBILE ZERO-OVERLAP PERFECTION (360px–960px) ================= */
+    @media (max-width: 960px) {
+      /* 1. Force ALL 7 bottom nav tabs onto ONE sleek horizontal row (no 2nd row!) */
+      .mobile-nav,
+      .mobile-nav.six-tabs {
+        display: grid !important;
+        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        gap: 2px !important;
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+        height: auto !important;
+        min-height: 58px !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        border-radius: 18px 18px 0 0 !important;
+        background: rgba(11, 18, 30, 0.96) !important;
+        backdrop-filter: blur(18px) !important;
+        border-top: 1px solid var(--border-strong) !important;
+        box-shadow: 0 -10px 30px rgba(0,0,0,0.45) !important;
+        z-index: 90 !important;
+      }
+      html[data-theme="light"] .mobile-nav,
+      html[data-theme="light"] .mobile-nav.six-tabs {
+        background: rgba(255, 255, 255, 0.97) !important;
+        box-shadow: 0 -8px 26px rgba(15,23,42,0.12) !important;
+      }
+      .mobile-nav .mob-btn,
+      .mobile-nav.six-tabs .mob-btn {
+        min-width: 0 !important;
+        width: 100% !important;
+        padding: 6px 1px !important;
+        gap: 3px !important;
+        font-size: 0.62rem !important;
+        line-height: 1.15 !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+      }
+      .mobile-nav .mob-btn span {
+        display: block !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
+      .mobile-nav .mob-btn svg {
+        width: 17px !important;
+        height: 17px !important;
+        flex-shrink: 0 !important;
+      }
+
+      /* 2. Lift #support-fab cleanly above 1-row bottom nav & make compact circular icon on phones! */
+      #support-fab {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+        left: auto !important;
+        width: 42px !important;
+        height: 42px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        justify-content: center !important;
+        z-index: 82 !important;
+      }
+      #support-fab span { display: none !important; }
+      body.v17-public-view #support-fab {
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      /* 3. Move toast notifications to clean top-center pill on mobile (zero nav/FAB collision!) */
+      .toast-stack, .toast-wrap, #toast-wrap, #toast {
+        top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+        bottom: auto !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: max-content !important;
+        max-width: calc(100vw - 28px) !important;
+        z-index: 120 !important;
+        align-items: center !important;
+      }
+      .toast {
+        border-radius: 14px !important;
+        padding: 9px 14px !important;
+        font-size: 0.78rem !important;
+        line-height: 1.4 !important;
+        text-align: center !important;
+        max-width: calc(100vw - 32px) !important;
+      }
+
+      /* 4. Generous bottom clearance so last card/button always scrolls above nav + FAB */
+      .section { padding-bottom: 136px !important; }
+      footer, .app-footer { padding-bottom: 124px !important; }
+      .land-footer { padding-bottom: 72px !important; }
+
+      /* 5. Clean modal padding on narrow phones */
+      .modal, .modal.admin-wide {
+        padding: 16px !important;
+        border-radius: 20px !important;
+        max-height: 90dvh !important;
+        width: min(100vw - 16px, 560px) !important;
+      }
+      .modal-backdrop { padding: 8px !important; }
+
+      /* 6. Tighten mobile header buttons so logo + actions never crowd */
+      .header-actions { gap: 6px !important; }
+      .brand-sub { display: none !important; }
+      .meals-toolbar { gap: 10px !important; }
+    }
+    @media (max-width: 390px) {
+      .mobile-nav .mob-btn,
+      .mobile-nav.six-tabs .mob-btn { font-size: 0.56rem !important; }
+      .mobile-nav .mob-btn svg { width: 16px !important; height: 16px !important; }
+    }
 
   </style>
 </head>
@@ -14926,6 +15044,28 @@
         }, 700);
       } catch (_) {}
     })();
+
+    /* v17.0: Sync body.v17-public-view so #support-fab drops to bottom:18px when mobile-nav is hidden */
+    function _syncV17PublicClass(viewName) {
+      const pub = (viewName === "landing" || viewName === "auth");
+      document.body.classList.toggle("v17-public-view", pub);
+    }
+    const _origShowViewV17 = showView;
+    showView = function(v) {
+      _origShowViewV17(v);
+      _syncV17PublicClass(v);
+    };
+    const _origOpenAuthV17 = openAuthView;
+    openAuthView = function(m) {
+      _origOpenAuthV17(m);
+      _syncV17PublicClass("auth");
+    };
+    setTimeout(() => {
+      const land = document.getElementById("landing-view");
+      const auth = document.getElementById("auth-view");
+      const isPub = (land && getComputedStyle(land).display !== "none") || (auth && getComputedStyle(auth).display !== "none");
+      document.body.classList.toggle("v17-public-view", Boolean(isPub));
+    }, 80);
 
   </script>
   <button type="button" id="support-fab" onclick="openSupportModal()" aria-label="الدعم الفني"><svg class="lx-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span>الدعم</span></button>
